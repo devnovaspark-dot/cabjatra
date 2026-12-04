@@ -204,7 +204,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
       : bookingCategoryKey === "puri" || title.toLowerCase().includes("puri")
       ? "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1920&auto=format&fit=crop"
       : bookingCategoryKey === "kataka" || title.toLowerCase().includes("kataka") || title.toLowerCase().includes("cuttack")
-      ? "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=85&w=1920&auto=format&fit=crop"
+      ? "/images/cuttack-barabati.jpg"
       : heroImage);
 
   // FAQ accordion state
