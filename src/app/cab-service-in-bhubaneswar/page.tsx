@@ -3,16 +3,13 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata: Metadata = {
-  title: "Cab Service in Bhubaneswar for Every Journey | CABJATRA",
+  title: {
+    absolute: "Cab service in Bhubaneswar | Cabjatra",
+  },
   description:
-    "Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges.",
+    "Book reliable cab service in Bhubaneswar with Cabjatra. Enjoy convenient local rides, airport transfers, and outstation trips with easy booking.",
   keywords: [
-    "Cab Service in Bhubaneswar",
-    "Bhubaneswar taxi service",
-    "BBI airport cab",
-    "Infocity Bhubaneswar cab",
-    "Bhubaneswar cab booking",
-    "CABJATRA Bhubaneswar",
+    "Cab service in Bhubaneswar",
   ],
 };
 
@@ -21,7 +18,7 @@ export default function CabServiceInBhubaneswarPage() {
     <ServiceDetailPage
       title="Cab Service in Bhubaneswar"
       subtitle="Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges."
-      heroHeadline="Cab Service in Bhubaneswar for Every Journey"
+      heroHeadline="Cab service in Bhubaneswar"
       heroSubtitle="Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges."
       tagline="Odisha's certified commercial cab service with guaranteed on-time dispatch"
       badge="Bhubaneswar City & Airport Hub"

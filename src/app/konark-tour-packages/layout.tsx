@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Konark Tour Packages by Cab — Sun Temple & Marine Drive | CABJATRA",
+  title: {
+    absolute: "Konark Tour Packages | Cabjatra",
+  },
   description:
-    "Pre-book private cab tour packages to Konark Sun Temple with CABJATRA. Explore UNESCO Sun Temple, Chandrabhaga Beach, Ramachandi Beach & scenic Puri-Konark Marine Drive.",
+    "Plan a seamless Konark getaway with Cabjatra tour packages. Experience the Sun Temple, coastal charm, and local highlights with a trip tailored for you.",
+  keywords: ["Konark Tour Packages"],
 };
 
 export default function KonarkTourLayout({

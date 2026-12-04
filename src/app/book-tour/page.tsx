@@ -135,14 +135,14 @@ function TourBookingContent() {
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
       {/* Top Header */}
-      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="max-w-2xl mx-auto text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FEC401]/40 text-[10.5px] font-bold text-[#FEC401] uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" />
             <span>Private Standby Chauffeur • Flexible Sightseeing</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold font-display text-white tracking-tight">
-            Plan Your Odisha Tour in 3 Steps
+            Book Odisha Tour Package by Cab
           </h1>
           <p className="text-xs sm:text-sm text-white/80">
             Zero upfront lock-in — customised around your family&apos;s pace.

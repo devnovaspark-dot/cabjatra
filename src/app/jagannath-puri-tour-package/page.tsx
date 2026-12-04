@@ -191,7 +191,7 @@ export default function JagannathPuriTourPackagePage() {
 
   return (
     <TourPackageDetailPage
-      title="Jagannath Puri Tour Package"
+      title="Jagannath puri tour package"
       subtitle="Experience the divine bliss of Mahaprabhu Jagannath Dham, Anand Bazaar Mahaprasad, and sacred Panchatirtha by private AC cab"
       tagline="Curated sacred pilgrimage and Char Dham darshan tours with verified local chauffeurs"
       badge="Sacred Char Dham &bull; Mahaprabhu Jagannath Pilgrimage"

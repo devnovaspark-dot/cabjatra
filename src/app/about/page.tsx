@@ -31,9 +31,12 @@ import { BrandLogo } from "@/components/common/BrandLogo";
 import { Icon3DCheck, Icon3DCross } from "@/components/common/Icon3DBadges";
 
 export const metadata = {
-  title: "About Us — CabJatra Odisha Cab Service",
+  title: {
+    absolute: "About Cabjatra | Odisha Cab & Taxi Service",
+  },
   description:
-    "Discover the story behind CabJatra: our founding mission, zero cancellation guarantee, 100% commercial yellow-board fleet, and verified driver standards across Odisha.",
+    "Get to know Cabjatra, an Odisha-based pre-booked cab service connecting travellers with commercial vehicles for local trips, airport transfers and outstation journeys.",
+  keywords: ["About cabjatra"],
 };
 
 export default function AboutPage() {
@@ -175,10 +178,7 @@ export default function AboutPage() {
 
           {/* Regal Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.14]">
-            A Principled Mobility Standard <br />
-            <span className="italic font-display font-normal text-[#FEC401]">
-              For Timeless Odisha.
-            </span>
+            About cabjatra
           </h1>
 
           {/* Story Subtitle */}

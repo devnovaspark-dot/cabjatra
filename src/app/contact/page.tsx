@@ -98,10 +98,7 @@ export default function ContactPage() {
 
           {/* Clean Headline with Gold Accent */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-display tracking-tight text-white leading-tight">
-            Connect with Our{" "}
-            <span className="italic font-display font-normal text-[#FEC401]">
-              Dispatch Desk
-            </span>
+            Contact Cabjatra
           </h1>
 
           {/* Minimal Subtitle */}

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Jagannath Puri Tour Package by Cab — Sacred Darshan & Pilgrim Cab | CABJATRA",
+  title: {
+    absolute: "Jagannath puri tour package | Cabjatra",
+  },
   description:
-    "Pre-book dedicated Jagannath Puri tour packages with verified AC cabs. Sacred Mahaprabhu Jagannath darshan, Anand Bazaar Mahaprasad guidance, 5 Sacred Tanks, Gundicha Temple & senior citizen-friendly pilgrimage travel.",
+    "Visit the sacred Jagannath Temple and explore Puri with Cabjatra. Choose a convenient tour package for comfortable travel and a rewarding local sightseeing experience.",
+  keywords: ["Jagannath puri tour package"],
 };
 
 export default function JagannathPuriTourLayout({

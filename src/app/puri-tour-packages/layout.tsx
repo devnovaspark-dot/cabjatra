@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Puri Tour Packages by Cab — Jagannath Temple, Beach & Marine Drive | CABJATRA",
+  title: {
+    absolute: "Puri Tour Packages | Cabjatra",
+  },
   description:
-    "Book private cab tour packages in Puri with CABJATRA. Sacred Sri Jagannath Temple darshan, Blue Flag Golden Beach, Swargadwar, Marine Drive & Raghurajpur heritage village.",
+    "Explore the spiritual charm and coastal beauty of Puri with Cabjatra tour packages. Plan your journey with convenient travel options and memorable local experiences.",
+  keywords: ["Puri Tour Packages"],
 };
 
 export default function PuriTourLayout({

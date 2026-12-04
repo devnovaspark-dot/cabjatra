@@ -526,10 +526,7 @@ export default function HowItWorksPage() {
 
           {/* Regal Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-display tracking-tight text-white leading-tight">
-            How CabJatra Works: <br />
-            <span className="italic font-display font-normal text-[#FEC401]">
-              Punctual, Principled Cab Travel.
-            </span>
+            How Cab Booking Works in Odisha
           </h1>
 
           {/* Subtitle */}

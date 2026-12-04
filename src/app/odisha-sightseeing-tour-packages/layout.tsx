@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Odisha Sightseeing Tour Packages by Private Cab | CABJATRA",
+  title: {
+    absolute: "Odisha Sightseeing Tour Packages | Cabjatra",
+  },
   description:
-    "Pre-book curated Odisha sightseeing tour packages with private commercial AC cabs. Explore Golden Triangle, Chilika Lake, Dhauli Peace Pagoda, Raghurajpur & Gopalpur with verified local drivers.",
+    "Plan your Odisha getaway with Cabjatra sightseeing tour packages. Enjoy convenient trips to the state’s famous temples, beaches, and cultural landmarks.",
+  keywords: ["Odisha Sightseeing Tour Packages"],
 };
 
 export default function OdishaSightseeingLayout({

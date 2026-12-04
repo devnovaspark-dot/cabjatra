@@ -5,25 +5,24 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Car,
   Plane,
   Compass,
   Clock,
-  MapPin,
+  Calendar,
   Users,
   Briefcase,
   ShieldCheck,
-  CheckCircle2,
   ArrowRight,
   ArrowLeft,
   MessageSquare,
   Phone,
   User,
   Mail,
-  Check,
   Printer,
   Copy,
+  Check,
   ChevronDown,
+  Train,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { VEHICLE_FLEET } from "@/data/vehicles";
@@ -37,6 +36,20 @@ function getFormattedDateOffset(days: number): string {
   return d.toISOString().split("T")[0];
 }
 
+const CITY_OPTIONS = ["Bhubaneswar", "Kataka", "Puri"] as const;
+
+const HOURLY_PACKAGES = [
+  { id: "4h", label: "4 Hours", sub: "40 km", basePrice: 1199 },
+  { id: "8h", label: "8 Hours", sub: "80 km", basePrice: 1899 },
+  { id: "12h", label: "12 Hours", sub: "120 km", basePrice: 2599 },
+] as const;
+
+const DAILY_PACKAGES = [
+  { id: "1d", label: "1 Day", sub: "250 km", basePrice: 3250 },
+  { id: "2d", label: "2 Days", sub: "500 km", basePrice: 6400 },
+  { id: "3d", label: "3 Days", sub: "750 km", basePrice: 9450 },
+] as const;
+
 function CabBookingContent() {
   const searchParams = useSearchParams();
 
@@ -46,14 +59,18 @@ function CabBookingContent() {
   const [copiedRef, setCopiedRef] = useState(false);
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 
-  // Form Fields
-  const [serviceType, setServiceType] = useState<"outstation" | "airport" | "hourly" | "local">("outstation");
+  // Purpose & Route Fields
+  const [serviceType, setServiceType] = useState<"hourly" | "daily" | "transfer" | "outstation">("hourly");
+  const [hourlyId, setHourlyId] = useState<"4h" | "8h" | "12h">("8h");
+  const [dailyId, setDailyId] = useState<"1d" | "2d" | "3d">("1d");
+  const [transferMode, setTransferMode] = useState<"airport" | "railway">("airport");
+  const [transferDirection, setTransferDirection] = useState<"pickup" | "drop">("pickup");
   const [tripWay, setTripWay] = useState<"oneway" | "round">("oneway");
-  const [pickupCity, setPickupCity] = useState("Bhubaneswar");
+
+  const [pickupCity, setPickupCity] = useState<string>("Bhubaneswar");
   const [pickupAddress, setPickupAddress] = useState("");
   const [dropLocation, setDropLocation] = useState("Puri");
   const [flightNumber, setFlightNumber] = useState("");
-  const [hourlyPackage, setHourlyPackage] = useState("8 Hours / 80 Km");
   const [pickupDate, setPickupDate] = useState(() => getFormattedDateOffset(0));
   const [pickupTime, setPickupTime] = useState("09:00");
 
@@ -78,10 +95,16 @@ function CabBookingContent() {
   useEffect(() => {
     const srv = searchParams.get("service");
     if (srv) {
-      if (srv.startsWith("airport")) setServiceType("airport");
-      else if (srv.startsWith("outstation")) setServiceType("outstation");
-      else if (srv.startsWith("hourly")) setServiceType("hourly");
-      else if (srv.startsWith("local")) setServiceType("local");
+      if (srv.startsWith("airport") || srv.startsWith("transfer")) {
+        setServiceType("transfer");
+        setTransferMode("airport");
+      } else if (srv.startsWith("hourly") || srv.startsWith("local")) {
+        setServiceType("hourly");
+      } else if (srv.startsWith("daily")) {
+        setServiceType("daily");
+      } else if (srv.startsWith("outstation")) {
+        setServiceType("outstation");
+      }
     }
     const from = searchParams.get("from");
     if (from) setPickupCity(from);
@@ -97,6 +120,13 @@ function CabBookingContent() {
     }
   }, [searchParams]);
 
+  const handleCityChange = (newCity: string) => {
+    setPickupCity(newCity);
+    if (serviceType === "outstation" && dropLocation === newCity) {
+      setDropLocation(newCity === "Puri" ? "Bhubaneswar" : "Puri");
+    }
+  };
+
   const goToStep = (target: number) => {
     setSlideDir(target >= currentStep ? "next" : "prev");
     setCurrentStep(target);
@@ -107,6 +137,20 @@ function CabBookingContent() {
 
   const selectedVehicle =
     VEHICLE_FLEET.find((v) => v.id === selectedVehicleId) || VEHICLE_FLEET[1];
+
+  const selectedHourly = HOURLY_PACKAGES.find((h) => h.id === hourlyId) || HOURLY_PACKAGES[1];
+  const selectedDaily = DAILY_PACKAGES.find((d) => d.id === dailyId) || DAILY_PACKAGES[0];
+
+  const getTripSummaryLabel = () => {
+    if (serviceType === "hourly") return `${pickupCity} • ${selectedHourly.label} (${selectedHourly.sub})`;
+    if (serviceType === "daily") return `${pickupCity} • ${selectedDaily.label} (${selectedDaily.sub})`;
+    if (serviceType === "transfer") {
+      const modeLabel = transferMode === "airport" ? "Airport" : "Railway Station";
+      const dirLabel = transferDirection === "pickup" ? "Pickup" : "Drop";
+      return `${pickupCity} ${modeLabel} ${dirLabel}`;
+    }
+    return `${pickupCity} ➔ ${dropLocation} (${tripWay === "round" ? "Round-Trip" : "One-Way"})`;
+  };
 
   const calculateEstimatedFare = (categoryOverride?: string) => {
     const categoryMultipliers: Record<string, number> = {
@@ -119,19 +163,16 @@ function CabBookingContent() {
     const targetCategory = categoryOverride || selectedVehicle.category;
     const mult = categoryMultipliers[targetCategory] || 1.0;
 
-    let base = 1950;
-    if (serviceType === "airport") {
-      base = Math.round(650 * mult);
-    } else if (serviceType === "hourly") {
-      let hourlyBase = 1899;
-      if (hourlyPackage.startsWith("4")) hourlyBase = 1199;
-      else if (hourlyPackage.startsWith("12")) hourlyBase = 2599;
-      base = Math.round(hourlyBase * mult);
-    } else if (serviceType === "outstation") {
+    let base = 1899;
+    if (serviceType === "hourly") {
+      base = Math.round(selectedHourly.basePrice * mult);
+    } else if (serviceType === "daily") {
+      base = Math.round(selectedDaily.basePrice * mult);
+    } else if (serviceType === "transfer") {
+      base = Math.round((transferMode === "airport" ? 650 : 500) * mult);
+    } else {
       base = Math.round(1950 * mult);
       if (tripWay === "round") base = Math.round(base * 1.8);
-    } else {
-      base = Math.round(550 * mult);
     }
 
     const advance10 = Math.round(base * 0.1);
@@ -144,8 +185,8 @@ function CabBookingContent() {
   const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
-    if (!pickupCity.trim()) errors.pickupCity = "Please select a pickup city";
-    if (serviceType !== "hourly" && !dropLocation.trim()) {
+    if (!pickupCity.trim()) errors.pickupCity = "Please select a city";
+    if (serviceType === "outstation" && !dropLocation.trim()) {
       errors.dropLocation = "Please enter your destination";
     }
     if (Object.keys(errors).length > 0) {
@@ -194,15 +235,17 @@ function CabBookingContent() {
   const dayAfterStr = getFormattedDateOffset(2);
 
   const stepsMeta = [
-    { num: 1, label: "Route & Schedule" },
+    { num: 1, label: "City & Purpose" },
     { num: 2, label: "Choose Cab" },
     { num: 3, label: "Contact & Confirm" },
   ];
 
+  const tripSummaryLabel = getTripSummaryLabel();
+
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
-      {/* Top Navy Header Strip */}
-      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+      {/* Top Navy Header Strip with proper clearance below fixed Navbar */}
+      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="max-w-2xl mx-auto text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FEC401]/40 text-[10.5px] font-bold text-[#FEC401] uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -217,15 +260,13 @@ function CabBookingContent() {
         </div>
       </div>
 
-      {/* Centered Step-by-Step Container (No side-by-side summary) */}
+      {/* Centered Step-by-Step Container */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 print:mt-0 print:px-0 print:max-w-none">
         {/* Progress Bar (Steps 1–3) */}
         {currentStep <= 3 && (
           <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E2E8F0] shadow-md mb-5 print:hidden">
             <div className="flex items-center justify-between relative">
-              {/* Background Line */}
               <div className="absolute left-6 right-6 top-4 h-1 bg-[#E2E8F0] rounded-full z-0" />
-              {/* Active Animated Line */}
               <div
                 className="absolute left-6 top-4 h-1 bg-gradient-to-r from-[#FEC401] to-[#000B3B] rounded-full z-0 transition-all duration-500 ease-out"
                 style={{
@@ -266,11 +307,7 @@ function CabBookingContent() {
                     </div>
                     <span
                       className={`text-[10.5px] sm:text-xs font-bold ${
-                        isActive
-                          ? "text-[#000B3B]"
-                          : isDone
-                          ? "text-[#16A34A]"
-                          : "text-[#64748B]"
+                        isActive ? "text-[#000B3B]" : isDone ? "text-[#16A34A]" : "text-[#64748B]"
                       }`}
                     >
                       {st.label}
@@ -282,7 +319,7 @@ function CabBookingContent() {
           </div>
         )}
 
-        {/* STEP 1: ROUTE & SCHEDULE */}
+        {/* STEP 1: CITY, PURPOSE & SCHEDULE */}
         {currentStep === 1 && (
           <form
             key="step-1"
@@ -291,9 +328,9 @@ function CabBookingContent() {
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
-                Where &amp; when are you travelling?
+                Select City &amp; Booking Purpose
               </h2>
               {serviceType === "outstation" && (
                 <div className="inline-flex p-0.5 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
@@ -319,13 +356,13 @@ function CabBookingContent() {
               )}
             </div>
 
-            {/* Service Type Quick Pills */}
+            {/* 4 Purpose Options matching FRD */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
+                { id: "hourly", label: "Hire by Hour", icon: Clock },
+                { id: "daily", label: "Hire by Day", icon: Calendar },
+                { id: "transfer", label: "Transfers", icon: Plane },
                 { id: "outstation", label: "Outstation", icon: Compass },
-                { id: "airport", label: "Airport (BBI)", icon: Plane },
-                { id: "hourly", label: "Hourly Rental", icon: Clock },
-                { id: "local", label: "Local City", icon: MapPin },
               ].map((item) => {
                 const Icon = item.icon;
                 const active = serviceType === item.id;
@@ -347,68 +384,130 @@ function CabBookingContent() {
               })}
             </div>
 
-            {/* Pickup & Drop */}
+            {/* City Dropdown + Dynamic Purpose Options */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* City Dropdown */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                  <span>Pickup City</span>
-                  <span className="flex gap-1">
-                    {["Bhubaneswar", "Puri", "Kataka"].map((city) => (
-                      <button
-                        key={city}
-                        type="button"
-                        onClick={() => setPickupCity(city)}
-                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                          pickupCity === city
-                            ? "bg-[#FEC401] text-[#000B3B]"
-                            : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
-                        }`}
-                      >
-                        {city}
-                      </button>
-                    ))}
-                  </span>
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                  Select City
                 </label>
-                <input
-                  type="text"
-                  value={pickupCity}
-                  onChange={(e) => setPickupCity(e.target.value)}
-                  placeholder="e.g. Bhubaneswar Airport"
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                />
-                {formErrors.pickupCity && (
-                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.pickupCity}</p>
-                )}
+                <div className="relative">
+                  <select
+                    value={pickupCity}
+                    onChange={(e) => handleCityChange(e.target.value)}
+                    className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
+                  >
+                    {CITY_OPTIONS.map((city) => (
+                      <option key={city} value={city}>
+                        {city}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#64748B] absolute right-3 top-3.5 pointer-events-none" />
+                </div>
               </div>
 
-              {serviceType === "hourly" ? (
+              {/* Dynamic Second Field Based on Purpose */}
+              {serviceType === "hourly" && (
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                    Rental Package
+                    Hire by the Hour
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
-                    {["4 Hours / 40 Km", "8 Hours / 80 Km", "12 Hours / 120 Km"].map((pkg) => (
-                      <button
-                        key={pkg}
-                        type="button"
-                        onClick={() => setHourlyPackage(pkg)}
-                        className={`h-11 px-2 rounded-xl border text-[11px] font-bold transition cursor-pointer ${
-                          hourlyPackage === pkg
-                            ? "bg-[#000B3B] text-white border-[#000B3B]"
-                            : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0]"
-                        }`}
-                      >
-                        {pkg.split(" / ")[0]}
-                      </button>
-                    ))}
+                    {HOURLY_PACKAGES.map((pkg) => {
+                      const active = hourlyId === pkg.id;
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => setHourlyId(pkg.id)}
+                          className={`py-1.5 px-2 rounded-xl border text-center transition cursor-pointer ${
+                            active
+                              ? "bg-[#000B3B] text-white border-[#000B3B]"
+                              : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0] hover:border-[#FEC401]"
+                          }`}
+                        >
+                          <span className="block text-[11px] font-bold leading-tight">{pkg.label}</span>
+                          <span className={`block text-[9.5px] ${active ? "text-[#FEC401]" : "text-[#64748B]"}`}>
+                            ({pkg.sub})
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-              ) : (
+              )}
+
+              {serviceType === "daily" && (
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Hire by the Day
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {DAILY_PACKAGES.map((pkg) => {
+                      const active = dailyId === pkg.id;
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => setDailyId(pkg.id)}
+                          className={`py-1.5 px-2 rounded-xl border text-center transition cursor-pointer ${
+                            active
+                              ? "bg-[#000B3B] text-white border-[#000B3B]"
+                              : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0] hover:border-[#FEC401]"
+                          }`}
+                        >
+                          <span className="block text-[11px] font-bold leading-tight">{pkg.label}</span>
+                          <span className={`block text-[9.5px] ${active ? "text-[#FEC401]" : "text-[#64748B]"}`}>
+                            ({pkg.sub})
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {serviceType === "transfer" && (
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Transfer Type
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setTransferMode("airport")}
+                      className={`h-11 px-2.5 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                        transferMode === "airport"
+                          ? "bg-[#000B3B] text-white border-[#000B3B]"
+                          : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0]"
+                      }`}
+                    >
+                      <Plane className="w-3.5 h-3.5 text-[#FEC401]" />
+                      <span>Airport</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTransferMode("railway")}
+                      className={`h-11 px-2.5 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                        transferMode === "railway"
+                          ? "bg-[#000B3B] text-white border-[#000B3B]"
+                          : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0]"
+                      }`}
+                    >
+                      <Train className="w-3.5 h-3.5 text-[#FEC401]" />
+                      <span>Railway Stn</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {serviceType === "outstation" && (
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
                     <span>Drop Destination</span>
                     <span className="flex gap-1">
-                      {["Puri", "Konark", "BBI Airport"].map((dest) => (
+                      {["Puri", "Konark", "Bhubaneswar"].map((dest) => (
                         <button
                           key={dest}
                           type="button"
@@ -437,6 +536,34 @@ function CabBookingContent() {
                 </div>
               )}
             </div>
+
+            {/* Pickup / Drop Toggle for Transfers */}
+            {serviceType === "transfer" && (
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => setTransferDirection("pickup")}
+                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                    transferDirection === "pickup"
+                      ? "bg-[#E0E7FF] text-[#000B3B] border-[#02146B]"
+                      : "bg-[#FAF9F5] text-[#64748B] border-[#E2E8F0]"
+                  }`}
+                >
+                  Pickup from {transferMode === "airport" ? "Airport" : "Station"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTransferDirection("drop")}
+                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                    transferDirection === "drop"
+                      ? "bg-[#E0E7FF] text-[#000B3B] border-[#02146B]"
+                      : "bg-[#FAF9F5] text-[#64748B] border-[#E2E8F0]"
+                  }`}
+                >
+                  Drop to {transferMode === "airport" ? "Airport" : "Station"}
+                </button>
+              </div>
+            )}
 
             {/* Date & Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -528,7 +655,7 @@ function CabBookingContent() {
                   Select Your Commercial Cab
                 </h2>
                 <p className="text-xs text-[#64748B]">
-                  {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation} • {pickupDate}
+                  {tripSummaryLabel} • {pickupDate}
                 </p>
               </div>
               <div className="flex items-center gap-2 bg-[#F1F5F9] px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-bold">
@@ -628,9 +755,7 @@ function CabBookingContent() {
                 <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold block">
                   {selectedVehicle.name} • {passengerCount} Pax
                 </span>
-                <strong className="text-sm font-bold block">
-                  {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation}
-                </strong>
+                <strong className="text-sm font-bold block">{tripSummaryLabel}</strong>
                 <span className="text-[11px] text-white/75">
                   {pickupDate} at {pickupTime}
                 </span>
@@ -695,7 +820,7 @@ function CabBookingContent() {
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${showOptionalDetails ? "rotate-180" : ""}`}
                 />
-                <span>+ Add Email, Exact Pickup Address, Flight No. or Note (Optional)</span>
+                <span>+ Add Email, Exact Pickup Address, Flight/Train No. or Note (Optional)</span>
               </button>
 
               {showOptionalDetails && (
@@ -717,12 +842,12 @@ function CabBookingContent() {
                     placeholder="Exact pickup landmark / hotel"
                     className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
                   />
-                  {serviceType === "airport" && (
+                  {serviceType === "transfer" && (
                     <input
                       type="text"
                       value={flightNumber}
                       onChange={(e) => setFlightNumber(e.target.value)}
-                      placeholder="Flight Number (e.g. 6E-214)"
+                      placeholder="Flight / Train Number"
                       className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
                     />
                   )}
@@ -804,9 +929,9 @@ function CabBookingContent() {
                 <div className="p-4 grid grid-cols-2 gap-3 divide-x divide-[#E5ECE5]">
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Route</span>
+                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Trip</span>
                       <strong className="text-xs font-bold text-[#0F172A] block truncate">
-                        {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation}
+                        {tripSummaryLabel}
                       </strong>
                     </div>
                     <div>
@@ -854,9 +979,7 @@ function CabBookingContent() {
                 </button>
                 <a
                   href={`${COMPANY_CONFIG.contact.whatsAppLink}?text=${encodeURIComponent(
-                    `Hi Cabjatra Dispatch, I just booked reference ${bookingReference} (${pickupCity} to ${
-                      serviceType === "hourly" ? hourlyPackage : dropLocation
-                    }) on ${pickupDate}. Please confirm my driver allocation.`
+                    `Hi Cabjatra Dispatch, I just booked reference ${bookingReference} (${tripSummaryLabel}) on ${pickupDate}. Please confirm my driver allocation.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -913,19 +1036,15 @@ function CabBookingContent() {
                   <div className="border border-[#CBD5E1] rounded-xl p-3.5 bg-white">
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-[9px] font-bold uppercase text-[#64748B] block">Origin</span>
-                        <strong className="text-base font-black text-[#000B3B]">{pickupCity}</strong>
+                        <span className="text-[9px] font-bold uppercase text-[#64748B] block">Trip Summary</span>
+                        <strong className="text-sm font-black text-[#000B3B]">{tripSummaryLabel}</strong>
                         <span className="text-[10px] text-[#64748B] block">
                           {pickupDate} at {pickupTime}
                         </span>
                       </div>
-                      <ArrowRight className="w-5 h-5 text-[#000B3B]" />
                       <div className="text-right">
-                        <span className="text-[9px] font-bold uppercase text-[#64748B] block">Destination</span>
-                        <strong className="text-base font-black text-[#000B3B]">
-                          {serviceType === "hourly" ? hourlyPackage : dropLocation}
-                        </strong>
-                        <span className="text-[10px] text-[#15803D] font-bold block">{selectedVehicle.name}</span>
+                        <span className="text-[9px] font-bold uppercase text-[#64748B] block">Vehicle</span>
+                        <strong className="text-sm font-black text-[#000B3B]">{selectedVehicle.name}</strong>
                       </div>
                     </div>
                   </div>

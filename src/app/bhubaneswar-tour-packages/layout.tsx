@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Bhubaneswar Tour Packages — Temple City Sightseeing by Cab | CABJATRA",
+  title: {
+    absolute: "Bhubaneswar Tour Packages | Cabjatra",
+  },
   description:
-    "Explore the Temple City with dedicated private cab tour packages in Bhubaneswar. Visit Lingaraj, Mukteswar, Rajarani, Dhauli Shanti Stupa, Khandagiri Caves & Nandankanan.",
+    "Discover Bhubaneswar with Cabjatra tour packages, featuring visits to iconic temples, historic landmarks, and local attractions for a memorable trip.",
+  keywords: ["Bhubaneswar Tour Packages"],
 };
 
 export default function BhubaneswarTourLayout({

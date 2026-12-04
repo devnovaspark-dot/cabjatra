@@ -3,16 +3,13 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata: Metadata = {
-  title: "Divinity Meets Safe Travel in Puri | Cab Service in Puri — CABJATRA",
+  title: {
+    absolute: "Cab service in Puri | Cabjatra",
+  },
   description:
-    "Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides. 100% commercial yellow-board cabs, zero surge pricing.",
+    "Need a cab in Puri? Choose Cabjatra for convenient, comfortable travel, whether you’re exploring local attractions or arranging a transfer or day trip.",
   keywords: [
-    "Cab Service in Puri",
-    "Puri taxi service",
-    "Jagannath temple cab",
-    "Puri to Konark Marine Drive cab",
-    "Puri cab booking",
-    "CABJATRA Puri",
+    "Cab service in Puri",
   ],
 };
 
@@ -21,7 +18,7 @@ export default function CabServiceInPuriPage() {
     <ServiceDetailPage
       title="Cab Service in Puri"
       subtitle="Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides"
-      heroHeadline="Divinity Meets Safe Travel in Puri"
+      heroHeadline="Cab service in Puri"
       heroSubtitle="Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides"
       tagline="Pilgrimage-ready commercial fleet with courteous drivers who know every temple bypass"
       badge="Puri Dham & Coastal Circuit"

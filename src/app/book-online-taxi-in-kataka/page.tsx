@@ -2,15 +2,19 @@ import React from "react";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata = {
-  title: "Book Online Taxi in Kataka — High Court, SCB Medical & Twin City Transit | CABJATRA",
+  title: {
+    absolute: "Book online taxi in kataka (Cuttack) | Cabjatra",
+  },
   description:
-    "Book online taxi in Kataka with CABJATRA. Guaranteed non-cancelled cabs for Orissa High Court, SCB Medical College, CDA sectors, and Twin-City NH-16 highway transit.",
+    "Explore Cuttack with Cabjatra. Book your taxi online for a convenient ride and an easy way to get where you need to go.",
+  keywords: ["Book online taxi in kataka"],
 };
 
 export default function BookOnlineTaxiInKatakaPage() {
   return (
     <ServiceDetailPage
       title="Book Online Taxi in Kataka"
+      heroHeadline="Book online taxi in kataka"
       subtitle="High Court legal appointments, SCB Medical transit, and Twin-City NH-16 express rides"
       tagline="Punctual corporate mobility, healthcare transfers, and legal transit connecting Kataka & Bhubaneswar"
       badge="Kataka Silver City & Twin-City NH-16"

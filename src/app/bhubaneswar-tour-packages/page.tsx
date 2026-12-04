@@ -191,7 +191,7 @@ export default function BhubaneswarTourPackagesPage() {
 
   return (
     <TourPackageDetailPage
-      title="Bhubaneswar Tour Packages"
+      title="Bhubaneswar Tour Packages | Cabjatra"
       subtitle="Explore the Temple City of India with private commercial AC cabs, experienced chauffeurs, and flexible temple sightseeing"
       tagline="Curated Temple City circuits covering Lingaraj, Mukteswar, Dhauli Peace Pagoda & Khandagiri Caves"
       badge="Ekamra Kshetra & Temple City Heritage Trail"
