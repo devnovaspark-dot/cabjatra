@@ -240,6 +240,11 @@ export const Navbar: React.FC = () => {
                         }`}
                       />
                       <span>Book a Cab</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesTab === "cab" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
+                        }`}
+                      />
                     </button>
 
                     <button
@@ -260,6 +265,11 @@ export const Navbar: React.FC = () => {
                         }`}
                       />
                       <span>Book a Tour</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesTab === "tour" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
+                        }`}
+                      />
                     </button>
                   </div>
 

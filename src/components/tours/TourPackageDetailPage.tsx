@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { TESTIMONIALS_DATA } from "@/data/testimonials";
+import { DateInputDMY } from "@/components/common/DateInputDMY";
 
 export interface TourDestinationItem {
   title: string;
@@ -883,11 +884,10 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                 <span>Tour Start Date</span>
               </label>
               <div className="relative">
-                <input
-                  type="date"
+                <DateInputDMY
                   value={tourDate}
-                  onChange={(e) => setTourDate(e.target.value)}
-                  className="w-full h-12 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition-all shadow-2xs"
+                  onChange={setTourDate}
+                  className="w-full h-12 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FEC401] focus-within:border-[#FEC401] shadow-2xs"
                   required
                 />
               </div>

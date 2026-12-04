@@ -195,7 +195,7 @@ export const HeroSection: React.FC = () => {
   const currentMilestone = PASSING_MILESTONES[milestoneIndex];
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-28 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
+    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
       
       {/* =========================================================================
           LAYER 1: FULL REALISTIC ODISHA SKY & ATMOSPHERE (SPANS ENTIRE BACKGROUND)
@@ -403,16 +403,23 @@ export const HeroSection: React.FC = () => {
           className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,11,59,0.42)_0%,transparent_72%)]"
         />
 
-        <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-bold font-display tracking-tight text-white leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
-          Book your cab hassle-free.
+        <h1 className="text-[30px] sm:text-[54px] lg:text-[62px] font-extrabold font-display tracking-[-0.02em] text-white leading-[1.08] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] max-w-3xl mx-auto">
+          Book your cab{" "}
+          <span className="bg-gradient-to-r from-[#FEF08A] via-[#FEC401] to-[#F59E0B] bg-clip-text text-transparent">
+            hassle-free.
+          </span>
         </h1>
 
-        <p className="text-xs sm:text-base text-white/95 max-w-md sm:max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+        <p className="text-[13px] sm:text-[17px] text-[#F1F5F9]/90 max-w-md sm:max-w-2xl mx-auto font-normal tracking-[0.005em] leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
           No cancellation, no surge price and no last-minute change of schedule.
         </p>
 
-        <p className="text-xs sm:text-base font-semibold text-[#FEC401] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-          Book your cab with Cab Jatra now, 10% discount.
+        <p className="text-[13px] sm:text-[17px] font-medium text-white/95 tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          Book your cab with{" "}
+          <span className="font-bold text-white">Cab Jatra</span> now,{" "}
+          <span className="font-extrabold text-[#FEC401] underline decoration-[#FEC401]/50 decoration-2 underline-offset-4">
+            10% discount.
+          </span>
         </p>
 
         {/* Primary CTA Button */}

@@ -240,47 +240,93 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             
-            {/* Left 6 Columns: The Narrative Arc */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#000B3B] bg-white px-3.5 py-1.5 rounded-full border border-[#CBD5E1] shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-                <span>The Story of CabJatra</span>
+            {/* Left 6 Columns: The Narrative Arc (Aligned Top-to-Bottom with Right Card) */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#000B3B] bg-white px-3.5 py-1.5 rounded-full border border-[#CBD5E1] shadow-2xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span>The Story of CabJatra</span>
+                </div>
+
+                <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#000B3B] leading-tight">
+                  Restoring Dignity &amp; Trust to <br />
+                  <span className="text-[#B45309]">Odisha Highway Travel.</span>
+                </h2>
+
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  Every year, hundreds of thousands of pilgrims, families, and corporate executives arrive in Odisha. Yet, the initial moment of arrival is all too frequently marred by street chaos: sudden cancellations on generic ride-hailing apps, unpermitted private white-plate cars with broken ACs, and aggressive 3x surge extortion during peak heat or festival seasons.
+                </p>
+
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  We founded <strong>CabJatra</strong> on a simple principle: <em>travelers in Odisha deserve unwavering certainty</em>. By operating a dedicated human dispatch desk, enforcing 100% yellow-board commercial licensing, and guaranteeing locked fixed tariffs, we eliminate transit anxiety so you can focus on the sacred beauty of Odisha.
+                </p>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#000B3B] leading-tight">
-                Restoring Dignity &amp; Trust to <br />
-                <span className="text-[#B45309]">Odisha Highway Travel.</span>
-              </h2>
+              {/* 3 Clean Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold text-[#0F172A]">STA Verified</span>
+                    <span className="block text-[11px] text-[#64748B]">100% Yellow-Board Fleet</span>
+                  </div>
+                </div>
 
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Every year, hundreds of thousands of pilgrims, families, and corporate executives arrive in Odisha. Yet, the initial moment of arrival is all too frequently marred by street chaos: sudden cancellations on generic ride-hailing apps, unpermitted private white-plate cars with broken ACs, and aggressive 3x surge extortion during peak heat or festival seasons.
-              </p>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
+                    <PhoneCall className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold text-[#0F172A]">Human Dispatch</span>
+                    <span className="block text-[11px] text-[#64748B]">24/7 Odisha Ops Desk</span>
+                  </div>
+                </div>
 
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                We founded <strong>CabJatra</strong> on a simple principle: <em>travelers in Odisha deserve unwavering certainty</em>. By operating a dedicated human dispatch desk, enforcing 100% yellow-board commercial licensing, and guaranteeing locked fixed tariffs, we eliminate transit anxiety so you can focus on the sacred beauty of Odisha.
-              </p>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
+                    <Compass className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold text-[#0F172A]">All 30 Districts</span>
+                    <span className="block text-[11px] text-[#64748B]">Airports, Temples &amp; Tours</span>
+                  </div>
+                </div>
+              </div>
 
-              {/* The Odia Hospitality Pledge */}
-              <div className="p-5 rounded-2xl bg-white border-l-4 border-[#000B3B] border border-[#E2E8F0] shadow-xs space-y-1 mt-3">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#000B3B] block">
-                  The Cultural Ethos: Atithi Devo Bhava
+              {/* Clean Odia Hospitality Pledge Card (Anchored to Bottom, Zero Animations) */}
+              <div className="p-5 rounded-2xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#001162] shadow-xs space-y-3">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#001162] flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span>The Cultural Ethos: Atithi Devo Bhava</span>
                 </span>
-                <p className="text-xs text-[#334155] italic font-medium leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#334155] italic font-medium leading-relaxed">
                   &ldquo;A guest arriving in Odisha is not a transaction; they are sacred. Our drivers take pride in courteous hospitality, punctuality, and ensuring every family reaches safely.&rdquo;
                 </p>
+                <div className="pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between text-[11px]">
+                  <span className="text-[#64748B] font-semibold">Odisha Commercial Mobility Standard</span>
+                  <Link
+                    href="/book-cab"
+                    className="inline-flex items-center gap-1 font-bold text-[#001162] hover:underline"
+                  >
+                    <span>Book Assured Cab</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#D97706]" />
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* Right 6 Columns: Executive Showdown Card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-[#E2E8F0] bg-white shadow-xl overflow-hidden">
+            <div className="lg:col-span-6 flex">
+              <div className="rounded-3xl border border-[#E2E8F0] bg-white shadow-xl overflow-hidden w-full flex flex-col justify-between">
                 {/* Executive Header */}
                 <div className="p-4 sm:p-5 bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] text-white flex items-center justify-between border-b border-white/10">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                       <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#FEC401] block">
                         Comparative Mobility Standard
                       </span>

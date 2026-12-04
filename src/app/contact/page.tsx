@@ -105,6 +105,27 @@ export default function ContactPage() {
           <p className="text-xs sm:text-base text-white/90 max-w-xl mx-auto font-normal leading-relaxed">
             Direct coordination for airport arrivals, outstation highway transfers, and verified cab bookings across Odisha.
           </p>
+
+          {/* Hero Primary CTAs */}
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/book-cab"
+              className="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition"
+            >
+              <Car className="w-4 h-4 text-[#001162]" />
+              <span>Book a Cab Online</span>
+              <ArrowRight className="w-4 h-4 text-[#001162]" />
+            </Link>
+            <a
+              href={COMPANY_CONFIG.contact.whatsAppLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition"
+            >
+              <MessageSquare className="w-4 h-4 text-[#25D366]" />
+              <span>WhatsApp 24/7 Desk</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -693,6 +714,44 @@ export default function ContactPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CLOSING BOOKING CTA CARD ================= */}
+      <section className="py-10 sm:py-14 bg-[#FAF9F5]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-[#001162] text-white p-6 sm:p-10 border border-[#FEC401]/35 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FEC401]">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Zero Cancellation • 10% Advance After Verification</span>
+              </span>
+              <h2 className="text-xl sm:text-3xl font-bold font-display text-white leading-tight">
+                Ready to Confirm Your Odisha Cab?
+              </h2>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                Lock your pre-verified commercial AC sedan, Innova Crysta, or Tempo Traveller online in under 60 seconds, or speak directly with our Odisha dispatch desk.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
+              <Link
+                href="/book-cab"
+                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md hover:brightness-105 transition"
+              >
+                <Car className="w-4 h-4 text-[#001162]" />
+                <span>Book Your Cab Now</span>
+                <ArrowRight className="w-4 h-4 text-[#001162]" />
+              </Link>
+              <a
+                href={`tel:${COMPANY_CONFIG.contact.phoneRaw}`}
+                className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition"
+              >
+                <Phone className="w-4 h-4 text-[#FEC401]" />
+                <span>Call 24/7 Dispatch</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

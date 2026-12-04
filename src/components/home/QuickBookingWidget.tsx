@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { DateInputDMY } from "@/components/common/DateInputDMY";
+import { TimeInputAMPM } from "@/components/common/TimeInputAMPM";
 import {
   MapPin,
   Calendar,
@@ -94,7 +96,7 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
   };
 
   return (
-    <div className="w-full card-skeuo-dark rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white transition-all duration-300 relative overflow-hidden shadow-2xl border border-[#FEC401]/35">
+    <div className="w-full bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white relative shadow-2xl border border-[#FEC401]/35">
       {/* Top Amber Corner Glow */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#FEC401]/12 rounded-full blur-3xl pointer-events-none" />
 
@@ -111,10 +113,10 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
                 setServiceType(tab.id);
                 setSubOption(tab.defaultSub);
               }}
-              className={`py-2.5 px-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 select-none cursor-pointer ${
+              className={`py-2.5 px-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 select-none cursor-pointer ${
                 isActive
-                  ? "btn-skeuo-gold text-[#001162] font-bold shadow-sm"
-                  : "text-white/85 hover:text-white hover:bg-white/10"
+                  ? "bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-bold shadow-sm"
+                  : "text-white/85 hover:text-white"
               }`}
             >
               <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#001162]" : "text-[#FEC401]"}`} />
@@ -188,19 +190,16 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
             <span>Date &amp; Time</span>
           </label>
           <div className="grid grid-cols-2 gap-1.5">
-            <input
-              type="date"
+            <DateInputDMY
               value={pickupDate}
-              onChange={(e) => setPickupDate(e.target.value)}
-              className="w-full h-11 px-2 rounded-xl border border-white/20 bg-white text-[11px] font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
+              onChange={setPickupDate}
+              className="w-full h-11 px-2.5 rounded-xl border border-white/20 bg-white text-[11px] font-bold text-[#0F172A] shadow-sm focus-within:ring-2 focus-within:ring-[#FEC401]"
               required
             />
-            <input
-              type="time"
+            <TimeInputAMPM
               value={pickupTime}
-              onChange={(e) => setPickupTime(e.target.value)}
-              className="w-full h-11 px-2 rounded-xl border border-white/20 bg-white text-[11px] font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
-              required
+              onChange={setPickupTime}
+              className="w-full h-11 px-2.5 rounded-xl border border-white/20 bg-white text-[11px] font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
             />
           </div>
         </div>
@@ -209,10 +208,10 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
         <div className="lg:col-span-2 flex flex-col justify-end sm:col-span-2">
           <button
             type="submit"
-            className="w-full h-11 rounded-xl font-bold text-xs text-[#001162] btn-skeuo-gold flex items-center justify-center gap-1.5 group select-none cursor-pointer"
+            className="w-full h-11 rounded-xl font-bold text-xs text-[#001162] bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] flex items-center justify-center gap-1.5 select-none cursor-pointer shadow-md"
           >
             <span>Book Cab</span>
-            <ArrowRight className="w-4 h-4 text-[#001162] group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#001162]" />
           </button>
         </div>
       </form>

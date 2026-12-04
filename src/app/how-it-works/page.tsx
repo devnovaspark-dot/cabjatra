@@ -29,6 +29,7 @@ import {
 import { COMPANY_CONFIG } from "@/data/company";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { Icon3DCheck, Icon3DCross } from "@/components/common/Icon3DBadges";
+import { QuickBookingWidget } from "@/components/home/QuickBookingWidget";
 
 /**
  * Photorealistic Top-Down Executive Commercial Sedan SVG
@@ -550,6 +551,11 @@ export default function HowItWorksPage() {
             </span>
           </div>
         </div>
+      </section>
+
+      {/* QUICK BOOKING FORM (MATCHES HOMEPAGE) */}
+      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6">
+        <QuickBookingWidget />
       </section>
 
       {/* ================= SECTION 1: INTERACTIVE HIGHWAY SIMULATION (HOW IT WORKS / STEP-BY-STEP) ================= */}

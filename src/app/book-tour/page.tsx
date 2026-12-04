@@ -23,6 +23,7 @@ import { COMPANY_CONFIG } from "@/data/company";
 import { WhatsAppConsentCheckbox } from "@/components/common/WhatsAppConsentCheckbox";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { GlassCelebrationOrb } from "@/components/common/GlassCelebrationOrb";
+import { DateInputDMY } from "@/components/common/DateInputDMY";
 
 function getFormattedDateOffset(days: number): string {
   const d = new Date();
@@ -341,11 +342,10 @@ function TourBookingContent() {
                     </button>
                   </span>
                 </label>
-                <input
-                  type="date"
+                <DateInputDMY
                   value={travelDate}
-                  onChange={(e) => setTravelDate(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                  onChange={setTravelDate}
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FEC401]"
                 />
               </div>
 

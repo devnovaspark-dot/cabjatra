@@ -28,6 +28,8 @@ import { COMPANY_CONFIG } from "@/data/company";
 import { VEHICLE_FLEET } from "@/data/vehicles";
 import { WhatsAppConsentCheckbox } from "@/components/common/WhatsAppConsentCheckbox";
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { DateInputDMY, formatDateDMY } from "@/components/common/DateInputDMY";
+import { TimeInputAMPM, formatTimeAMPM } from "@/components/common/TimeInputAMPM";
 import { GlassCelebrationOrb } from "@/components/common/GlassCelebrationOrb";
 
 function getFormattedDateOffset(days: number): string {
@@ -159,10 +161,13 @@ function CabBookingContent() {
   const goToStep = (target: number) => {
     setSlideDir(target >= currentStep ? "next" : "prev");
     setCurrentStep(target);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
   };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [currentStep]);
 
   const selectedVehicle =
     VEHICLE_FLEET.find((v) => v.id === selectedVehicleId) || VEHICLE_FLEET[1];
@@ -274,7 +279,7 @@ function CabBookingContent() {
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
       {/* Top Header with Smiling Traveler & Cab Background */}
-      <div className="relative overflow-hidden pt-32 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+      <div className="relative overflow-hidden pt-28 sm:pt-30 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=1920&auto=format&fit=crop"
@@ -364,36 +369,15 @@ function CabBookingContent() {
           <form
             key="step-1"
             onSubmit={handleStep1Next}
-            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] min-h-[560px] sm:min-h-[520px] flex flex-col justify-between gap-5 ${
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
+            <div className="space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
                 Select City &amp; Booking Purpose
               </h2>
-              {serviceType === "outstation" && (
-                <div className="inline-flex p-0.5 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
-                  <button
-                    type="button"
-                    onClick={() => setTripWay("oneway")}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                      tripWay === "oneway" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
-                    }`}
-                  >
-                    One-Way
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTripWay("round")}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                      tripWay === "round" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
-                    }`}
-                  >
-                    Round-Trip
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* 4 Purpose Options matching FRD */}
@@ -586,6 +570,26 @@ function CabBookingContent() {
               )}
             </div>
 
+            {/* Outstation Trip Type Dropdown */}
+            {serviceType === "outstation" && (
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                  Trip Type
+                </label>
+                <div className="relative">
+                  <select
+                    value={tripWay}
+                    onChange={(e) => setTripWay(e.target.value as "oneway" | "round")}
+                    className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
+                  >
+                    <option value="oneway">One-Way</option>
+                    <option value="round">Round-Trip</option>
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#64748B] absolute right-3 top-3.5 pointer-events-none" />
+                </div>
+              </div>
+            )}
+
             {/* Pickup / Drop Toggle for Transfers */}
             {serviceType === "transfer" && (
               <div className="grid grid-cols-2 gap-2 pt-0.5">
@@ -683,11 +687,10 @@ function CabBookingContent() {
                     ))}
                   </span>
                 </label>
-                <input
-                  type="date"
+                <DateInputDMY
                   value={pickupDate}
-                  onChange={(e) => setPickupDate(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                  onChange={setPickupDate}
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FEC401]"
                 />
               </div>
 
@@ -714,13 +717,13 @@ function CabBookingContent() {
                     ))}
                   </span>
                 </label>
-                <input
-                  type="time"
+                <TimeInputAMPM
                   value={pickupTime}
-                  onChange={(e) => setPickupTime(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                  onChange={setPickupTime}
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
                 />
               </div>
+            </div>
             </div>
 
             <div className="pt-2">
@@ -739,7 +742,7 @@ function CabBookingContent() {
         {currentStep === 2 && (
           <div
             key="step-2"
-            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+            className={`bg-white rounded-3xl p-4 sm:p-6 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-3.5 ${
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
@@ -749,7 +752,7 @@ function CabBookingContent() {
                   Select Your Commercial Cab
                 </h2>
                 <p className="text-xs text-[#64748B]">
-                  {tripSummaryLabel} • {pickupDate}
+                  {tripSummaryLabel} • {formatDateDMY(pickupDate)}
                 </p>
               </div>
               <div className="flex items-center gap-2 bg-[#F1F5F9] px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-bold">
@@ -772,7 +775,7 @@ function CabBookingContent() {
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {VEHICLE_FLEET.map((v) => {
                 const isSelected = selectedVehicleId === v.id;
                 const est = calculateEstimatedFare(v.category).total;
@@ -781,7 +784,7 @@ function CabBookingContent() {
                     key={v.id}
                     type="button"
                     onClick={() => setSelectedVehicleId(v.id)}
-                    className={`w-full p-3.5 rounded-2xl border text-left transition-all flex items-center gap-4 cursor-pointer ${
+                    className={`w-full p-2.5 sm:p-3 rounded-2xl border text-left transition-all flex items-center gap-3.5 cursor-pointer ${
                       isSelected
                         ? "border-[#000B3B] bg-[#FAF9F5] ring-2 ring-[#FEC401] shadow-sm"
                         : "border-[#E2E8F0] bg-white hover:border-[#FEC401]/70"
@@ -839,22 +842,31 @@ function CabBookingContent() {
           <form
             key="step-3"
             onSubmit={handleSubmitBooking}
-            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+            className={`bg-white rounded-3xl p-4 sm:p-6 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-4 ${
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
             {/* Compact Inline Trip Summary Banner */}
-            <div className="p-4 rounded-2xl bg-[#000B3B] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#000B3B] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
               <div className="min-w-0 flex-1 space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold block">
-                  {selectedVehicle.name} • {passengerCount} Pax
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold">
+                    {selectedVehicle.name} • {passengerCount} Pax
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => goToStep(1)}
+                    className="text-[10px] font-semibold text-white/70 hover:text-[#FEC401] underline cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                </div>
                 <strong className="text-sm font-bold block leading-snug">{tripSummaryLabel}</strong>
                 <span className="text-[11px] text-white/75 block">
-                  {pickupDate} at {pickupTime}
+                  {formatDateDMY(pickupDate)} at {formatTimeAMPM(pickupTime)}
                 </span>
               </div>
-              <div className="shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/15 sm:pl-4 sm:text-right">
+              <div className="shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/15 sm:pl-4 sm:text-right">
                 <span className="text-xl font-black text-[#FEC401] font-mono block leading-tight">
                   ₹{fares.total.toLocaleString("en-IN")}
                 </span>
@@ -864,18 +876,18 @@ function CabBookingContent() {
               </div>
             </div>
 
-            <div className="space-y-3.5">
-              <div>
+            <div className="space-y-3">
+              <div className="flex items-baseline justify-between gap-2 flex-wrap">
                 <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">
                   Passenger &amp; Contact Details
                 </h2>
-                <p className="text-[11.5px] text-[#64748B] mt-0.5">
-                  We&apos;ll send your booking voucher and assigned driver details on WhatsApp.
-                </p>
+                <span className="text-[11px] text-[#64748B]">
+                  Voucher &amp; driver details sent via WhatsApp
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="space-y-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
                   <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
                     Full Name *
                   </label>
@@ -894,12 +906,14 @@ function CabBookingContent() {
                   )}
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                    WhatsApp Mobile (+91) *
+                    WhatsApp Mobile *
                   </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
+                  <div className="flex items-center h-11 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FEC401] focus-within:border-[#FEC401] transition overflow-hidden">
+                    <span className="px-3 h-full flex items-center text-xs font-bold text-[#001162] bg-[#F1F5F9] border-r border-[#CBD5E1] shrink-0">
+                      +91
+                    </span>
                     <input
                       type="tel"
                       inputMode="numeric"
@@ -907,7 +921,7 @@ function CabBookingContent() {
                       value={passengerPhone}
                       onChange={(e) => setPassengerPhone(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                      className="w-full h-full px-3 bg-transparent text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
                     />
                   </div>
                   {formErrors.phone && (
@@ -935,40 +949,50 @@ function CabBookingContent() {
               </button>
 
               {showOptionalDetails && (
-                <div className="mt-3 p-3.5 sm:p-4 rounded-2xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="mt-2.5 p-3 rounded-xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
+                    <Mail className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-3 pointer-events-none" />
                     <input
                       type="email"
                       value={passengerEmail}
                       onChange={(e) => setPassengerEmail(e.target.value)}
-                      placeholder="Email address (optional)"
-                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                      placeholder="Email (optional)"
+                      className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                     />
                   </div>
                   <input
                     type="text"
                     value={pickupAddress}
                     onChange={(e) => setPickupAddress(e.target.value)}
-                    placeholder="Exact pickup landmark / hotel"
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                    placeholder="Pickup landmark / hotel"
+                    className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                   />
-                  {serviceType === "transfer" && (
+                  {serviceType === "transfer" ? (
                     <input
                       type="text"
                       value={flightNumber}
                       onChange={(e) => setFlightNumber(e.target.value)}
-                      placeholder="Flight / Train Number"
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                      placeholder="Flight / Train No."
+                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                    />
+                  ) : (
+                    <input
+                      type="text"
+                      value={specialRequests}
+                      onChange={(e) => setSpecialRequests(e.target.value)}
+                      placeholder="Notes for driver"
+                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                     />
                   )}
-                  <input
-                    type="text"
-                    value={specialRequests}
-                    onChange={(e) => setSpecialRequests(e.target.value)}
-                    placeholder="Special notes for driver"
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition sm:col-span-2"
-                  />
+                  {serviceType === "transfer" && (
+                    <input
+                      type="text"
+                      value={specialRequests}
+                      onChange={(e) => setSpecialRequests(e.target.value)}
+                      placeholder="Special notes for driver"
+                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition sm:col-span-3"
+                    />
+                  )}
                 </div>
               )}
             </div>
@@ -1048,7 +1072,7 @@ function CabBookingContent() {
                     <div>
                       <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Schedule</span>
                       <span className="text-xs font-semibold text-[#02146B] block">
-                        {pickupDate} at {pickupTime}
+                        {formatDateDMY(pickupDate)} at {formatTimeAMPM(pickupTime)}
                       </span>
                     </div>
                     <div>
