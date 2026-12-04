@@ -424,7 +424,9 @@ export const HowItWorksSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>The Pre-Booked Guarantee</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">\n            How CABJATRA Works\n          </h2>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
+            How CABJATRA Works
+          </h2>
           <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
             Our 4-step verified dispatch model guarantees zero cancellations, a 100% yellow-board commercial fleet, and transparent Odisha cab tariffs for every outstation cab booking and airport taxi transfer.
           </p>
