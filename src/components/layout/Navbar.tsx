@@ -425,33 +425,6 @@ export const Navbar: React.FC = () => {
                   {servicesTab === "tour" && (
                     <div className="pt-3.5 space-y-2.5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {/* 1. Odisha Tour Package by Cab */}
-                        <Link
-                          href="/odisha-tour-package-by-cab"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-2.5 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401]/70 transition-all duration-150 shadow-xs hover:shadow-md"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="relative w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform">
-                              <Image
-                                src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=200&auto=format&fit=crop"
-                                alt="Odisha Tour Package by Cab"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-xs font-bold text-[#0F172A] group-hover:text-[#000B3B] truncate">
-                                Odisha Tour Package
-                              </span>
-                              <span className="block text-[10px] text-[#64748B] font-medium truncate">
-                                Puri &bull; Konark &bull; Chilika
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#000B3B] group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
-                        </Link>
-
                         {/* 2. Odisha Sightseeing Tour Packages */}
                         <Link
                           href="/odisha-sightseeing-tour-packages"
@@ -846,21 +819,6 @@ export const Navbar: React.FC = () => {
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
                       <span>Curated Odisha Tour Packages:</span>
                     </div>
-
-                    {/* 1. Odisha Tour Package by Cab */}
-                    <Link
-                      href="/odisha-tour-package-by-cab"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Palmtree className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Odisha Tour Package by Cab</span>
-                      </div>
-                      <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
-                        Golden Triangle
-                      </span>
-                    </Link>
 
                     {/* 2. Odisha Sightseeing Tour Packages */}
                     <Link

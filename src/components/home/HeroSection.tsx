@@ -336,7 +336,7 @@ export const HeroSection: React.FC = () => {
         {/* Action CTAs */}
         <div className="pt-0.5 flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto">
           <Link
-            href="/odisha-tour-package-by-cab"
+            href="/odisha-sightseeing-tour-packages"
             className="w-full sm:w-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.6)] hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/60"
           >
             <Compass className="w-4 h-4 text-[#001162]" />

@@ -1,7 +1,10 @@
 import React from "react";
+import { notFound } from "next/navigation";
 import { TourPackageDetailPage } from "@/components/tours/TourPackageDetailPage";
 
 export default function OdishaTourPackageByCabPage() {
+  // Temporarily hidden per user request; remove this line when ready to re-enable.
+  notFound();
   const destinations = [
     {
       title: "Bhubaneswar – The Temple City",

@@ -379,21 +379,6 @@ export const Footer: React.FC = () => {
 
               <li>
                 <Link
-                  href="/odisha-tour-package-by-cab"
-                  className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 hover:border-[#FEC401]/50 border border-white/10 block group transition-all"
-                >
-                  <div className="flex items-center justify-between text-white group-hover:text-[#FEC401] transition-colors font-semibold">
-                    <span>Odisha Tour Package by Cab</span>
-                    <ArrowRight className="w-3 h-3 text-[#FEC401] group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div className="text-[10px] text-[#F1F5F9]/70 mt-0.5">
-                    <span>Golden Triangle, Chilika &amp; Coastal Circuits</span>
-                  </div>
-                </Link>
-              </li>
-
-              <li>
-                <Link
                   href="/book-cab?service=outstation&to=Puri%20Golden%20Beach"
                   className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 hover:border-[#FEC401]/50 border border-white/10 block group transition-all"
                 >
@@ -527,13 +512,6 @@ export const Footer: React.FC = () => {
             <Compass className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>Tour Packages:</span>
           </span>
-          <Link
-            href="/odisha-tour-package-by-cab"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/70 hover:border-[#FEC401]/60 border border-white/10 text-[11px] text-white transition-all"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-            <span>Odisha Cab Tour</span>
-          </Link>
           <Link
             href="/odisha-sightseeing-tour-packages"
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/70 hover:border-[#FEC401]/60 border border-white/10 text-[11px] text-white transition-all"
