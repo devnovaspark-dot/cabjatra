@@ -34,7 +34,7 @@ export const PopularJourneysSection: React.FC = () => {
         {/* Asymmetric Bento Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* BENTO 1: THE ICONIC CORRIDOR (BHUBANESWAR TO PURI) — 7 Columns, Large Feature */}
-          <div className="lg:col-span-7 card-skeuo-dark rounded-2xl sm:rounded-3xl overflow-hidden relative group flex flex-col justify-between min-h-[300px] sm:min-h-[420px] border border-white/10 shadow-2xl">
+          <div className="lg:col-span-7 card-skeuo-dark rounded-2xl sm:rounded-3xl overflow-hidden relative group flex flex-col justify-between min-h-[245px] sm:min-h-[420px] border border-white/10 shadow-2xl">
             {/* Top Amber Ambient Sheen */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-[#FEC401]/15 rounded-full blur-3xl pointer-events-none z-10" />
 

@@ -60,28 +60,29 @@ function BookingOptionIllustration({ kind }: { kind: HeroBookingOption["kind"] }
   if (kind === "4h" || kind === "8h" || kind === "12h") {
     const arcEnd =
       kind === "4h"
-        ? "M 12 4 A 8 8 0 0 1 18.93 8"
+        ? "M 14 4 A 10 10 0 0 1 22.66 9"
         : kind === "8h"
-          ? "M 12 4 A 8 8 0 0 1 12 20"
-          : "M 12 4 A 8 8 0 1 1 4 12";
+          ? "M 14 4 A 10 10 0 0 1 14 24"
+          : "M 14 4 A 10 10 0 1 1 4 14";
     return (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" stroke="rgba(255,255,255,0.28)" strokeWidth="1.75" />
-        <path d={arcEnd} stroke="#FEC401" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="12" r="1.25" fill="#FEC401" />
+      <svg viewBox="0 0 28 28" className="w-4 h-4 sm:w-7 sm:h-7 shrink-0" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="10" stroke="rgba(255,255,255,0.32)" strokeWidth="1.75" />
+        <path d={arcEnd} stroke="#FEC401" strokeWidth="2.25" strokeLinecap="round" />
+        <circle cx="14" cy="14" r="1.5" fill="#FEC401" />
+        <path d="M14 14 V8.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     );
   }
 
   const days = kind === "1d" ? 1 : kind === "2d" ? 2 : 3;
   return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" aria-hidden="true">
-      <rect x="3.5" y="5" width="17" height="15" rx="3" stroke="rgba(255,255,255,0.35)" strokeWidth="1.6" />
-      <path d="M3.5 9.5 H20.5" stroke="rgba(255,255,255,0.25)" strokeWidth="1.4" />
-      <path d="M8 3.5 V6.5 M16 3.5 V6.5" stroke="#FEC401" strokeWidth="1.75" strokeLinecap="round" />
-      {days >= 1 && <rect x="6.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
-      {days >= 2 && <rect x="10.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
-      {days >= 3 && <rect x="14.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
+    <svg viewBox="0 0 28 28" className="w-4 h-4 sm:w-7 sm:h-7 shrink-0" fill="none" aria-hidden="true">
+      <rect x="4" y="6" width="20" height="17" rx="3.5" stroke="rgba(255,255,255,0.38)" strokeWidth="1.75" />
+      <path d="M4 11.5 H24" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+      <path d="M9.5 4 V7.5 M18.5 4 V7.5" stroke="#FEC401" strokeWidth="1.9" strokeLinecap="round" />
+      {days >= 1 && <rect x="7.75" y="14.75" width="3" height="3" rx="0.8" fill="#FEC401" />}
+      {days >= 2 && <rect x="12.5" y="14.75" width="3" height="3" rx="0.8" fill="#FEC401" />}
+      {days >= 3 && <rect x="17.25" y="14.75" width="3" height="3" rx="0.8" fill="#FEC401" />}
     </svg>
   );
 }
@@ -194,7 +195,7 @@ export const HeroSection: React.FC = () => {
   const currentMilestone = PASSING_MILESTONES[milestoneIndex];
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
+    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-28 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
       
       {/* =========================================================================
           LAYER 1: FULL REALISTIC ODISHA SKY & ATMOSPHERE (SPANS ENTIRE BACKGROUND)
@@ -393,26 +394,32 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          LAYER 2: HERO HEADLINE, EXACT COPY, PRIMARY CTA & COMPACT BOOKING OPTIONS
+          LAYER 2: HERO HEADLINE, EXACT COPY, PRIMARY CTA & CARDLESS DURATION ROW
           ========================================================================= */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-3 sm:space-y-3.5 mt-1 sm:mt-0">
-        <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-display tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
+      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-2 sm:space-y-4 mt-1 sm:mt-0">
+        {/* Soft radial contrast scrim (invisible edges, improves legibility across all sky times) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,11,59,0.42)_0%,transparent_72%)]"
+        />
+
+        <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-bold font-display tracking-tight text-white leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
           Book your cab hassle-free.
         </h1>
 
-        <p className="text-sm sm:text-base text-white/95 max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+        <p className="text-xs sm:text-base text-white/95 max-w-md sm:max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           No cancellation, no surge price and no last-minute change of schedule.
         </p>
 
-        <p className="text-sm sm:text-base font-semibold text-[#FEC401] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+        <p className="text-xs sm:text-base font-semibold text-[#FEC401] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           Book your cab with Cab Jatra now, 10% discount.
         </p>
 
         {/* Primary CTA Button */}
-        <div className="pt-1 flex justify-center">
+        <div className="pt-1 sm:pt-1.5 flex justify-center">
           <Link
             href="/book-cab"
-            className="w-full sm:w-auto px-8 sm:px-10 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-[0_6px_24px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/70"
+            className="w-auto px-7 sm:px-10 py-2.5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-[13px] sm:text-base inline-flex items-center justify-center gap-2 sm:gap-2.5 shadow-[0_8px_28px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] ring-4 ring-[#FEC401]/20 hover:ring-[#FEC401]/35 hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/70"
           >
             <Car className="w-4 h-4 sm:w-5 sm:h-5 text-[#001162]" />
             <span>Book a Cab</span>
@@ -420,25 +427,27 @@ export const HeroSection: React.FC = () => {
           </Link>
         </div>
 
-        {/* Clean, Cardless 6 Booking Options (Hourly & Day-wise) */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-x-6 max-w-3xl mx-auto">
+        {/* Clean, Cardless 6 Booking Options: compact 3x2 inline on mobile, stacked single row on desktop */}
+        <div className="pt-1 sm:pt-3 grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-x-1.5 gap-y-1.5 sm:gap-x-5 lg:gap-x-7 max-w-[330px] sm:max-w-3xl mx-auto">
           {HERO_BOOKING_OPTIONS.map((option, idx) => (
             <React.Fragment key={option.id}>
               <Link
                 href={option.href}
-                className="group inline-flex items-center gap-2 py-1 text-white/90 hover:text-[#FEC401] transition-colors duration-150 cursor-pointer"
+                className="group flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-1.5 py-1 px-1 text-white/95 hover:text-[#FEC401] active:scale-95 transition-all duration-150 cursor-pointer"
               >
-                <span className="transition-transform duration-150 group-hover:scale-110">
+                <span className="transition-transform duration-150 sm:group-hover:-translate-y-0.5 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
                   <BookingOptionIllustration kind={option.kind} />
                 </span>
-                <span className="text-xs sm:text-sm font-semibold whitespace-nowrap border-b border-transparent group-hover:border-[#FEC401]/80 pb-0.5 transition-colors">
+                <span className="text-[11px] sm:text-[13px] font-semibold tracking-tight whitespace-nowrap border-b border-transparent group-hover:border-[#FEC401]/80 sm:pb-0.5 transition-colors drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                   {option.label}
                 </span>
               </Link>
               {idx < HERO_BOOKING_OPTIONS.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="hidden sm:inline-block h-3.5 w-px bg-white/20"
+                  className={`hidden sm:inline-block w-px ${
+                    idx === 2 ? "h-7 bg-[#FEC401]/40" : "h-5 bg-white/20"
+                  }`}
                 />
               )}
             </React.Fragment>

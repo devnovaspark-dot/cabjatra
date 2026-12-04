@@ -63,7 +63,7 @@ export const VehicleFleetSection: React.FC = () => {
               >
                 <div>
                   {/* Real Commercial Vehicle Showcase (Compact on Mobile) */}
-                  <div className="relative h-36 sm:h-48 w-full bg-gradient-to-b from-[#FAF9F5] to-[#E8EFE8] overflow-hidden border-b border-[#D6E0D6]">
+                  <div className="relative h-32 sm:h-48 w-full bg-gradient-to-b from-[#FAF9F5] to-[#E8EFE8] overflow-hidden border-b border-[#D6E0D6]">
                     <Image
                       src={vehicle.image}
                       alt={`${vehicle.name} - ${vehicle.models}`}
@@ -86,7 +86,7 @@ export const VehicleFleetSection: React.FC = () => {
                   </div>
 
                   {/* Content: Name, Example Models, Specs (Tighter Vertical Density) */}
-                  <div className="p-3 sm:p-4 space-y-2 sm:space-y-2.5">
+                  <div className="p-2.5 sm:p-4 space-y-1.5 sm:space-y-2.5">
                     <div>
                       <h3 className="text-base sm:text-lg font-bold font-display text-[#0F172A] leading-tight">
                         {vehicle.name}
@@ -114,7 +114,7 @@ export const VehicleFleetSection: React.FC = () => {
                 </div>
 
                 {/* Action Button & Base Rate */}
-                <div className="p-3 sm:p-4 pt-0 border-t border-[#EEF2EE] flex items-center justify-between mt-1.5">
+                <div className="p-2.5 sm:p-4 pt-0 border-t border-[#EEF2EE] flex items-center justify-between mt-1 sm:mt-1.5">
                   <div>
                     <span className="text-[9px] uppercase font-bold text-[#778686] block leading-none">
                       Starting

@@ -43,7 +43,7 @@ export const OdishaDestinationsSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-4 sm:mb-6">
           {/* FEATURED STORY CARD: PURI (7 COLUMNS) */}
           <div className="lg:col-span-7 card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group">
-            <div className="relative h-40 sm:h-80 w-full overflow-hidden border-b border-[#D6E0D6]">
+            <div className="relative h-36 sm:h-80 w-full overflow-hidden border-b border-[#D6E0D6]">
               <Image
                 src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop"
                 alt="Puri Golden Beach and Bay of Bengal Coast"
@@ -66,7 +66,7 @@ export const OdishaDestinationsSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 sm:p-8 space-y-3 sm:space-y-4">
+            <div className="p-3.5 sm:p-8 space-y-2.5 sm:space-y-4">
               <p className="text-xs sm:text-sm text-[#556464] leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {puri.overview}
               </p>

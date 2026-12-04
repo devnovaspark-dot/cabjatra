@@ -171,14 +171,14 @@ function CabBookingContent() {
   const selectedDaily = DAILY_PACKAGES.find((d) => d.id === dailyId) || DAILY_PACKAGES[0];
 
   const getTripSummaryLabel = () => {
-    if (serviceType === "hourly") return `${pickupCity}${dropLocation ? ` (${dropLocation})` : ""} • ${selectedHourly.label} (${selectedHourly.sub})`;
-    if (serviceType === "daily") return `${pickupCity}${dropLocation ? ` ➔ ${dropLocation}` : ""} • ${selectedDaily.label} (${selectedDaily.sub})`;
+    if (serviceType === "hourly") return `${pickupCity}${dropLocation ? ` → ${dropLocation}` : ""} • ${selectedHourly.label} (${selectedHourly.sub})`;
+    if (serviceType === "daily") return `${pickupCity}${dropLocation ? ` → ${dropLocation}` : ""} • ${selectedDaily.label} (${selectedDaily.sub})`;
     if (serviceType === "transfer") {
       const modeLabel = transferMode === "airport" ? "Airport" : "Railway Station";
       const dirLabel = transferDirection === "pickup" ? "Pickup" : "Drop";
-      return `${pickupCity} ${modeLabel} ${dirLabel}${dropLocation ? ` (${dropLocation})` : ""}`;
+      return `${pickupCity} ${modeLabel} ${dirLabel}${dropLocation ? ` → ${dropLocation}` : ""}`;
     }
-    return `${pickupCity} ➔ ${dropLocation} (${tripWay === "round" ? "Round-Trip" : "One-Way"})`;
+    return `${pickupCity} → ${dropLocation} (${tripWay === "round" ? "Round-Trip" : "One-Way"})`;
   };
 
   const calculateEstimatedFare = (categoryOverride?: string) => {
@@ -844,63 +844,76 @@ function CabBookingContent() {
             }`}
           >
             {/* Compact Inline Trip Summary Banner */}
-            <div className="p-3.5 rounded-2xl bg-[#000B3B] text-white flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div>
+            <div className="p-4 rounded-2xl bg-[#000B3B] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+              <div className="min-w-0 flex-1 space-y-0.5">
                 <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold block">
                   {selectedVehicle.name} • {passengerCount} Pax
                 </span>
-                <strong className="text-sm font-bold block">{tripSummaryLabel}</strong>
-                <span className="text-[11px] text-white/75">
+                <strong className="text-sm font-bold block leading-snug">{tripSummaryLabel}</strong>
+                <span className="text-[11px] text-white/75 block">
                   {pickupDate} at {pickupTime}
                 </span>
               </div>
-              <div className="text-right">
-                <span className="text-lg font-black text-[#FEC401] font-mono block">
+              <div className="shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/15 sm:pl-4 sm:text-right">
+                <span className="text-xl font-black text-[#FEC401] font-mono block leading-tight">
                   ₹{fares.total.toLocaleString("en-IN")}
                 </span>
-                <span className="text-[10px] text-[#4ADE80] font-semibold block">
+                <span className="text-[10.5px] text-[#4ADE80] font-semibold block mt-0.5">
                   10% Adv: ₹{fares.advance.toLocaleString("en-IN")} (after confirm)
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                  Full Name *
-                </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
-                  <input
-                    type="text"
-                    value={passengerName}
-                    onChange={(e) => setPassengerName(e.target.value)}
-                    placeholder="Enter your full name"
-                    className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                  />
-                </div>
-                {formErrors.name && (
-                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.name}</p>
-                )}
+            <div className="space-y-3.5">
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">
+                  Passenger &amp; Contact Details
+                </h2>
+                <p className="text-[11.5px] text-[#64748B] mt-0.5">
+                  We&apos;ll send your booking voucher and assigned driver details on WhatsApp.
+                </p>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                  WhatsApp Mobile (+91) *
-                </label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
-                  <input
-                    type="tel"
-                    value={passengerPhone}
-                    onChange={(e) => setPassengerPhone(e.target.value)}
-                    placeholder="10-digit mobile number"
-                    className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                  />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Full Name *
+                  </label>
+                  <div className="relative">
+                    <User className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
+                    <input
+                      type="text"
+                      value={passengerName}
+                      onChange={(e) => setPassengerName(e.target.value)}
+                      placeholder="Enter your full name"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                    />
+                  </div>
+                  {formErrors.name && (
+                    <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.name}</p>
+                  )}
                 </div>
-                {formErrors.phone && (
-                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.phone}</p>
-                )}
+
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    WhatsApp Mobile (+91) *
+                  </label>
+                  <div className="relative">
+                    <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={passengerPhone}
+                      onChange={(e) => setPassengerPhone(e.target.value)}
+                      placeholder="10-digit mobile number"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                    />
+                  </div>
+                  {formErrors.phone && (
+                    <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.phone}</p>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -909,24 +922,28 @@ function CabBookingContent() {
               <button
                 type="button"
                 onClick={() => setShowOptionalDetails(!showOptionalDetails)}
-                className="text-xs font-bold text-[#02146B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[#02146B] hover:text-[#000B3B] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform ${showOptionalDetails ? "rotate-180" : ""}`}
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${showOptionalDetails ? "rotate-180" : ""}`}
                 />
-                <span>+ Add Email, Exact Pickup Address, Flight/Train No. or Note (Optional)</span>
+                <span>
+                  {showOptionalDetails
+                    ? "Hide Optional Trip Details"
+                    : "Add Email, Pickup Landmark, Flight/Train No. or Notes (Optional)"}
+                </span>
               </button>
 
               {showOptionalDetails && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+                <div className="mt-3 p-3.5 sm:p-4 rounded-2xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
+                    <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
                     <input
                       type="email"
                       value={passengerEmail}
                       onChange={(e) => setPassengerEmail(e.target.value)}
-                      placeholder="Email address"
-                      className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                      placeholder="Email address (optional)"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                     />
                   </div>
                   <input
@@ -934,7 +951,7 @@ function CabBookingContent() {
                     value={pickupAddress}
                     onChange={(e) => setPickupAddress(e.target.value)}
                     placeholder="Exact pickup landmark / hotel"
-                    className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                   />
                   {serviceType === "transfer" && (
                     <input
@@ -942,7 +959,7 @@ function CabBookingContent() {
                       value={flightNumber}
                       onChange={(e) => setFlightNumber(e.target.value)}
                       placeholder="Flight / Train Number"
-                      className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                     />
                   )}
                   <input
@@ -950,7 +967,7 @@ function CabBookingContent() {
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     placeholder="Special notes for driver"
-                    className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold sm:col-span-2"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition sm:col-span-2"
                   />
                 </div>
               )}
