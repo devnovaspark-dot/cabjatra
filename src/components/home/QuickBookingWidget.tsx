@@ -29,11 +29,17 @@ const DESTINATION_OPTIONS = [
   "Gopalpur-on-Sea",
 ];
 
-export const QuickBookingWidget: React.FC = () => {
+interface QuickBookingWidgetProps {
+  defaultCity?: "Bhubaneswar" | "Kataka" | "Puri";
+}
+
+export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
+  defaultCity = "Bhubaneswar",
+}) => {
   const router = useRouter();
   const [serviceType, setServiceType] = useState<"hourly" | "daily" | "transfer" | "outstation">("hourly");
   const [subOption, setSubOption] = useState("8 Hours / 80 Km");
-  const [pickupCity, setPickupCity] = useState("Bhubaneswar");
+  const [pickupCity, setPickupCity] = useState<string>(defaultCity);
   const [dropLocation, setDropLocation] = useState("Puri (Jagannath Temple / Beach)");
   const [pickupDate, setPickupDate] = useState(() => getTodayDate());
   const [pickupTime, setPickupTime] = useState("09:00");
