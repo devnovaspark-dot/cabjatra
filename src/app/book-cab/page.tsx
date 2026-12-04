@@ -38,6 +38,16 @@ function getFormattedDateOffset(days: number): string {
 
 const CITY_OPTIONS = ["Bhubaneswar", "Kataka", "Puri"] as const;
 
+const DESTINATION_OPTIONS = [
+  "Puri (Jagannath Temple / Beach)",
+  "Konark (Sun Temple / Marine Drive)",
+  "Bhubaneswar (Local / BBI Airport)",
+  "Kataka (Cuttack / High Court)",
+  "Chilika Lake (Satapada)",
+  "Dhauli & Khandagiri Caves",
+  "Gopalpur-on-Sea",
+] as const;
+
 const HOURLY_PACKAGES = [
   { id: "4h", label: "4 Hours", sub: "40 km", basePrice: 1199 },
   { id: "8h", label: "8 Hours", sub: "80 km", basePrice: 1899 },
@@ -69,7 +79,8 @@ function CabBookingContent() {
 
   const [pickupCity, setPickupCity] = useState<string>("Bhubaneswar");
   const [pickupAddress, setPickupAddress] = useState("");
-  const [dropLocation, setDropLocation] = useState("Puri");
+  const [dropLocation, setDropLocation] = useState("Puri (Jagannath Temple / Beach)");
+  const [isCustomDrop, setIsCustomDrop] = useState(false);
   const [flightNumber, setFlightNumber] = useState("");
   const [pickupDate, setPickupDate] = useState(() => getFormattedDateOffset(0));
   const [pickupTime, setPickupTime] = useState("09:00");
@@ -533,32 +544,41 @@ function CabBookingContent() {
 
               {serviceType === "outstation" && (
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                    <span>Drop Destination</span>
-                    <span className="flex gap-1">
-                      {["Puri", "Konark", "Bhubaneswar"].map((dest) => (
-                        <button
-                          key={dest}
-                          type="button"
-                          onClick={() => setDropLocation(dest)}
-                          className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                            dropLocation === dest
-                              ? "bg-[#FEC401] text-[#000B3B]"
-                              : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
-                          }`}
-                        >
-                          {dest}
-                        </button>
-                      ))}
-                    </span>
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Drop Destination
                   </label>
-                  <input
-                    type="text"
-                    value={dropLocation}
-                    onChange={(e) => setDropLocation(e.target.value)}
-                    placeholder="e.g. Puri Jagannath Temple"
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                  />
+                  <div className="relative">
+                    <select
+                      value={isCustomDrop ? "__custom__" : dropLocation}
+                      onChange={(e) => {
+                        if (e.target.value === "__custom__") {
+                          setIsCustomDrop(true);
+                          setDropLocation("");
+                        } else {
+                          setIsCustomDrop(false);
+                          setDropLocation(e.target.value);
+                        }
+                      }}
+                      className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
+                    >
+                      {DESTINATION_OPTIONS.map((dest) => (
+                        <option key={dest} value={dest}>
+                          {dest}
+                        </option>
+                      ))}
+                      <option value="__custom__">Other / Custom Destination</option>
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-[#64748B] absolute right-3 top-3.5 pointer-events-none" />
+                  </div>
+                  {isCustomDrop && (
+                    <input
+                      type="text"
+                      value={dropLocation}
+                      onChange={(e) => setDropLocation(e.target.value)}
+                      placeholder="Enter custom destination"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                    />
+                  )}
                   {formErrors.dropLocation && (
                     <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.dropLocation}</p>
                   )}
@@ -594,45 +614,48 @@ function CabBookingContent() {
               </div>
             )}
 
-            {/* Destination Field (Always Visible when not already shown in Outstation col) */}
+            {/* Destination Dropdown (Always Visible when not already shown in Outstation col) */}
             {serviceType !== "outstation" && (
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                  <span>
-                    {serviceType === "transfer"
-                      ? transferDirection === "pickup"
-                        ? "Drop Destination"
-                        : "Pickup Address / Landmark"
-                      : "Destination / Key Areas (Optional)"}
-                  </span>
-                  <span className="flex gap-1">
-                    {["Puri", "Konark", "BBI Airport"].map((dest) => (
-                      <button
-                        key={dest}
-                        type="button"
-                        onClick={() => setDropLocation(dest)}
-                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                          dropLocation === dest
-                            ? "bg-[#FEC401] text-[#000B3B]"
-                            : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
-                        }`}
-                      >
-                        {dest}
-                      </button>
-                    ))}
-                  </span>
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                  {serviceType === "transfer"
+                    ? transferDirection === "pickup"
+                      ? "Drop Destination"
+                      : "Pickup Area / Landmark"
+                    : "Destination / Key Areas (Optional)"}
                 </label>
-                <input
-                  type="text"
-                  value={dropLocation}
-                  onChange={(e) => setDropLocation(e.target.value)}
-                  placeholder={
-                    serviceType === "transfer"
-                      ? "Enter hotel, sector, or landmark"
-                      : "e.g. Lingaraj Temple, Khandagiri, Marine Drive"
-                  }
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                />
+                <div className="relative">
+                  <select
+                    value={isCustomDrop ? "__custom__" : dropLocation}
+                    onChange={(e) => {
+                      if (e.target.value === "__custom__") {
+                        setIsCustomDrop(true);
+                        setDropLocation("");
+                      } else {
+                        setIsCustomDrop(false);
+                        setDropLocation(e.target.value);
+                      }
+                    }}
+                    className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
+                  >
+                    {DESTINATION_OPTIONS.map((dest) => (
+                      <option key={dest} value={dest}>
+                        {dest}
+                      </option>
+                    ))}
+                    <option value="__custom__">Other / Custom Location</option>
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#64748B] absolute right-3 top-3.5 pointer-events-none" />
+                </div>
+                {isCustomDrop && (
+                  <input
+                    type="text"
+                    value={dropLocation}
+                    onChange={(e) => setDropLocation(e.target.value)}
+                    placeholder="Enter hotel, sector, or landmark"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                  />
+                )}
               </div>
             )}
 
