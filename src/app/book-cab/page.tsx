@@ -10,12 +10,12 @@ import {
   Compass,
   Clock,
   MapPin,
-  Calendar,
   Users,
   Briefcase,
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
+  ArrowLeft,
   MessageSquare,
   Phone,
   User,
@@ -40,7 +40,9 @@ function getFormattedDateOffset(days: number): string {
 function CabBookingContent() {
   const searchParams = useSearchParams();
 
-  const [isConfirmed, setIsConfirmed] = useState(false);
+  // 1: Route & Schedule, 2: Choose Cab, 3: Contact & Confirm, 4: Confirmed
+  const [currentStep, setCurrentStep] = useState<number>(1);
+  const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
   const [copiedRef, setCopiedRef] = useState(false);
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 
@@ -73,7 +75,6 @@ function CabBookingContent() {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [bookingReference, setBookingReference] = useState("");
 
-  // Load URL Query parameters if present
   useEffect(() => {
     const srv = searchParams.get("service");
     if (srv) {
@@ -95,6 +96,14 @@ function CabBookingContent() {
       setSelectedVehicleId(veh);
     }
   }, [searchParams]);
+
+  const goToStep = (target: number) => {
+    setSlideDir(target >= currentStep ? "next" : "prev");
+    setCurrentStep(target);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const selectedVehicle =
     VEHICLE_FLEET.find((v) => v.id === selectedVehicleId) || VEHICLE_FLEET[1];
@@ -132,18 +141,28 @@ function CabBookingContent() {
 
   const fares = calculateEstimatedFare();
 
-  const handleSubmitBooking = (e: React.FormEvent) => {
+  const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
     if (!pickupCity.trim()) errors.pickupCity = "Please select a pickup city";
     if (serviceType !== "hourly" && !dropLocation.trim()) {
       errors.dropLocation = "Please enter your destination";
     }
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
+      return;
+    }
+    setFormErrors({});
+    goToStep(2);
+  };
+
+  const handleSubmitBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    const errors: Record<string, string> = {};
     if (!passengerName.trim() || passengerName.trim().length < 2) {
       errors.name = "Please enter your full name";
     }
-    const cleanPhone = passengerPhone.replace(/\D/g, "");
-    if (cleanPhone.length < 10) {
+    if (passengerPhone.replace(/\D/g, "").length < 10) {
       errors.phone = "Please enter a valid 10-digit WhatsApp mobile number";
     }
     if (!whatsAppBookingConsent) {
@@ -160,10 +179,7 @@ function CabBookingContent() {
     setFormErrors({});
     const randomSuffix = Math.floor(10000 + Math.random() * 90000);
     setBookingReference(`CJ-${randomSuffix}`);
-    setIsConfirmed(true);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    goToStep(4);
   };
 
   const handleCopyRef = () => {
@@ -177,524 +193,588 @@ function CabBookingContent() {
   const tomorrowStr = getFormattedDateOffset(1);
   const dayAfterStr = getFormattedDateOffset(2);
 
+  const stepsMeta = [
+    { num: 1, label: "Route & Schedule" },
+    { num: 2, label: "Choose Cab" },
+    { num: 3, label: "Contact & Confirm" },
+  ];
+
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
       {/* Top Navy Header Strip */}
-      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FEC401]/40 text-[10.5px] font-bold text-[#FEC401] uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Zero Surge • 100% Commercial Yellow-Board</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-bold font-display text-white tracking-tight">
-              Book Your Cab in 60 Seconds
-            </h1>
-            <p className="text-xs sm:text-sm text-white/80 max-w-xl">
-              Pick your route, select your cab, and submit. Nothing to pay now — our Odisha dispatch team confirms availability within 15 minutes.
-            </p>
+      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+        <div className="max-w-2xl mx-auto text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FEC401]/40 text-[10.5px] font-bold text-[#FEC401] uppercase tracking-wider">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Zero Surge • 100% Commercial Yellow-Board</span>
           </div>
-          <div className="flex items-center gap-3 text-xs text-white/90 bg-black/30 px-4 py-2.5 rounded-2xl border border-white/15 shrink-0 self-start sm:self-auto">
-            <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
-            <span>Pay 10% advance only after driver allocation</span>
-          </div>
+          <h1 className="text-2xl sm:text-4xl font-bold font-display text-white tracking-tight">
+            Book Your Cab in 3 Easy Steps
+          </h1>
+          <p className="text-xs sm:text-sm text-white/80">
+            Nothing to pay right now — 10% advance only after driver allocation.
+          </p>
         </div>
       </div>
 
-      {/* Main Content Container */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 relative z-10 print:mt-0 print:px-0">
-        {!isConfirmed ? (
-          <form onSubmit={handleSubmitBooking} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* LEFT COLUMN: 1-SCREEN CLEAN FORM */}
-            <div className="lg:col-span-7 space-y-5">
-              {/* CARD 1: SERVICE & ROUTE */}
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] shadow-[0_10px_30px_rgba(0,11,59,0.06)] space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base sm:text-lg font-bold font-display text-[#000B3B] flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#000B3B] text-[#FEC401] text-xs font-black flex items-center justify-center">
-                      1
+      {/* Centered Step-by-Step Container (No side-by-side summary) */}
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 print:mt-0 print:px-0 print:max-w-none">
+        {/* Progress Bar (Steps 1–3) */}
+        {currentStep <= 3 && (
+          <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E2E8F0] shadow-md mb-5 print:hidden">
+            <div className="flex items-center justify-between relative">
+              {/* Background Line */}
+              <div className="absolute left-6 right-6 top-4 h-1 bg-[#E2E8F0] rounded-full z-0" />
+              {/* Active Animated Line */}
+              <div
+                className="absolute left-6 top-4 h-1 bg-gradient-to-r from-[#FEC401] to-[#000B3B] rounded-full z-0 transition-all duration-500 ease-out"
+                style={{
+                  width:
+                    currentStep === 1
+                      ? "0%"
+                      : currentStep === 2
+                      ? "calc(50% - 1.5rem)"
+                      : "calc(100% - 3rem)",
+                }}
+              />
+
+              {stepsMeta.map((st) => {
+                const isDone = currentStep > st.num;
+                const isActive = currentStep === st.num;
+                return (
+                  <button
+                    key={st.num}
+                    type="button"
+                    onClick={() => {
+                      if (st.num < currentStep) goToStep(st.num);
+                    }}
+                    disabled={st.num > currentStep}
+                    className={`relative z-10 flex flex-col items-center gap-1.5 ${
+                      st.num < currentStep ? "cursor-pointer" : "cursor-default"
+                    }`}
+                  >
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 ${
+                        isDone
+                          ? "bg-[#16A34A] text-white shadow-sm"
+                          : isActive
+                          ? "bg-[#000B3B] text-[#FEC401] ring-4 ring-[#FEC401]/35 scale-110 shadow-md"
+                          : "bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1]"
+                      }`}
+                    >
+                      {isDone ? <Check className="w-4 h-4 stroke-[3]" /> : st.num}
+                    </div>
+                    <span
+                      className={`text-[10.5px] sm:text-xs font-bold ${
+                        isActive
+                          ? "text-[#000B3B]"
+                          : isDone
+                          ? "text-[#16A34A]"
+                          : "text-[#64748B]"
+                      }`}
+                    >
+                      {st.label}
                     </span>
-                    <span>Route &amp; Schedule</span>
-                  </h2>
-                  {serviceType === "outstation" && (
-                    <div className="inline-flex p-0.5 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
-                      <button
-                        type="button"
-                        onClick={() => setTripWay("oneway")}
-                        className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                          tripWay === "oneway" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
-                        }`}
-                      >
-                        One-Way
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTripWay("round")}
-                        className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                          tripWay === "round" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
-                        }`}
-                      >
-                        Round-Trip
-                      </button>
-                    </div>
-                  )}
-                </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
-                {/* Service Type Quick Pills */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[
-                    { id: "outstation", label: "Outstation", icon: Compass },
-                    { id: "airport", label: "Airport (BBI)", icon: Plane },
-                    { id: "hourly", label: "Hourly Rental", icon: Clock },
-                    { id: "local", label: "Local City", icon: MapPin },
-                  ].map((item) => {
-                    const Icon = item.icon;
-                    const active = serviceType === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setServiceType(item.id as typeof serviceType)}
-                        className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                          active
-                            ? "bg-[#000B3B] text-white border-[#000B3B] shadow-sm"
-                            : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0] hover:border-[#FEC401]"
-                        }`}
-                      >
-                        <Icon className={`w-3.5 h-3.5 ${active ? "text-[#FEC401]" : "text-[#64748B]"}`} />
-                        <span>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Pickup & Drop Inputs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                      <span>Pickup City / Point</span>
-                      <span className="flex gap-1">
-                        {["Bhubaneswar", "Puri", "Kataka"].map((city) => (
-                          <button
-                            key={city}
-                            type="button"
-                            onClick={() => setPickupCity(city)}
-                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                              pickupCity === city
-                                ? "bg-[#FEC401] text-[#000B3B]"
-                                : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
-                            }`}
-                          >
-                            {city}
-                          </button>
-                        ))}
-                      </span>
-                    </label>
-                    <input
-                      type="text"
-                      value={pickupCity}
-                      onChange={(e) => setPickupCity(e.target.value)}
-                      placeholder="e.g. Bhubaneswar Airport / Patia"
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                    />
-                    {formErrors.pickupCity && (
-                      <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.pickupCity}</p>
-                    )}
-                  </div>
-
-                  {serviceType === "hourly" ? (
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                        Rental Package
-                      </label>
-                      <div className="grid grid-cols-3 gap-1.5">
-                        {["4 Hours / 40 Km", "8 Hours / 80 Km", "12 Hours / 120 Km"].map((pkg) => (
-                          <button
-                            key={pkg}
-                            type="button"
-                            onClick={() => setHourlyPackage(pkg)}
-                            className={`h-11 px-2 rounded-xl border text-[11px] font-bold transition cursor-pointer ${
-                              hourlyPackage === pkg
-                                ? "bg-[#000B3B] text-white border-[#000B3B]"
-                                : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0]"
-                            }`}
-                          >
-                            {pkg.split(" / ")[0]}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                        <span>Drop Destination</span>
-                        <span className="flex gap-1">
-                          {["Puri", "Konark", "BBI Airport"].map((dest) => (
-                            <button
-                              key={dest}
-                              type="button"
-                              onClick={() => setDropLocation(dest)}
-                              className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                                dropLocation === dest
-                                  ? "bg-[#FEC401] text-[#000B3B]"
-                                  : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
-                              }`}
-                            >
-                              {dest}
-                            </button>
-                          ))}
-                        </span>
-                      </label>
-                      <input
-                        type="text"
-                        value={dropLocation}
-                        onChange={(e) => setDropLocation(e.target.value)}
-                        placeholder="e.g. Puri Jagannath Temple"
-                        className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                      />
-                      {formErrors.dropLocation && (
-                        <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.dropLocation}</p>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* Date & Time Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                      <span>Pickup Date</span>
-                      <span className="flex gap-1">
-                        {[
-                          { label: "Today", val: todayStr },
-                          { label: "Tomorrow", val: tomorrowStr },
-                          { label: "+2 Days", val: dayAfterStr },
-                        ].map((d) => (
-                          <button
-                            key={d.label}
-                            type="button"
-                            onClick={() => setPickupDate(d.val)}
-                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                              pickupDate === d.val
-                                ? "bg-[#000B3B] text-white"
-                                : "bg-[#F1F5F9] text-[#64748B]"
-                            }`}
-                          >
-                            {d.label}
-                          </button>
-                        ))}
-                      </span>
-                    </label>
-                    <input
-                      type="date"
-                      value={pickupDate}
-                      onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
-                      <span>Pickup Time</span>
-                      <span className="flex gap-1">
-                        {[
-                          { label: "6 AM", val: "06:00" },
-                          { label: "9 AM", val: "09:00" },
-                          { label: "2 PM", val: "14:00" },
-                          { label: "6 PM", val: "18:00" },
-                        ].map((t) => (
-                          <button
-                            key={t.label}
-                            type="button"
-                            onClick={() => setPickupTime(t.val)}
-                            className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
-                              pickupTime === t.val
-                                ? "bg-[#000B3B] text-white"
-                                : "bg-[#F1F5F9] text-[#64748B]"
-                            }`}
-                          >
-                            {t.label}
-                          </button>
-                        ))}
-                      </span>
-                    </label>
-                    <input
-                      type="time"
-                      value={pickupTime}
-                      onChange={(e) => setPickupTime(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* CARD 2: SELECT CAB CLASS */}
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] shadow-[0_10px_30px_rgba(0,11,59,0.06)] space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base sm:text-lg font-bold font-display text-[#000B3B] flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#000B3B] text-[#FEC401] text-xs font-black flex items-center justify-center">
-                      2
-                    </span>
-                    <span>Choose Your Cab</span>
-                  </h2>
-                  <span className="text-[11px] font-semibold text-[#16A34A] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full">
-                    Chilled AC Guaranteed
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {VEHICLE_FLEET.map((v) => {
-                    const isSelected = selectedVehicleId === v.id;
-                    const est = calculateEstimatedFare(v.category).total;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => setSelectedVehicleId(v.id)}
-                        className={`p-3 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${
-                          isSelected
-                            ? "border-[#000B3B] bg-[#FAF9F5] ring-2 ring-[#FEC401] shadow-sm"
-                            : "border-[#E2E8F0] bg-white hover:border-[#FEC401]/70"
-                        }`}
-                      >
-                        <div className="relative w-16 h-12 rounded-xl overflow-hidden bg-[#F1F5F9] shrink-0">
-                          <Image src={v.image} alt={v.name} fill className="object-contain p-1" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold text-[#0F172A] truncate">{v.name}</span>
-                            <span className="text-xs font-black text-[#000B3B] font-mono shrink-0">
-                              ₹{est.toLocaleString("en-IN")}
-                            </span>
-                          </div>
-                          <p className="text-[10px] text-[#64748B] truncate">{v.models}</p>
-                          <div className="flex items-center gap-2 mt-1 text-[10px] font-semibold text-[#475569]">
-                            <span className="flex items-center gap-0.5">
-                              <Users className="w-3 h-3 text-[#02146B]" /> {v.passengers} Seats
-                            </span>
-                            <span className="flex items-center gap-0.5">
-                              <Briefcase className="w-3 h-3 text-[#02146B]" /> {v.luggage} Bags
-                            </span>
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* CARD 3: CONTACT & SUBMIT */}
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] shadow-[0_10px_30px_rgba(0,11,59,0.06)] space-y-4">
-                <h2 className="text-base sm:text-lg font-bold font-display text-[#000B3B] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#000B3B] text-[#FEC401] text-xs font-black flex items-center justify-center">
-                    3
-                  </span>
-                  <span>Your Contact Details</span>
-                </h2>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                      Full Name *
-                    </label>
-                    <div className="relative">
-                      <User className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
-                      <input
-                        type="text"
-                        value={passengerName}
-                        onChange={(e) => setPassengerName(e.target.value)}
-                        placeholder="Enter your name"
-                        className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                      />
-                    </div>
-                    {formErrors.name && (
-                      <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.name}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                      WhatsApp Mobile (+91) *
-                    </label>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
-                      <input
-                        type="tel"
-                        value={passengerPhone}
-                        onChange={(e) => setPassengerPhone(e.target.value)}
-                        placeholder="10-digit mobile number"
-                        className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
-                      />
-                    </div>
-                    {formErrors.phone && (
-                      <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.phone}</p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Collapsible Optional Fields */}
-                <div>
+        {/* STEP 1: ROUTE & SCHEDULE */}
+        {currentStep === 1 && (
+          <form
+            key="step-1"
+            onSubmit={handleStep1Next}
+            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+              slideDir === "next" ? "animate-step-next" : "animate-step-prev"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
+                Where &amp; when are you travelling?
+              </h2>
+              {serviceType === "outstation" && (
+                <div className="inline-flex p-0.5 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
                   <button
                     type="button"
-                    onClick={() => setShowOptionalDetails(!showOptionalDetails)}
-                    className="text-xs font-bold text-[#02146B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    onClick={() => setTripWay("oneway")}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                      tripWay === "oneway" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
+                    }`}
                   >
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform ${showOptionalDetails ? "rotate-180" : ""}`}
-                    />
-                    <span>+ Add Email, Exact Pickup Address, Flight No. or Note (Optional)</span>
+                    One-Way
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setTripWay("round")}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                      tripWay === "round" ? "bg-[#000B3B] text-white" : "text-[#64748B]"
+                    }`}
+                  >
+                    Round-Trip
+                  </button>
+                </div>
+              )}
+            </div>
 
-                  {showOptionalDetails && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 animate-in fade-in duration-150">
-                      <div className="relative">
-                        <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
-                        <input
-                          type="email"
-                          value={passengerEmail}
-                          onChange={(e) => setPassengerEmail(e.target.value)}
-                          placeholder="Email address (for receipt)"
-                          className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
-                        />
-                      </div>
-                      <input
-                        type="text"
-                        value={pickupAddress}
-                        onChange={(e) => setPickupAddress(e.target.value)}
-                        placeholder="Exact pickup landmark / hotel"
-                        className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
-                      />
-                      {serviceType === "airport" && (
-                        <input
-                          type="text"
-                          value={flightNumber}
-                          onChange={(e) => setFlightNumber(e.target.value)}
-                          placeholder="Flight Number (e.g. 6E-214)"
-                          className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
-                        />
-                      )}
-                      <input
-                        type="text"
-                        value={specialRequests}
-                        onChange={(e) => setSpecialRequests(e.target.value)}
-                        placeholder="Any special request (e.g. senior citizen, luggage)"
-                        className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold sm:col-span-2"
-                      />
-                    </div>
+            {/* Service Type Quick Pills */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { id: "outstation", label: "Outstation", icon: Compass },
+                { id: "airport", label: "Airport (BBI)", icon: Plane },
+                { id: "hourly", label: "Hourly Rental", icon: Clock },
+                { id: "local", label: "Local City", icon: MapPin },
+              ].map((item) => {
+                const Icon = item.icon;
+                const active = serviceType === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setServiceType(item.id as typeof serviceType)}
+                    className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#000B3B] text-white border-[#000B3B] shadow-sm"
+                        : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0] hover:border-[#FEC401]"
+                    }`}
+                  >
+                    <Icon className={`w-3.5 h-3.5 ${active ? "text-[#FEC401]" : "text-[#64748B]"}`} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Pickup & Drop */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
+                  <span>Pickup City</span>
+                  <span className="flex gap-1">
+                    {["Bhubaneswar", "Puri", "Kataka"].map((city) => (
+                      <button
+                        key={city}
+                        type="button"
+                        onClick={() => setPickupCity(city)}
+                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
+                          pickupCity === city
+                            ? "bg-[#FEC401] text-[#000B3B]"
+                            : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
+                        }`}
+                      >
+                        {city}
+                      </button>
+                    ))}
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  value={pickupCity}
+                  onChange={(e) => setPickupCity(e.target.value)}
+                  placeholder="e.g. Bhubaneswar Airport"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                />
+                {formErrors.pickupCity && (
+                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.pickupCity}</p>
+                )}
+              </div>
+
+              {serviceType === "hourly" ? (
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Rental Package
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {["4 Hours / 40 Km", "8 Hours / 80 Km", "12 Hours / 120 Km"].map((pkg) => (
+                      <button
+                        key={pkg}
+                        type="button"
+                        onClick={() => setHourlyPackage(pkg)}
+                        className={`h-11 px-2 rounded-xl border text-[11px] font-bold transition cursor-pointer ${
+                          hourlyPackage === pkg
+                            ? "bg-[#000B3B] text-white border-[#000B3B]"
+                            : "bg-[#FAF9F5] text-[#475569] border-[#E2E8F0]"
+                        }`}
+                      >
+                        {pkg.split(" / ")[0]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
+                    <span>Drop Destination</span>
+                    <span className="flex gap-1">
+                      {["Puri", "Konark", "BBI Airport"].map((dest) => (
+                        <button
+                          key={dest}
+                          type="button"
+                          onClick={() => setDropLocation(dest)}
+                          className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
+                            dropLocation === dest
+                              ? "bg-[#FEC401] text-[#000B3B]"
+                              : "bg-[#F1F5F9] text-[#64748B] hover:text-[#000B3B]"
+                          }`}
+                        >
+                          {dest}
+                        </button>
+                      ))}
+                    </span>
+                  </label>
+                  <input
+                    type="text"
+                    value={dropLocation}
+                    onChange={(e) => setDropLocation(e.target.value)}
+                    placeholder="e.g. Puri Jagannath Temple"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                  />
+                  {formErrors.dropLocation && (
+                    <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.dropLocation}</p>
                   )}
                 </div>
+              )}
+            </div>
 
-                {/* WhatsApp Consent */}
-                <WhatsAppConsentCheckbox
-                  bookingConsent={whatsAppBookingConsent}
-                  onBookingConsentChange={(checked) => {
-                    setWhatsAppBookingConsent(checked);
-                    if (checked) setConsentError("");
-                  }}
-                  marketingConsent={whatsAppMarketingConsent}
-                  onMarketingConsentChange={setWhatsAppMarketingConsent}
-                  error={consentError}
+            {/* Date & Time */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
+                  <span>Pickup Date</span>
+                  <span className="flex gap-1">
+                    {[
+                      { label: "Today", val: todayStr },
+                      { label: "Tomorrow", val: tomorrowStr },
+                      { label: "+2 Days", val: dayAfterStr },
+                    ].map((d) => (
+                      <button
+                        key={d.label}
+                        type="button"
+                        onClick={() => setPickupDate(d.val)}
+                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
+                          pickupDate === d.val ? "bg-[#000B3B] text-white" : "bg-[#F1F5F9] text-[#64748B]"
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </span>
+                </label>
+                <input
+                  type="date"
+                  value={pickupDate}
+                  onChange={(e) => setPickupDate(e.target.value)}
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
                 />
+              </div>
 
-                {/* Mobile Submit Button */}
-                <button
-                  type="submit"
-                  className="w-full lg:hidden py-4 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(254,196,1,0.35)] cursor-pointer"
-                >
-                  <span>Confirm Cab Reservation • ₹{fares.total.toLocaleString("en-IN")}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between">
+                  <span>Pickup Time</span>
+                  <span className="flex gap-1">
+                    {[
+                      { label: "6 AM", val: "06:00" },
+                      { label: "9 AM", val: "09:00" },
+                      { label: "2 PM", val: "14:00" },
+                      { label: "6 PM", val: "18:00" },
+                    ].map((t) => (
+                      <button
+                        key={t.label}
+                        type="button"
+                        onClick={() => setPickupTime(t.val)}
+                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold transition cursor-pointer ${
+                          pickupTime === t.val ? "bg-[#000B3B] text-white" : "bg-[#F1F5F9] text-[#64748B]"
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </span>
+                </label>
+                <input
+                  type="time"
+                  value={pickupTime}
+                  onChange={(e) => setPickupTime(e.target.value)}
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                />
               </div>
             </div>
 
-            {/* RIGHT COLUMN: STICKY LIVE SUMMARY & SUBMIT */}
-            <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-              <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] text-white rounded-3xl p-6 border border-[#FEC401]/40 shadow-2xl space-y-5">
-                <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FEC401] block">
-                      Live Booking Summary
-                    </span>
-                    <h3 className="text-lg font-bold font-display text-white">
-                      {selectedVehicle.name}
-                    </h3>
-                  </div>
-                  <div className="relative w-20 h-12 rounded-xl bg-white/10 p-1">
-                    <Image src={selectedVehicle.image} alt={selectedVehicle.name} fill className="object-contain" />
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-white/70">Route</span>
-                    <strong className="text-white text-right">
-                      {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation}
-                    </strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-white/70">Schedule</span>
-                    <strong className="text-[#FEC401]">
-                      {pickupDate} • {pickupTime}
-                    </strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-white/70">Passengers &amp; Bags</span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setPassengerCount(Math.max(1, passengerCount - 1))}
-                        className="w-5 h-5 rounded bg-white/15 text-white font-bold cursor-pointer"
-                      >
-                        -
-                      </button>
-                      <span className="font-bold">{passengerCount} Pax</span>
-                      <button
-                        type="button"
-                        onClick={() => setPassengerCount(Math.min(17, passengerCount + 1))}
-                        className="w-5 h-5 rounded bg-white/15 text-white font-bold cursor-pointer"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Price Breakdown */}
-                <div className="p-4 rounded-2xl bg-black/35 border border-white/15 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-white/80">Estimated Total Fare</span>
-                    <span className="text-2xl font-black font-display text-[#FEC401]">
-                      ₹{fares.total.toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] pt-2 border-t border-white/10">
-                    <span className="text-[#4ADE80] font-semibold">10% Advance (after confirmation)</span>
-                    <span className="font-mono font-bold text-[#4ADE80]">₹{fares.advance.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-white/70">90% Payable at Drop (UPI / Cash)</span>
-                    <span className="font-mono font-bold text-white">₹{fares.balance.toLocaleString("en-IN")}</span>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(254,196,1,0.4)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
-                >
-                  <span>Confirm Cab Reservation</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <p className="text-[11px] text-center text-white/75 leading-relaxed">
-                  No payment required right now. Our Odisha desk verifies vehicle &amp; driver first, then sends your voucher on WhatsApp.
-                </p>
-              </div>
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+              >
+                <span>Continue to Choose Cab</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </form>
-        ) : (
-          /* ================= CONFIRMATION & PRINTABLE VOUCHER ================= */
+        )}
+
+        {/* STEP 2: CHOOSE CAB */}
+        {currentStep === 2 && (
+          <div
+            key="step-2"
+            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+              slideDir === "next" ? "animate-step-next" : "animate-step-prev"
+            }`}
+          >
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
+                  Select Your Commercial Cab
+                </h2>
+                <p className="text-xs text-[#64748B]">
+                  {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation} • {pickupDate}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 bg-[#F1F5F9] px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-bold">
+                <Users className="w-3.5 h-3.5 text-[#02146B]" />
+                <button
+                  type="button"
+                  onClick={() => setPassengerCount(Math.max(1, passengerCount - 1))}
+                  className="w-5 h-5 rounded bg-white border border-[#CBD5E1] cursor-pointer"
+                >
+                  -
+                </button>
+                <span>{passengerCount} Pax</span>
+                <button
+                  type="button"
+                  onClick={() => setPassengerCount(Math.min(17, passengerCount + 1))}
+                  className="w-5 h-5 rounded bg-white border border-[#CBD5E1] cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {VEHICLE_FLEET.map((v) => {
+                const isSelected = selectedVehicleId === v.id;
+                const est = calculateEstimatedFare(v.category).total;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setSelectedVehicleId(v.id)}
+                    className={`w-full p-3.5 rounded-2xl border text-left transition-all flex items-center gap-4 cursor-pointer ${
+                      isSelected
+                        ? "border-[#000B3B] bg-[#FAF9F5] ring-2 ring-[#FEC401] shadow-sm"
+                        : "border-[#E2E8F0] bg-white hover:border-[#FEC401]/70"
+                    }`}
+                  >
+                    <div className="relative w-20 h-14 rounded-xl overflow-hidden bg-[#F1F5F9] shrink-0">
+                      <Image src={v.image} alt={v.name} fill className="object-contain p-1" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-bold text-[#0F172A] truncate">{v.name}</span>
+                        <span className="text-sm sm:text-base font-black text-[#000B3B] font-mono shrink-0">
+                          ₹{est.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#64748B] truncate">{v.models}</p>
+                      <div className="flex items-center gap-3 mt-1 text-[10.5px] font-semibold text-[#475569]">
+                        <span className="flex items-center gap-1">
+                          <Users className="w-3 h-3 text-[#02146B]" /> {v.passengers} Seats
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Briefcase className="w-3 h-3 text-[#02146B]" /> {v.luggage} Bags
+                        </span>
+                        <span className="text-[#16A34A]">Chilled AC</span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => goToStep(1)}
+                className="px-5 py-3.5 rounded-2xl border border-[#CBD5E1] text-[#0F172A] font-bold text-xs inline-flex items-center gap-1.5 hover:bg-[#FAF9F5] transition cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => goToStep(3)}
+                className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+              >
+                <span>Continue • ₹{fares.total.toLocaleString("en-IN")}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 3: CONTACT & CONFIRM */}
+        {currentStep === 3 && (
+          <form
+            key="step-3"
+            onSubmit={handleSubmitBooking}
+            className={`bg-white rounded-3xl p-5 sm:p-7 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,11,59,0.08)] space-y-5 ${
+              slideDir === "next" ? "animate-step-next" : "animate-step-prev"
+            }`}
+          >
+            {/* Compact Inline Trip Summary Banner */}
+            <div className="p-3.5 rounded-2xl bg-[#000B3B] text-white flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold block">
+                  {selectedVehicle.name} • {passengerCount} Pax
+                </span>
+                <strong className="text-sm font-bold block">
+                  {pickupCity} ➔ {serviceType === "hourly" ? hourlyPackage : dropLocation}
+                </strong>
+                <span className="text-[11px] text-white/75">
+                  {pickupDate} at {pickupTime}
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="text-lg font-black text-[#FEC401] font-mono block">
+                  ₹{fares.total.toLocaleString("en-IN")}
+                </span>
+                <span className="text-[10px] text-[#4ADE80] font-semibold block">
+                  10% Adv: ₹{fares.advance.toLocaleString("en-IN")} (after confirm)
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                  Full Name *
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
+                  <input
+                    type="text"
+                    value={passengerName}
+                    onChange={(e) => setPassengerName(e.target.value)}
+                    placeholder="Enter your full name"
+                    className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                  />
+                </div>
+                {formErrors.name && (
+                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.name}</p>
+                )}
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                  WhatsApp Mobile (+91) *
+                </label>
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
+                  <input
+                    type="tel"
+                    value={passengerPhone}
+                    onChange={(e) => setPassengerPhone(e.target.value)}
+                    placeholder="10-digit mobile number"
+                    className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401]"
+                  />
+                </div>
+                {formErrors.phone && (
+                  <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.phone}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Optional Details Toggle */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowOptionalDetails(!showOptionalDetails)}
+                className="text-xs font-bold text-[#02146B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${showOptionalDetails ? "rotate-180" : ""}`}
+                />
+                <span>+ Add Email, Exact Pickup Address, Flight No. or Note (Optional)</span>
+              </button>
+
+              {showOptionalDetails && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3 top-3.5" />
+                    <input
+                      type="email"
+                      value={passengerEmail}
+                      onChange={(e) => setPassengerEmail(e.target.value)}
+                      placeholder="Email address"
+                      className="w-full h-11 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={pickupAddress}
+                    onChange={(e) => setPickupAddress(e.target.value)}
+                    placeholder="Exact pickup landmark / hotel"
+                    className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                  />
+                  {serviceType === "airport" && (
+                    <input
+                      type="text"
+                      value={flightNumber}
+                      onChange={(e) => setFlightNumber(e.target.value)}
+                      placeholder="Flight Number (e.g. 6E-214)"
+                      className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold"
+                    />
+                  )}
+                  <input
+                    type="text"
+                    value={specialRequests}
+                    onChange={(e) => setSpecialRequests(e.target.value)}
+                    placeholder="Special notes for driver"
+                    className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold sm:col-span-2"
+                  />
+                </div>
+              )}
+            </div>
+
+            <WhatsAppConsentCheckbox
+              bookingConsent={whatsAppBookingConsent}
+              onBookingConsentChange={(checked) => {
+                setWhatsAppBookingConsent(checked);
+                if (checked) setConsentError("");
+              }}
+              marketingConsent={whatsAppMarketingConsent}
+              onMarketingConsentChange={setWhatsAppMarketingConsent}
+              error={consentError}
+            />
+
+            <div className="pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => goToStep(2)}
+                className="px-5 py-3.5 rounded-2xl border border-[#CBD5E1] text-[#0F172A] font-bold text-xs inline-flex items-center gap-1.5 hover:bg-[#FAF9F5] transition cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
+              </button>
+              <button
+                type="submit"
+                className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+              >
+                <span>Confirm Cab Reservation</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* STEP 4: CONFIRMED & PRINTABLE RECEIPT */}
+        {currentStep === 4 && (
           <>
-            <div className="print:hidden w-full max-w-lg mx-auto bg-white rounded-3xl p-5 sm:p-6 border border-[#D5DDD5] shadow-2xl space-y-3.5 text-center animate-in zoom-in-95 duration-300 mt-4">
+            <div
+              key="step-4"
+              className="print:hidden w-full max-w-lg mx-auto bg-white rounded-3xl p-5 sm:p-6 border border-[#D5DDD5] shadow-2xl space-y-3.5 text-center animate-step-next mt-4"
+            >
               <GlassCelebrationOrb size="md" />
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-bold font-display text-[#0F172A]">
@@ -715,7 +795,6 @@ function CabBookingContent() {
                       type="button"
                       onClick={handleCopyRef}
                       className="p-0.5 text-[#FEC401] hover:text-white cursor-pointer"
-                      title="Copy Reference"
                     >
                       {copiedRef ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>

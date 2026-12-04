@@ -220,13 +220,13 @@ export const Navbar: React.FC = () => {
                   {/* Upward Pointer Caret Arrow */}
                   <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none shadow-[-2px_-2px_4px_rgba(0,11,59,0.04)]" />
 
-                  {/* Clean Segmented Tab Switcher */}
-                  <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0]">
+                  {/* Clean Segmented Tab Switcher with Active Downward Pointer Arrow */}
+                  <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0] relative">
                     <button
                       type="button"
                       onMouseEnter={() => setServicesTab("cab")}
                       onClick={() => setServicesTab("cab")}
-                      className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer ${
+                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                         servicesTab === "cab"
                           ? "bg-[#000B3B] text-white shadow-md ring-1 ring-[#FEC401]/40"
                           : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
@@ -249,13 +249,21 @@ export const Navbar: React.FC = () => {
                       >
                         Instant
                       </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesTab === "cab" ? "text-[#FEC401] translate-y-0.5" : "text-[#94A3B8] -rotate-90"
+                        }`}
+                      />
+                      {servicesTab === "cab" && (
+                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#000B3B] rotate-45 rounded-[2px] z-10 pointer-events-none" />
+                      )}
                     </button>
 
                     <button
                       type="button"
                       onMouseEnter={() => setServicesTab("tour")}
                       onClick={() => setServicesTab("tour")}
-                      className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer ${
+                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                         servicesTab === "tour"
                           ? "bg-[#000B3B] text-white shadow-md ring-1 ring-[#FEC401]/40"
                           : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
@@ -278,6 +286,14 @@ export const Navbar: React.FC = () => {
                       >
                         Circuits
                       </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesTab === "tour" ? "text-[#FEC401] translate-y-0.5" : "text-[#94A3B8] -rotate-90"
+                        }`}
+                      />
+                      {servicesTab === "tour" && (
+                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#000B3B] rotate-45 rounded-[2px] z-10 pointer-events-none" />
+                      )}
                     </button>
                   </div>
 
