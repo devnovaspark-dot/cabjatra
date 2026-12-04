@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
+import { QuickBookingWidget } from "@/components/home/QuickBookingWidget";
 
 export const metadata: Metadata = {
   title: {
@@ -25,6 +26,9 @@ export default function HomePage() {
     <div className="flex flex-col w-full max-w-full overflow-x-hidden bg-[#FAF9F5]">
       {/* SECTION 1 — HERO & TACTILE CONCIERGE BOOKING PASS */}
       <HeroSection />
+      <section className="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-5 sm:mt-7 mb-2">
+        <QuickBookingWidget />
+      </section>
 
       {/* SECTION 2 — CHOOSE YOUR VEHICLE (VERIFIED COMMERCIAL FLEET SHOWROOM) */}
       <VehicleFleetSection />
