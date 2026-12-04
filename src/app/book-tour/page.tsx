@@ -135,7 +135,7 @@ function TourBookingContent() {
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
       {/* Top Header */}
-      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+      <div className="bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] pt-32 sm:pt-36 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="max-w-2xl mx-auto text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FEC401]/40 text-[10.5px] font-bold text-[#FEC401] uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" />
