@@ -104,6 +104,129 @@ export default function RootLayout({
         <meta name="googlebot" content="noindex, nofollow" />
         <script
           type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.cabjatra.com/#organization",
+                  name: "CABJATRA",
+                  url: "https://www.cabjatra.com/",
+                  description:
+                    "CABJATRA provides pre-booked cab services, airport transfers, outstation taxi services and tour packages in Odisha, India.",
+                  areaServed: {
+                    "@type": "State",
+                    name: "Odisha",
+                  },
+                  knowsAbout: [
+                    "Cab booking",
+                    "Taxi services",
+                    "Airport transfers",
+                    "Outstation cab services",
+                    "Odisha tour packages",
+                    "Local sightseeing",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.cabjatra.com/#website",
+                  url: "https://www.cabjatra.com/",
+                  name: "CABJATRA",
+                  publisher: {
+                    "@id": "https://www.cabjatra.com/#organization",
+                  },
+                  inLanguage: "en-IN",
+                },
+              ],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org/",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Cab service in Bhubaneswar",
+                  item: "https://www.cabjatra.com/cab-service-in-bhubaneswar",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Cab service in Puri",
+                  item: "https://www.cabjatra.com/cab-service-in-puri",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Book online taxi in kataka",
+                  item: "https://www.cabjatra.com/book-online-taxi-in-kataka",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 4,
+                  name: "Odisha Sightseeing Tour Packages",
+                  item: "https://www.cabjatra.com/odisha-sightseeing-tour-packages",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 5,
+                  name: "Bhubaneswar Tour Packages",
+                  item: "https://www.cabjatra.com/bhubaneswar-tour-packages",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 6,
+                  name: "Puri Tour Packages",
+                  item: "https://www.cabjatra.com/puri-tour-packages",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 7,
+                  name: "Konark Tour Packages",
+                  item: "https://www.cabjatra.com/konark-tour-packages",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 8,
+                  name: "Jagannath puri tour package",
+                  item: "https://www.cabjatra.com/jagannath-puri-tour-package",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 9,
+                  name: "Book Tour",
+                  item: "https://www.cabjatra.com/book-tour",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 10,
+                  name: "About",
+                  item: "https://www.cabjatra.com/about",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 11,
+                  name: "How it works",
+                  item: "https://www.cabjatra.com/how-it-works",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 12,
+                  name: "Contact",
+                  item: "https://www.cabjatra.com/contact",
+                },
+              ],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
