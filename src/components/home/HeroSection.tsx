@@ -325,10 +325,7 @@ export const HeroSection: React.FC = () => {
         
         {/* Short, Direct, High-Converting Headline */}
         <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
-          Odisha Tour Package by Cab <br className="hidden sm:inline" />
-          <span className="italic font-display font-normal text-[#FEC401]">
-            — Explore Odisha Your Way
-          </span>
+          Odisha Tour Package by Cab
         </h1>
 
         {/* Clear Concise Subtitle */}

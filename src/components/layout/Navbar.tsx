@@ -354,41 +354,6 @@ export const Navbar: React.FC = () => {
                         </div>
                       </Link>
 
-                      {/* 3. Taxi Service in Puri */}
-                      <Link
-                        href="/taxi-service-in-puri"
-                        onClick={() => setIsServicesOpen(false)}
-                        className="group flex items-center justify-between p-2 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401]/70 transition-all duration-150 shadow-xs hover:shadow-sm"
-                        role="menuitem"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="relative w-9 h-9 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform">
-                            <Image
-                              src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=200&auto=format&fit=crop"
-                              alt="Taxi Service in Puri"
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <span className="block text-xs font-bold text-[#0F172A] group-hover:text-[#000B3B] truncate">
-                              Taxi Service in Puri
-                            </span>
-                            <span className="block text-[10px] text-[#64748B] group-hover:text-[#000B3B]/80 font-medium truncate">
-                              Puri Railway Station Pickups &bull; Sightseeing Taxis
-                            </span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0 ml-2">
-                          <span className="text-[9.5px] text-[#B45309] font-bold bg-[#FEF3C7] px-2 py-0.5 rounded-full border border-[#FDE68A]/60">
-                            Station Taxi
-                          </span>
-                          <div className="w-6 h-6 rounded-lg bg-[#F1F5F9] group-hover:bg-[#000B3B] text-[#94A3B8] group-hover:text-[#FEC401] flex items-center justify-center transition-all duration-150">
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                          </div>
-                        </div>
-                      </Link>
-
                       {/* 4. Book Online Taxi in Kataka */}
                       <Link
                         href="/book-online-taxi-in-kataka"
@@ -838,21 +803,6 @@ export const Navbar: React.FC = () => {
                       </div>
                       <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
                         Temple Hub
-                      </span>
-                    </Link>
-
-                    {/* Taxi in Puri */}
-                    <Link
-                      href="/taxi-service-in-puri"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Train className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Taxi Service in Puri</span>
-                      </div>
-                      <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
-                        Station
                       </span>
                     </Link>
 

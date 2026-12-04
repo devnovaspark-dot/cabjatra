@@ -69,15 +69,15 @@ export const FinalCtaSection: React.FC = () => {
                 href={COMPANY_CONFIG.contact.whatsAppLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs text-white btn-skeuo-dark inline-flex items-center justify-center gap-2 shadow-sm hover:brightness-110 transition-all"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs text-white bg-gradient-to-b from-[#22C55E] to-[#16A34A] border border-white/25 inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(22,163,74,0.35)] hover:brightness-110 transition-all"
               >
-                <MessageSquare className="w-4 h-4 text-[#FEC401]" />
+                <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp Operations Desk</span>
               </a>
 
               <a
                 href={`tel:${COMPANY_CONFIG.contact.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#F1F5F9] hover:text-white transition-colors px-3 py-2 bg-black/30 rounded-xl border border-white/10"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors px-4 py-3.5 bg-white/15 backdrop-blur-md rounded-xl border border-white/35 shadow-sm"
               >
                 <Phone className="w-3.5 h-3.5 text-[#FEC401]" />
                 <span>Helpline: {COMPANY_CONFIG.contact.phoneDisplay}</span>
