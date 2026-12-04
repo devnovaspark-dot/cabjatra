@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   Sparkles,
+  SlidersHorizontal,
 } from "lucide-react";
 
 function getTodayDate(): string {
@@ -78,13 +79,20 @@ export const QuickBookingWidget: React.FC = () => {
     ],
   };
 
+  const optionLabelMap: Record<typeof serviceType, string> = {
+    hourly: "Hour Package",
+    daily: "Day Package",
+    transfer: "Transfer Type",
+    outstation: "Trip Type",
+  };
+
   return (
-    <div className="w-full card-skeuo-dark rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white transition-all duration-300 relative overflow-hidden shadow-2xl border border-[#FEC401]/30">
+    <div className="w-full card-skeuo-dark rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white transition-all duration-300 relative overflow-hidden shadow-2xl border border-[#FEC401]/35">
       {/* Top Amber Corner Glow */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#FEC401]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* 4 Purpose Tabs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-black/50 rounded-xl sm:rounded-2xl mb-3 border border-white/15">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-black/50 rounded-xl sm:rounded-2xl mb-4 sm:mb-5 border border-white/15 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = serviceType === tab.id;
@@ -109,37 +117,13 @@ export const QuickBookingWidget: React.FC = () => {
         })}
       </div>
 
-      {/* Sub-option Quick Pills (4h/8h/12h, 1d/2d/3d, Airport/Station, One-Way/Round) */}
-      <div className="flex flex-wrap items-center gap-2 mb-4">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FEC401]">
-          Option:
-        </span>
-        {subOptionsMap[serviceType].map((opt) => {
-          const active = subOption === opt.value;
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setSubOption(opt.value)}
-              className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer border ${
-                active
-                  ? "bg-[#FEC401] text-[#001162] border-[#FEC401]"
-                  : "bg-white/10 text-white/85 border-white/15 hover:bg-white/20"
-              }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Simple 4-Column Form: City | Destination | Date & Time | Book CTA */}
-      <form onSubmit={handleStartBooking} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+      {/* Clean 5-Column Form Row: City | Package/Option | Destination | Date & Time | CTA */}
+      <form onSubmit={handleStartBooking} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
         {/* 1. City Dropdown */}
-        <div className="space-y-1">
-          <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+        <div className="lg:col-span-2 space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-[#FEC401]" />
-            <span>Select City</span>
+            <span>City</span>
           </label>
           <select
             value={pickupCity}
@@ -152,9 +136,28 @@ export const QuickBookingWidget: React.FC = () => {
           </select>
         </div>
 
-        {/* 2. Destination Dropdown */}
-        <div className="space-y-1">
-          <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+        {/* 2. Option / Package Dropdown */}
+        <div className="lg:col-span-2 space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#FEC401]" />
+            <span>{optionLabelMap[serviceType]}</span>
+          </label>
+          <select
+            value={subOption}
+            onChange={(e) => setSubOption(e.target.value)}
+            className="w-full h-11 px-3 rounded-xl border border-white/20 bg-white text-xs font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
+          >
+            {subOptionsMap[serviceType].map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* 3. Destination Dropdown */}
+        <div className="lg:col-span-3 space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>Destination</span>
           </label>
@@ -171,9 +174,9 @@ export const QuickBookingWidget: React.FC = () => {
           </select>
         </div>
 
-        {/* 3. Date & Time */}
-        <div className="space-y-1">
-          <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+        {/* 4. Date & Time */}
+        <div className="lg:col-span-3 space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>Date &amp; Time</span>
           </label>
@@ -195,20 +198,20 @@ export const QuickBookingWidget: React.FC = () => {
           </div>
         </div>
 
-        {/* 4. CTA */}
-        <div className="flex flex-col justify-end">
+        {/* 5. Book CTA */}
+        <div className="lg:col-span-2 flex flex-col justify-end sm:col-span-2">
           <button
             type="submit"
-            className="w-full h-11 rounded-xl font-bold text-xs text-[#001162] btn-skeuo-gold flex items-center justify-center gap-2 group select-none cursor-pointer"
+            className="w-full h-11 rounded-xl font-bold text-xs text-[#001162] btn-skeuo-gold flex items-center justify-center gap-1.5 group select-none cursor-pointer"
           >
-            <span>Check Fare &amp; Book</span>
+            <span>Book Cab</span>
             <ArrowRight className="w-4 h-4 text-[#001162] group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       </form>
 
       {/* Trust Micro-notes */}
-      <div className="mt-3.5 pt-3 border-t border-white/15 flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between text-[10px] sm:text-xs text-white/90 gap-1.5 sm:gap-2">
+      <div className="mt-4 pt-3 border-t border-white/15 flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between text-[10px] sm:text-xs text-white/90 gap-1.5 sm:gap-2">
         <span className="flex items-center gap-1.5 font-medium">
           <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
           <span>Pre-booked allocation with zero driver cancellation</span>
