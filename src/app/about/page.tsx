@@ -164,9 +164,8 @@ export default function AboutPage() {
             sizes="100vw"
             className="object-cover object-center scale-102"
           />
-          {/* Balanced rich gradient overlay: deep royal navy aesthetic without muddy greenish fog */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#000B3B]/90 via-[#000B3B]/70 to-[#000B3B]/95" />
-          <div className="absolute inset-0 bg-radial-[at_center_top] from-[#FEC401]/10 via-transparent to-black/30 pointer-events-none" />
+          {/* Natural dark contrast scrim so the Konark Sun Temple sandstone colors shine through clearly */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
