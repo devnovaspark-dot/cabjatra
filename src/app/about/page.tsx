@@ -37,6 +37,9 @@ export const metadata = {
   description:
     "Get to know Cabjatra, an Odisha-based pre-booked cab service connecting travellers with commercial vehicles for local trips, airport transfers and outstation journeys.",
   keywords: ["About cabjatra"],
+  alternates: {
+    canonical: "https://www.cabjatra.com/about",
+  },
 };
 
 export default function AboutPage() {

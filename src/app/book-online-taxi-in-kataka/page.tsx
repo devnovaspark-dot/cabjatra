@@ -8,6 +8,9 @@ export const metadata = {
   description:
     "Explore Cuttack with Cabjatra. Book your taxi online for a convenient ride and an easy way to get where you need to go.",
   keywords: ["Book online taxi in kataka"],
+  alternates: {
+    canonical: "https://www.cabjatra.com/book-online-taxi-in-kataka",
+  },
 };
 
 export default function BookOnlineTaxiInKatakaPage() {

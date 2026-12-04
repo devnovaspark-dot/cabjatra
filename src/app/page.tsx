@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   description:
     "Explore Odisha with Cabjatra’s flexible cab tour packages. Discover temples, beaches, heritage sites, and scenic destinations with comfortable travel and local expertise.",
   keywords: ["Odisha Tour Package by Cab"],
+  alternates: {
+    canonical: "https://www.cabjatra.com/",
+  },
 };
 import { PopularJourneysSection } from "@/components/home/PopularJourneysSection";
 import { ServicesSection } from "@/components/home/ServicesSection";

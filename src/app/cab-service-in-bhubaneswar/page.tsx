@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   keywords: [
     "Cab service in Bhubaneswar",
   ],
+  alternates: {
+    canonical: "https://www.cabjatra.com/cab-service-in-bhubaneswar",
+  },
 };
 
 export default function CabServiceInBhubaneswarPage() {

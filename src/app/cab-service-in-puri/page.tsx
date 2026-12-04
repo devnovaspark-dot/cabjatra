@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   keywords: [
     "Cab service in Puri",
   ],
+  alternates: {
+    canonical: "https://www.cabjatra.com/cab-service-in-puri",
+  },
 };
 
 export default function CabServiceInPuriPage() {
