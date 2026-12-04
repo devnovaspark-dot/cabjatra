@@ -45,14 +45,14 @@ export default function HomePage() {
       {/* SECTION 5 — CORE DEDICATED MOBILITY VERTICALS */}
       <ServicesSection />
 
-      {/* SECTION 6 — EXPLORE TIMELESS ODISHA (MAGAZINE TRAVELOGUE) */}
-      <OdishaDestinationsSection />
-
-      {/* SECTION 7 — TRUST, SAFETY & LEGAL COMPLIANCE PROTOCOLS */}
+      {/* SECTION 6 — TRUST, SAFETY & LEGAL COMPLIANCE PROTOCOLS */}
       <TrustSafetySection />
 
-      {/* SECTION 8 — REAL TRAVELER DISPATCHES & PILGRIMAGE REVIEWS */}
+      {/* SECTION 7 — REAL TRAVELER DISPATCHES & PILGRIMAGE REVIEWS */}
       <TestimonialsSection />
+
+      {/* SECTION 8 — EXPLORE TIMELESS ODISHA (TOUR PACKAGES & TRAVELOGUE) */}
+      <OdishaDestinationsSection />
 
       {/* SECTION 9 — COMMON BOOKING INQUIRIES & OPERATIONS DESK */}
       <FaqSection />

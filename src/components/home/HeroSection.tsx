@@ -3,13 +3,88 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
+  Car,
   ShieldCheck,
   CheckCircle2,
-  ArrowRight,
-  Compass,
   Sparkles,
-  Car,
 } from "lucide-react";
+
+interface HeroBookingOption {
+  id: string;
+  label: string;
+  href: string;
+  kind: "4h" | "8h" | "12h" | "1d" | "2d" | "3d";
+}
+
+const HERO_BOOKING_OPTIONS: HeroBookingOption[] = [
+  {
+    id: "4h",
+    label: "4 Hours",
+    href: "/book-cab?service=hourly&pkg=4+Hours+%2F+40+Km&step=2",
+    kind: "4h",
+  },
+  {
+    id: "8h",
+    label: "8 Hours",
+    href: "/book-cab?service=hourly&pkg=8+Hours+%2F+80+Km&step=2",
+    kind: "8h",
+  },
+  {
+    id: "12h",
+    label: "12 Hours",
+    href: "/book-cab?service=hourly&pkg=12+Hours+%2F+120+Km&step=2",
+    kind: "12h",
+  },
+  {
+    id: "1d",
+    label: "1 Day",
+    href: "/book-cab?service=daily&pkg=1+Day+%2F+250+Km&step=2",
+    kind: "1d",
+  },
+  {
+    id: "2d",
+    label: "2 Days",
+    href: "/book-cab?service=daily&pkg=2+Days+%2F+500+Km&step=2",
+    kind: "2d",
+  },
+  {
+    id: "3d",
+    label: "3 Days",
+    href: "/book-cab?service=daily&pkg=3+Days+%2F+750+Km&step=2",
+    kind: "3d",
+  },
+];
+
+function BookingOptionIllustration({ kind }: { kind: HeroBookingOption["kind"] }) {
+  if (kind === "4h" || kind === "8h" || kind === "12h") {
+    const arcEnd =
+      kind === "4h"
+        ? "M 12 4 A 8 8 0 0 1 18.93 8"
+        : kind === "8h"
+          ? "M 12 4 A 8 8 0 0 1 12 20"
+          : "M 12 4 A 8 8 0 1 1 4 12";
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" stroke="rgba(255,255,255,0.28)" strokeWidth="1.75" />
+        <path d={arcEnd} stroke="#FEC401" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="1.25" fill="#FEC401" />
+      </svg>
+    );
+  }
+
+  const days = kind === "1d" ? 1 : kind === "2d" ? 2 : 3;
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" fill="none" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15" rx="3" stroke="rgba(255,255,255,0.35)" strokeWidth="1.6" />
+      <path d="M3.5 9.5 H20.5" stroke="rgba(255,255,255,0.25)" strokeWidth="1.4" />
+      <path d="M8 3.5 V6.5 M16 3.5 V6.5" stroke="#FEC401" strokeWidth="1.75" strokeLinecap="round" />
+      {days >= 1 && <rect x="6.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
+      {days >= 2 && <rect x="10.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
+      {days >= 3 && <rect x="14.75" y="12.5" width="2.5" height="2.5" rx="0.75" fill="#FEC401" />}
+    </svg>
+  );
+}
 
 export type TimeOfDay = "morning" | "afternoon" | "evening" | "night";
 
@@ -119,7 +194,7 @@ export const HeroSection: React.FC = () => {
   const currentMilestone = PASSING_MILESTONES[milestoneIndex];
 
   return (
-    <section className="relative text-white overflow-hidden h-[100dvh] max-h-[100dvh] flex flex-col justify-between pt-36 sm:pt-32 pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
+    <section className="relative text-white overflow-hidden min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
       
       {/* =========================================================================
           LAYER 1: FULL REALISTIC ODISHA SKY & ATMOSPHERE (SPANS ENTIRE BACKGROUND)
@@ -318,41 +393,57 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          LAYER 2: HERO BRANDING, HIGH-CONVERTING HEADLINE & CTAS (ZERO CARDS)
-          Generous top clearance (pt-28 sm:pt-32) ensures headline is 100% visible below navbar.
+          LAYER 2: HERO HEADLINE, EXACT COPY, PRIMARY CTA & COMPACT BOOKING OPTIONS
           ========================================================================= */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-2.5 sm:space-y-3 mt-1 sm:mt-0">
-        
-        {/* Short, Direct, High-Converting Headline */}
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
-          Odisha Tour Package by Cab
+      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-3 sm:space-y-3.5 mt-1 sm:mt-0">
+        <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-display tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] max-w-3xl mx-auto">
+          Book your cab hassle-free.
         </h1>
 
-        {/* Clear Concise Subtitle */}
-        <p className="text-xs sm:text-sm lg:text-base text-white/95 max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-          Explore the beauty, culture, temples, beaches and heritage of Odisha with an Odisha Tour Package offered by Cab from Cabjatra. Travel at your pace with a private cab, experienced driver and flexible sightseeing options covering Bhubaneswar, Puri, Konark, Chilika and popular destinations.
+        <p className="text-sm sm:text-base text-white/95 max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          No cancellation, no surge price and no last-minute change of schedule.
         </p>
 
-        {/* Action CTAs */}
-        <div className="pt-0.5 flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto">
-          <Link
-            href="/odisha-sightseeing-tour-packages"
-            className="w-full sm:w-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.6)] hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/60"
-          >
-            <Compass className="w-4 h-4 text-[#001162]" />
-            <span>Explore Odisha Tour Packages</span>
-            <ArrowRight className="w-4 h-4 text-[#001162] group-hover:translate-x-1 transition-transform" />
-          </Link>
+        <p className="text-sm sm:text-base font-semibold text-[#FEC401] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          Book your cab with Cab Jatra now, 10% discount.
+        </p>
 
+        {/* Primary CTA Button */}
+        <div className="pt-1 flex justify-center">
           <Link
-            href="/book-tour"
-            className="w-full sm:w-auto px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/30 hover:border-[#FEC401]/70 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] cursor-pointer"
+            href="/book-cab"
+            className="w-full sm:w-auto px-8 sm:px-10 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-[0_6px_24px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/70"
           >
-            <Car className="w-4 h-4 text-[#FEC401]" />
-            <span>Book Your Cab Tour</span>
+            <Car className="w-4 h-4 sm:w-5 sm:h-5 text-[#001162]" />
+            <span>Book a Cab</span>
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#001162] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
+        {/* Clean, Cardless 6 Booking Options (Hourly & Day-wise) */}
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-x-6 max-w-3xl mx-auto">
+          {HERO_BOOKING_OPTIONS.map((option, idx) => (
+            <React.Fragment key={option.id}>
+              <Link
+                href={option.href}
+                className="group inline-flex items-center gap-2 py-1 text-white/90 hover:text-[#FEC401] transition-colors duration-150 cursor-pointer"
+              >
+                <span className="transition-transform duration-150 group-hover:scale-110">
+                  <BookingOptionIllustration kind={option.kind} />
+                </span>
+                <span className="text-xs sm:text-sm font-semibold whitespace-nowrap border-b border-transparent group-hover:border-[#FEC401]/80 pb-0.5 transition-colors">
+                  {option.label}
+                </span>
+              </Link>
+              {idx < HERO_BOOKING_OPTIONS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block h-3.5 w-px bg-white/20"
+                />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
       </div>
 
       {/* =========================================================================
