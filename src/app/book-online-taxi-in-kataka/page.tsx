@@ -21,7 +21,7 @@ export default function BookOnlineTaxiInKatakaPage() {
       subtitle="High Court legal appointments, SCB Medical transit, and Twin-City NH-16 express rides"
       tagline="Punctual corporate mobility, healthcare transfers, and legal transit connecting Kataka & Bhubaneswar"
       badge="Kataka Silver City & Twin-City NH-16"
-      heroImage="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/cuttack-barabati.jpg"
       overview="Experience reliable online taxi booking across Kataka Silver City. CABJATRA offers dedicated point-to-point and hourly cabs connecting CDA Sectors, Badambadi Bus Stand, Kataka Railway Station, Orissa High Court, Ravenshaw University, and SCB Medical College. Avoid generic ride-hailing drivers who cancel at the last minute — our dispatch desk ensures your car arrives exactly when you need it."
       whyUsPoints={[
         {
