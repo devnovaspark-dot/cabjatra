@@ -118,6 +118,24 @@ function CabBookingContent() {
     if (veh && VEHICLE_FLEET.some((v) => v.id === veh)) {
       setSelectedVehicleId(veh);
     }
+    const pkg = searchParams.get("pkg");
+    if (pkg) {
+      if (pkg.startsWith("4 Hours")) setHourlyId("4h");
+      else if (pkg.startsWith("8 Hours")) setHourlyId("8h");
+      else if (pkg.startsWith("12 Hours")) setHourlyId("12h");
+      else if (pkg.startsWith("1 Day")) setDailyId("1d");
+      else if (pkg.startsWith("2 Days")) setDailyId("2d");
+      else if (pkg.startsWith("3 Days")) setDailyId("3d");
+      else if (pkg.toLowerCase().includes("railway")) setTransferMode("railway");
+      else if (pkg.toLowerCase().includes("airport")) setTransferMode("airport");
+      else if (pkg === "Round-Trip") setTripWay("round");
+      else if (pkg === "One-Way") setTripWay("oneway");
+    }
+    const stepParam = searchParams.get("step");
+    if (stepParam === "2" || (srv && from && dateParam)) {
+      setSlideDir("next");
+      setCurrentStep(2);
+    }
   }, [searchParams]);
 
   const handleCityChange = (newCity: string) => {

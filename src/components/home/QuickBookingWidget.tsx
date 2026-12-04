@@ -47,6 +47,7 @@ export const QuickBookingWidget: React.FC = () => {
       pkg: subOption,
       date: pickupDate,
       time: pickupTime,
+      step: "2",
     });
     router.push(`/book-cab?${query.toString()}`);
   };
