@@ -214,22 +214,22 @@ export const Navbar: React.FC = () => {
               {/* Luxury Booking Services Minimalist Mega-Dropdown */}
               {isServicesOpen && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[94vw] sm:w-[620px] max-w-[660px] rounded-3xl bg-white shadow-[0_24px_50px_rgba(0,11,59,0.2),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
+                  className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[94vw] sm:w-[620px] max-w-[660px] rounded-3xl bg-white/98 backdrop-blur-xl shadow-[0_28px_60px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
                   role="menu"
                 >
                   {/* Upward Pointer Caret Arrow */}
                   <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none shadow-[-2px_-2px_4px_rgba(0,11,59,0.04)]" />
 
-                  {/* Clean Segmented Tab Switcher with Active Downward Pointer Arrow */}
-                  <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0] relative">
+                  {/* Clean Segmented Tab Switcher */}
+                  <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0] shadow-[inset_0_1px_2px_rgba(0,11,59,0.05)]">
                     <button
                       type="button"
                       onMouseEnter={() => setServicesTab("cab")}
                       onClick={() => setServicesTab("cab")}
-                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
                         servicesTab === "cab"
-                          ? "bg-[#000B3B] text-white shadow-md ring-1 ring-[#FEC401]/40"
-                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
+                          ? "bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white shadow-[0_6px_16px_rgba(0,11,59,0.22)] ring-1 ring-[#FEC401]/50"
+                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/90"
                       }`}
                       role="tab"
                       aria-selected={servicesTab === "cab"}
@@ -251,22 +251,19 @@ export const Navbar: React.FC = () => {
                       </span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesTab === "cab" ? "text-[#FEC401] translate-y-0.5" : "text-[#94A3B8] -rotate-90"
+                          servicesTab === "cab" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
                         }`}
                       />
-                      {servicesTab === "cab" && (
-                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#000B3B] rotate-45 rounded-[2px] z-10 pointer-events-none" />
-                      )}
                     </button>
 
                     <button
                       type="button"
                       onMouseEnter={() => setServicesTab("tour")}
                       onClick={() => setServicesTab("tour")}
-                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
                         servicesTab === "tour"
-                          ? "bg-[#000B3B] text-white shadow-md ring-1 ring-[#FEC401]/40"
-                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
+                          ? "bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white shadow-[0_6px_16px_rgba(0,11,59,0.22)] ring-1 ring-[#FEC401]/50"
+                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/90"
                       }`}
                       role="tab"
                       aria-selected={servicesTab === "tour"}
@@ -288,12 +285,9 @@ export const Navbar: React.FC = () => {
                       </span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesTab === "tour" ? "text-[#FEC401] translate-y-0.5" : "text-[#94A3B8] -rotate-90"
+                          servicesTab === "tour" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
                         }`}
                       />
-                      {servicesTab === "tour" && (
-                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#000B3B] rotate-45 rounded-[2px] z-10 pointer-events-none" />
-                      )}
                     </button>
                   </div>
 
@@ -304,11 +298,11 @@ export const Navbar: React.FC = () => {
                       <Link
                         href="/cab-service-in-bhubaneswar"
                         onClick={() => setIsServicesOpen(false)}
-                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401]/70 transition-all duration-150 shadow-xs hover:shadow-md"
+                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401] transition-all duration-200 shadow-2xs hover:shadow-[0_8px_20px_rgba(0,11,59,0.08)] hover:-translate-y-0.5"
                         role="menuitem"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] ring-1 ring-black/5 shadow-xs group-hover:scale-105 transition-transform">
                             <Image
                               src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=200&auto=format&fit=crop"
                               alt="Cab Service in Bhubaneswar"
@@ -329,7 +323,7 @@ export const Navbar: React.FC = () => {
                           <span className="text-[10px] text-[#16A34A] font-bold bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#86EFAC]/50">
                             Live 24/7
                           </span>
-                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#000B3B] text-[#94A3B8] group-hover:text-[#FEC401] flex items-center justify-center transition-all duration-150">
+                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#000B3B] flex items-center justify-center transition-all duration-150">
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </div>
@@ -339,11 +333,11 @@ export const Navbar: React.FC = () => {
                       <Link
                         href="/cab-service-in-puri"
                         onClick={() => setIsServicesOpen(false)}
-                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401]/70 transition-all duration-150 shadow-xs hover:shadow-md"
+                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401] transition-all duration-200 shadow-2xs hover:shadow-[0_8px_20px_rgba(0,11,59,0.08)] hover:-translate-y-0.5"
                         role="menuitem"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] ring-1 ring-black/5 shadow-xs group-hover:scale-105 transition-transform">
                             <Image
                               src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=200&auto=format&fit=crop"
                               alt="Cab Service in Puri"
@@ -364,7 +358,7 @@ export const Navbar: React.FC = () => {
                           <span className="text-[10px] text-[#02146B] font-bold bg-[#E0E7FF] px-2.5 py-0.5 rounded-full border border-[#C7D2FE]/60">
                             Temple Hub
                           </span>
-                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#000B3B] text-[#94A3B8] group-hover:text-[#FEC401] flex items-center justify-center transition-all duration-150">
+                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#000B3B] flex items-center justify-center transition-all duration-150">
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </div>
@@ -374,11 +368,11 @@ export const Navbar: React.FC = () => {
                       <Link
                         href="/book-online-taxi-in-kataka"
                         onClick={() => setIsServicesOpen(false)}
-                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401]/70 transition-all duration-150 shadow-xs hover:shadow-md"
+                        className="group flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-gradient-to-r hover:from-[#FAF9F5] hover:to-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401] transition-all duration-200 shadow-2xs hover:shadow-[0_8px_20px_rgba(0,11,59,0.08)] hover:-translate-y-0.5"
                         role="menuitem"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#E2E8F0] ring-1 ring-black/5 shadow-xs group-hover:scale-105 transition-transform">
                             <Image
                               src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=200&auto=format&fit=crop"
                               alt="Book Online Taxi in Kataka"
@@ -399,7 +393,7 @@ export const Navbar: React.FC = () => {
                           <span className="text-[10px] text-[#4338CA] font-bold bg-[#EEF2FF] px-2.5 py-0.5 rounded-full border border-[#E0E7FF]">
                             Twin-City NH-16
                           </span>
-                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#000B3B] text-[#94A3B8] group-hover:text-[#FEC401] flex items-center justify-center transition-all duration-150">
+                          <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#000B3B] flex items-center justify-center transition-all duration-150">
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </div>
@@ -617,8 +611,8 @@ export const Navbar: React.FC = () => {
                   )}
 
                   {/* Dropdown Trust Footer */}
-                  <div className="mt-3 pt-2.5 border-t border-[#F1F5F9] flex items-center justify-between text-[10.5px] text-[#64748B] px-1">
-                    <span className="flex items-center gap-1.5">
+                  <div className="mt-3.5 pt-3 border-t border-[#E2E8F0]/80 flex items-center justify-between text-[10.5px] text-[#64748B] px-1">
+                    <span className="flex items-center gap-1.5 font-medium">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>Commercial Fleet &bull; Verified Drivers</span>
                     </span>
@@ -626,7 +620,7 @@ export const Navbar: React.FC = () => {
                       href={COMPANY_CONFIG.contact.whatsAppLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#02146B] hover:text-[#000B3B] font-semibold hover:underline flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-[#DCFCE7]/70 hover:bg-[#DCFCE7] text-[#15803D] font-bold flex items-center gap-1.5 transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>WhatsApp Desk</span>
