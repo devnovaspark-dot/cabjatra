@@ -416,10 +416,7 @@ export const HeroSection: React.FC = () => {
 
         <p className="text-[13px] sm:text-[17px] font-medium text-white/95 tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
           Book your cab with{" "}
-          <span className="font-bold text-white">Cab Jatra</span> now,{" "}
-          <span className="font-extrabold text-[#FEC401] underline decoration-[#FEC401]/50 decoration-2 underline-offset-4">
-            instant discount.
-          </span>
+          <span className="font-extrabold text-[#FEC401]">Cab Jatra</span> now.
         </p>
 
         {/* Primary CTA Button */}

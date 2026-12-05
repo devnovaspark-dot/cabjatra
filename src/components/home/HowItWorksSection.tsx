@@ -416,30 +416,24 @@ export const HowItWorksSection: React.FC = () => {
   const carY = scrollProgress * carMaxTravel;
 
   return (
-    <section ref={sectionRef} className="py-8 sm:py-10 lg:py-12 bg-[#F2F5F2] border-b border-[#E5EAE5] overflow-hidden">
+    <section ref={sectionRef} className="py-6 sm:py-8 lg:py-10 bg-[#F2F5F2] border-b border-[#E5EAE5] overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Crisp, Non-Content-Heavy Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9] text-xs font-bold text-[#02146B] uppercase tracking-wider mb-2.5 border border-[#C1DAD7] shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
+        {/* Compact Header */}
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#F1F5F9] text-[10.5px] font-bold text-[#02146B] uppercase tracking-wider mb-1.5 border border-[#C1DAD7]">
+            <Sparkles className="w-3 h-3 text-[#FEC401]" />
             <span>The Pre-Booked Guarantee</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
+          <h2 className="text-xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
             How CABJATRA Works
           </h2>
-          <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
+          <p className="text-xs text-[#556464] mt-1 leading-relaxed">
             Our 4-step verified dispatch model guarantees zero cancellations, a 100% yellow-board commercial fleet, and transparent Odisha cab tariffs for every outstation cab booking and airport taxi transfer.
           </p>
-
-          {/* Interactive Scroll Hint Badge */}
-          <div className="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#D5DDD5] text-xs font-semibold text-[#02146B] shadow-xs">
-            <Compass className="w-3.5 h-3.5 text-[#FEC401] animate-spin" style={{ animationDuration: "10s" }} />
-            <span>Scroll to drive along the NH-316 Highway</span>
-          </div>
         </div>
 
-        {/* ================= VERTICAL HIGHWAY SIMULATION TIMELINE ================= */}
-        <div ref={roadTrackRef} className="relative mb-8 sm:mb-10">
+        {/* ================= COMPACT VERTICAL HIGHWAY SIMULATION ================= */}
+        <div ref={roadTrackRef} className="relative mb-6 sm:mb-7">
           {/* ================= PHOTOREALISTIC ASPHALT HIGHWAY ================= */}
           {/* Desktop: Centered Highway Spine. Mobile: Left-Aligned Road within screen bounds. */}
           <div className="absolute -top-3 -bottom-3 sm:-top-4 sm:-bottom-4 left-4 sm:left-8 lg:left-1/2 -translate-x-1/2 w-16 sm:w-24 lg:w-26 bg-[#172021] rounded-2xl border-x-2 border-[#334446] shadow-[inset_0_0_20px_rgba(0,0,0,0.9),0_12px_30px_rgba(0,0,0,0.2)] overflow-hidden z-10 pointer-events-none">
@@ -539,7 +533,7 @@ export const HowItWorksSection: React.FC = () => {
 
           {/* ================= 4 CLEAN, ALTERNATING LUXURY STEP CARDS ================= */}
           {/* Desktop: Alternating Left & Right. Mobile: Compact, zero horizontal overflow. */}
-          <div className="space-y-4 sm:space-y-5 lg:space-y-6 pl-11 sm:pl-20 lg:pl-0">
+          <div className="space-y-3 sm:space-y-3.5 lg:space-y-4 pl-10 sm:pl-20 lg:pl-0">
             {guaranteeSteps.map((st, idx) => {
               const isEven = idx % 2 === 0;
               const isCurrent = activeStep === idx;
@@ -560,67 +554,35 @@ export const HowItWorksSection: React.FC = () => {
                     } ${isCurrent ? "scale-[1.01]" : "opacity-90 hover:opacity-100"}`}
                   >
                     <div
-                      className={`rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${
+                      className={`rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${
                         isCurrent
-                          ? "bg-white border-2 border-[#FEC401] ring-3 ring-[#FEC401]/20 shadow-[0_10px_28px_rgba(217,165,43,0.16)]"
-                          : "card-skeuo hover:border-[#02146B]/40 shadow-card"
+                          ? "bg-white border-2 border-[#FEC401] ring-2 ring-[#FEC401]/20 shadow-md"
+                          : "card-skeuo hover:border-[#02146B]/40 shadow-xs"
                       }`}
                     >
-                      {/* Gold Top Accent Bar */}
-                      <div
-                        className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FEC401] to-transparent transition-opacity duration-300 ${
-                          isCurrent ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <div>
-                        {/* Header: Medallion Icon, Step Numeral & Milestone */}
-                        <div className="flex items-center justify-between mb-2 sm:mb-2.5">
-                          <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl medallion-dark flex items-center justify-center text-[#FEC401] shadow-sm shrink-0">
-                              {st.icon}
-                            </div>
-                            <div className="min-w-0">
-                              <span className="text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7] inline-block">
-                                {st.badge}
-                              </span>
-                              <span className="text-[10px] font-mono text-[#667575] block mt-0.5 truncate">
-                                {st.milestone}
-                              </span>
-                            </div>
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-8 h-8 rounded-lg medallion-dark flex items-center justify-center text-[#FEC401] shrink-0">
+                            {st.icon}
                           </div>
-
-                          <div className="text-right shrink-0">
-                            <span className="font-display font-black text-xl sm:text-2xl text-[#FEC401] drop-shadow-sm block leading-none">
-                              {st.step}
+                          <div className="min-w-0">
+                            <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7] inline-block">
+                              {st.badge}
                             </span>
-                            <span className="text-[9px] font-mono font-bold text-[#02146B] bg-[#EEF2EE] px-1.5 py-0.5 rounded mt-0.5 inline-block">
-                              {st.km}
-                            </span>
+                            <h3 className="text-xs sm:text-sm font-bold text-[#0F172A] font-display leading-snug mt-0.5">
+                              {st.title}
+                            </h3>
                           </div>
                         </div>
 
-                        {/* Step Title */}
-                        <h3 className="text-sm sm:text-lg font-bold text-[#0F172A] font-display leading-snug">
-                          {st.title}
-                        </h3>
-
-                        {/* Concise, Crisp Description */}
-                        <p className="text-[11px] sm:text-xs text-[#556464] leading-relaxed mt-1 font-medium">
-                          {st.desc}
-                        </p>
-                      </div>
-
-                      {/* Card Footer Feature Strip */}
-                      <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-[#EEF2EE] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-[#02146B] font-semibold">
-                        <span className="flex items-center gap-1.5 text-emerald-700">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                          <span>{st.feature}</span>
-                        </span>
-                        <span className="text-[10px] text-[#8A9797] font-medium hidden sm:inline">
-                          {st.corridor}
+                        <span className="font-display font-black text-lg sm:text-xl text-[#FEC401] leading-none shrink-0">
+                          {st.step}
                         </span>
                       </div>
+
+                      <p className="text-[11px] text-[#556464] leading-snug mt-1.5">
+                        {st.desc}
+                      </p>
                     </div>
                   </div>
 
@@ -643,22 +605,22 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* High-Conversion Comparison Matrix: CabJatra vs. Generic Aggregators */}
-        <div className="card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden p-4 sm:p-6 lg:p-7 shadow-card">
-          <div className="max-w-xl mb-4">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#FEC401] block">
+        <div className="card-skeuo rounded-2xl overflow-hidden p-3.5 sm:p-5 shadow-card">
+          <div className="max-w-2xl mb-3">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FEC401] block">
               Transparent Travel Standard
             </span>
-            <h3 className="text-lg sm:text-2xl font-bold font-display text-[#0F172A] mt-0.5">
+            <h3 className="text-base sm:text-xl font-bold font-display text-[#0F172A] mt-0.5">
               The Advance Guarantee Difference
             </h3>
-            <p className="text-xs text-[#667575] mt-1 leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-[#667575] mt-0.5 leading-snug">
               Why do generic ride-hailing apps fail tourists and families booking a cab service in Odisha? When drivers can cancel at will, schedules fall apart. Here is how our verified Odisha taxi booking model protects your journey:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             {/* Generic Ride Apps Column */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FFF5F5] to-[#FEECEC] border-2 border-rose-200/90 shadow-xs space-y-2.5">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-b from-[#FFF5F5] to-[#FEECEC] border border-rose-200/90 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_6px_#F43F5E]" />
                 <h4 className="text-xs sm:text-sm font-black text-rose-950 uppercase tracking-wide">
@@ -687,7 +649,7 @@ export const HowItWorksSection: React.FC = () => {
             </div>
 
             {/* CabJatra Verified Model Column */}
-            <div className="p-4 sm:p-5 rounded-2xl card-skeuo-dark text-white space-y-2.5 relative overflow-hidden shadow-md">
+            <div className="p-3.5 sm:p-4 rounded-xl card-skeuo-dark text-white space-y-2 relative overflow-hidden shadow-md">
               <div className="absolute top-0 right-0 w-48 h-48 bg-[#FEC401]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between relative z-10">
