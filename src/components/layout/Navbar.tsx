@@ -215,18 +215,18 @@ export const Navbar: React.FC = () => {
                 />
               </button>
 
-              {/* Services Mega-Dropdown (Left Sidebar + Right 3-Col Link Grid + Bottom CTA Bar) */}
+              {/* Services Mega-Dropdown (Left Sidebar + Right 2-Col Symmetrical Grid + Rich Graphics + Bottom CTA Bar) */}
               {isServicesOpen && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[min(860px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
+                  className="absolute left-1/2 -translate-x-1/2 lg:-translate-x-[38%] top-full mt-2.5 w-[min(860px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
                   role="menu"
                 >
                   {/* Upward Pointer Caret Arrow */}
-                  <div className="hidden sm:block absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none" />
+                  <div className="hidden sm:block absolute -top-1.5 left-1/2 lg:left-[38%] -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none" />
 
                   <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
                     {/* Left Category Sidebar */}
-                    <div className="w-full sm:w-[220px] shrink-0 flex flex-col justify-between sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0">
+                    <div className="w-full sm:w-[225px] shrink-0 flex flex-col justify-between sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0 gap-3">
                       <div className="grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2">
                         <button
                           type="button"
@@ -295,75 +295,93 @@ export const Navbar: React.FC = () => {
                         </button>
                       </div>
 
-                      <div className="hidden sm:flex items-center gap-2 pt-3 mt-3 border-t border-[#F1F5F9] text-[11px] text-[#64748B] px-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-                        <span>STA Verified Commercial Fleet</span>
+                      {/* Sidebar Illustrative Graphic Card */}
+                      <div className="hidden sm:block rounded-xl bg-gradient-to-br from-[#001162] to-[#02146B] p-3 text-white border border-[#FEC401]/30 space-y-2">
+                        <svg viewBox="0 0 180 46" className="w-full h-11" fill="none" aria-hidden="true">
+                          <path d="M8 38 H172" stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeLinecap="round" />
+                          <path d="M12 38 H168" stroke="#FEC401" strokeWidth="1.5" strokeDasharray="5 5" />
+                          {/* Executive Sedan Silhouette */}
+                          <path d="M26 32 H84 C86 32 87 30 86 28 L82 24 C79 21 72 20 66 20 H44 C38 20 33 22 30 25 L26 28 C25 29 25 32 26 32 Z" fill="#FFFFFF" />
+                          <path d="M44 21.5 H64 L71 25.5 H37 L44 21.5 Z" fill="#001162" />
+                          <circle cx="38" cy="32" r="4.5" fill="#0F172A" stroke="#FEC401" strokeWidth="1.5" />
+                          <circle cx="72" cy="32" r="4.5" fill="#0F172A" stroke="#FEC401" strokeWidth="1.5" />
+                          {/* Odisha Landmark Silhouettes */}
+                          <path d="M114 38 L118 17 L122 12 L126 17 L130 38 Z" fill="rgba(254,196,1,0.85)" />
+                          <circle cx="152" cy="23" r="9" stroke="#FEC401" strokeWidth="1.6" fill="rgba(254,196,1,0.15)" />
+                          <circle cx="152" cy="23" r="2.2" fill="#FEC401" />
+                        </svg>
+                        <div className="flex items-center justify-between text-[10.5px]">
+                          <span className="font-bold text-[#FEC401]">Zero Surge Tariff</span>
+                          <span className="text-white/80">24/7 Ops</span>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Right Content: Clean 2-Column Icon Link Grid (Zero text cropping, fixed min-height) */}
-                    <div className="flex-1 min-w-0 sm:min-h-[224px] flex flex-col justify-between">
+                    {/* Right Content: Clean Symmetrical 2-Column Icon Link Grid */}
+                    <div className="flex-1 min-w-0 sm:min-h-[246px] flex flex-col justify-between">
                       <div>
-                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-1.5 block">
-                          {servicesTab === "cab" ? "Cab Services" : "Odisha Tour Packages"}
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-2 block">
+                          {servicesTab === "cab" ? "Cab Services Across Odisha" : "Curated Odisha Tour Packages"}
                         </span>
 
                         {servicesTab === "cab" && (
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {[
                               {
                                 href: "/cab-service-in-bhubaneswar",
                                 label: "Cab Service in Bhubaneswar",
+                                sub: "BBI Airport & City Rides",
                                 icon: Building2,
-                                iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                                iconClass: "bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE]",
                               },
                               {
                                 href: "/cab-service-in-puri",
                                 label: "Cab Service in Puri",
+                                sub: "Temple & Marine Drive",
                                 icon: Landmark,
-                                iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                                iconClass: "bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]",
                               },
                               {
                                 href: "/book-online-taxi-in-kataka",
                                 label: "Book Online Taxi in Kataka",
+                                sub: "High Court & NH-16 Express",
                                 icon: Train,
-                                iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                                iconClass: "bg-[#EEF2FF] text-[#4338CA] border-[#E0E7FF]",
                               },
                               {
                                 href: "/services/airport-transfers",
                                 label: "Airport Transfers (BBI)",
+                                sub: "Flight-Radar Tracked",
                                 icon: Plane,
-                                iconClass: "bg-[#E0F2FE] text-[#0369A1]",
+                                iconClass: "bg-[#E0F2FE] text-[#0369A1] border-[#BAE6FD]",
                               },
                               {
                                 href: "/services/outstation-cabs",
                                 label: "Outstation Cabs",
+                                sub: "One-Way & Round-Trip",
                                 icon: Compass,
-                                iconClass: "bg-[#ECFDF5] text-[#047857]",
+                                iconClass: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
                               },
                               {
                                 href: "/services/hourly-rentals",
                                 label: "Hourly Cab Rentals",
+                                sub: "4h • 8h • 12h Standby",
                                 icon: Clock,
-                                iconClass: "bg-[#FFFBEB] text-[#D97706]",
+                                iconClass: "bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]",
                               },
                               {
                                 href: "/services/local-city-rides",
                                 label: "Local City Rides",
+                                sub: "Zero Driver Cancellations",
                                 icon: Navigation,
-                                iconClass: "bg-[#F3E8FF] text-[#7E22CE]",
+                                iconClass: "bg-[#F3E8FF] text-[#7E22CE] border-[#E9D5FF]",
                               },
                               {
                                 href: "/services",
                                 label: "All Mobility Services",
+                                sub: "View Complete Fleet & SLA",
                                 icon: ShieldCheck,
-                                iconClass: "bg-[#DCFCE7] text-[#15803D]",
-                              },
-                              {
-                                href: "/book-cab",
-                                label: "Book a Cab Online",
-                                icon: Car,
-                                iconClass: "bg-[#FEF9C3] text-[#A16207]",
+                                iconClass: "bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]",
                               },
                             ].map((item) => {
                               const Icon = item.icon;
@@ -372,17 +390,22 @@ export const Navbar: React.FC = () => {
                                   key={item.href}
                                   href={item.href}
                                   onClick={() => setIsServicesOpen(false)}
-                                  className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                  className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
                                   role="menuitem"
                                 >
-                                  <span className="flex items-center gap-2.5 min-w-0">
+                                  <span className="flex items-center gap-3 min-w-0">
                                     <span
-                                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                      className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${item.iconClass}`}
                                     >
-                                      <Icon className="w-3.5 h-3.5" />
+                                      <Icon className="w-4 h-4" />
                                     </span>
-                                    <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] whitespace-nowrap">
-                                      {item.label}
+                                    <span className="min-w-0">
+                                      <span className="block text-[12.5px] font-bold text-[#0F172A] group-hover:text-[#001162] whitespace-nowrap">
+                                        {item.label}
+                                      </span>
+                                      <span className="block text-[10.5px] text-[#64748B] whitespace-nowrap">
+                                        {item.sub}
+                                      </span>
                                     </span>
                                   </span>
                                   <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
@@ -394,43 +417,49 @@ export const Navbar: React.FC = () => {
 
                         {servicesTab === "tour" && (
                           <div className="space-y-3">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {[
                                 {
                                   href: "/odisha-sightseeing-tour-packages",
                                   label: "Odisha Sightseeing",
+                                  sub: "Heritage & Nature Circuits",
                                   icon: Compass,
-                                  iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                                  iconClass: "bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE]",
                                 },
                                 {
                                   href: "/bhubaneswar-tour-packages",
                                   label: "Bhubaneswar Tours",
+                                  sub: "Lingaraj, Dhauli & Caves",
                                   icon: Building2,
-                                  iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                                  iconClass: "bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]",
                                 },
                                 {
                                   href: "/puri-tour-packages",
                                   label: "Puri Tour Packages",
+                                  sub: "Golden Beach & Temple",
                                   icon: MapPin,
-                                  iconClass: "bg-[#ECFDF5] text-[#047857]",
+                                  iconClass: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
                                 },
                                 {
                                   href: "/konark-tour-packages",
                                   label: "Konark Tour Packages",
+                                  sub: "Sun Temple & Chandrabhaga",
                                   icon: Sun,
-                                  iconClass: "bg-[#FFF7ED] text-[#C2410C]",
+                                  iconClass: "bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]",
                                 },
                                 {
                                   href: "/jagannath-puri-tour-package",
                                   label: "Jagannath Puri Yatra",
+                                  sub: "Sacred Darshan & Standby",
                                   icon: Landmark,
-                                  iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                                  iconClass: "bg-[#EEF2FF] text-[#4338CA] border-[#E0E7FF]",
                                 },
                                 {
                                   href: "/book-tour",
                                   label: "Custom Odisha Tour",
+                                  sub: "Tailored Multi-Day Route",
                                   icon: Palmtree,
-                                  iconClass: "bg-[#DCFCE7] text-[#15803D]",
+                                  iconClass: "bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]",
                                 },
                               ].map((item) => {
                                 const Icon = item.icon;
@@ -439,17 +468,22 @@ export const Navbar: React.FC = () => {
                                     key={item.href}
                                     href={item.href}
                                     onClick={() => setIsServicesOpen(false)}
-                                    className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                    className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
                                     role="menuitem"
                                   >
-                                    <span className="flex items-center gap-2.5 min-w-0">
+                                    <span className="flex items-center gap-3 min-w-0">
                                       <span
-                                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                        className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${item.iconClass}`}
                                       >
-                                        <Icon className="w-3.5 h-3.5" />
+                                        <Icon className="w-4 h-4" />
                                       </span>
-                                      <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] whitespace-nowrap">
-                                        {item.label}
+                                      <span className="min-w-0">
+                                        <span className="block text-[12.5px] font-bold text-[#0F172A] group-hover:text-[#001162] whitespace-nowrap">
+                                          {item.label}
+                                        </span>
+                                        <span className="block text-[10.5px] text-[#64748B] whitespace-nowrap">
+                                          {item.sub}
+                                        </span>
                                       </span>
                                     </span>
                                     <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
@@ -459,46 +493,25 @@ export const Navbar: React.FC = () => {
                             </div>
 
                             {/* Illustrative Odisha Golden Triangle Route Strip */}
-                            <div className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#FAF9F5] via-[#FFFBEB]/70 to-[#FAF9F5] border border-[#E2E8F0]">
+                            <div className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FAF9F5] via-[#FFFBEB]/80 to-[#FAF9F5] border border-[#E2E8F0]">
                               <div className="flex items-center gap-3 min-w-0">
-                                <svg
-                                  viewBox="0 0 120 40"
-                                  className="w-24 h-8 shrink-0"
-                                  fill="none"
-                                  aria-hidden="true"
-                                >
-                                  <path
-                                    d="M6 31 H114"
-                                    stroke="#CBD5E1"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                  />
-                                  <path
-                                    d="M10 31 H110"
-                                    stroke="#FEC401"
-                                    strokeWidth="1.5"
-                                    strokeDasharray="4 4"
-                                  />
-                                  {/* Temple Silhouette */}
-                                  <path
-                                    d="M22 31 L25 14 L28 10 L31 14 L34 31 Z"
-                                    fill="#001162"
-                                  />
-                                  {/* Sun Wheel */}
-                                  <circle cx="60" cy="18" r="8" stroke="#D97706" strokeWidth="1.8" fill="#FEF3C7" />
-                                  <circle cx="60" cy="18" r="2.2" fill="#D97706" />
-                                  {/* Coastal Palm & Wave */}
-                                  <path d="M94 31 V16" stroke="#15803D" strokeWidth="1.8" strokeLinecap="round" />
-                                  <path d="M94 16 Q88 12 85 16 M94 16 Q100 12 103 16" stroke="#15803D" strokeWidth="1.6" strokeLinecap="round" />
-                                  <circle cx="28" cy="31" r="2.5" fill="#FEC401" />
-                                  <circle cx="60" cy="31" r="2.5" fill="#FEC401" />
-                                  <circle cx="94" cy="31" r="2.5" fill="#FEC401" />
+                                <svg viewBox="0 0 130 34" className="w-28 h-7 shrink-0" fill="none" aria-hidden="true">
+                                  <path d="M6 27 H124" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+                                  <path d="M10 27 H120" stroke="#FEC401" strokeWidth="1.5" strokeDasharray="4 4" />
+                                  <path d="M18 27 L21 12 L24 8 L27 12 L30 27 Z" fill="#001162" />
+                                  <circle cx="62" cy="15" r="7.5" stroke="#D97706" strokeWidth="1.6" fill="#FEF3C7" />
+                                  <circle cx="62" cy="15" r="2" fill="#D97706" />
+                                  <path d="M102 27 V13" stroke="#15803D" strokeWidth="1.6" strokeLinecap="round" />
+                                  <path d="M102 13 Q96 9 93 13 M102 13 Q108 9 111 13" stroke="#15803D" strokeWidth="1.5" strokeLinecap="round" />
+                                  <circle cx="24" cy="27" r="2.2" fill="#FEC401" />
+                                  <circle cx="62" cy="27" r="2.2" fill="#FEC401" />
+                                  <circle cx="102" cy="27" r="2.2" fill="#FEC401" />
                                 </svg>
                                 <div className="min-w-0">
                                   <span className="block text-[11px] font-bold text-[#001162]">
-                                    Odisha Heritage &amp; Coastal Circuits
+                                    Golden Triangle &amp; Coastal Circuits
                                   </span>
-                                  <span className="block text-[10.5px] text-[#64748B]">
+                                  <span className="block text-[10px] text-[#64748B]">
                                     Bhubaneswar &bull; Konark &bull; Puri &bull; Chilika
                                   </span>
                                 </div>
