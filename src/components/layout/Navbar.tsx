@@ -290,8 +290,12 @@ export const Navbar: React.FC = () => {
                       </button>
                     </div>
 
-                    {/* Right Content: Clean 3-Column Icon Link Grid */}
-                    <div className="flex-1 min-w-0">
+                    {/* Right Content: Clean 3-Column Icon Link Grid (Fixed min-height prevents shift on tab switch) */}
+                    <div className="flex-1 min-w-0 sm:min-h-[168px] flex flex-col justify-start">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-1.5 block">
+                        {servicesTab === "cab" ? "Cab Services" : "Odisha Tour Packages"}
+                      </span>
+
                       {servicesTab === "cab" && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-1.5">
                           {[
@@ -347,7 +351,7 @@ export const Navbar: React.FC = () => {
                               href: "/book-cab",
                               label: "Book a Cab Online",
                               icon: Car,
-                              iconClass: "bg-[#001162] text-[#FEC401]",
+                              iconClass: "bg-[#FEF9C3] text-[#A16207]",
                             },
                           ].map((item) => {
                             const Icon = item.icon;
@@ -356,7 +360,7 @@ export const Navbar: React.FC = () => {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#FAF9F5] transition-colors duration-150"
+                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F8FAFC] transition-colors duration-150"
                                 role="menuitem"
                               >
                                 <span
@@ -410,7 +414,7 @@ export const Navbar: React.FC = () => {
                               href: "/book-tour",
                               label: "Custom Odisha Tour",
                               icon: Palmtree,
-                              iconClass: "bg-[#001162] text-[#FEC401]",
+                              iconClass: "bg-[#DCFCE7] text-[#15803D]",
                             },
                           ].map((item) => {
                             const Icon = item.icon;
@@ -419,7 +423,7 @@ export const Navbar: React.FC = () => {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#FAF9F5] transition-colors duration-150"
+                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F8FAFC] transition-colors duration-150"
                                 role="menuitem"
                               >
                                 <span
