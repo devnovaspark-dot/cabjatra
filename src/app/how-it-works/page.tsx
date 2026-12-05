@@ -664,7 +664,7 @@ export default function HowItWorksPage() {
 
             {/* ================= 4 ALTERNATING LUXURY STEP CARDS ================= */}
             {/* Desktop: Alternating Left & Right. Mobile: Stacked beside road. */}
-            <div className="space-y-3 sm:space-y-3.5 lg:space-y-4 pl-12 sm:pl-20 lg:pl-0">
+            <div className="space-y-4 sm:space-y-5 lg:space-y-6 pl-12 sm:pl-20 lg:pl-0">
               {highwayMilestones.map((st, idx) => {
                 const isEven = idx % 2 === 0;
                 const isCurrent = activeStep === idx;
@@ -677,32 +677,38 @@ export default function HowItWorksPage() {
                   >
                     {/* Alternating Step Placement: Even on Left, Odd on Right */}
                     <div
-                      className={`transition-all duration-300  `}
+                      className={`transition-all duration-300 ${
+                        isEven ? "lg:col-start-1" : "lg:col-start-2"
+                      } ${isCurrent ? "scale-[1.01]" : "opacity-95 hover:opacity-100"}`}
                     >
                       <div
-                        className={`rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-300 `}
+                        className={`rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${
+                          isCurrent
+                            ? "bg-white border-2 border-[#FEC401] ring-3 ring-[#FEC401]/20 shadow-md"
+                            : "card-skeuo hover:border-[#02146B]/40 shadow-sm"
+                        }`}
                       >
-                        <div className="flex items-start justify-between gap-2.5">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#02146B] to-[#000B3B] flex items-center justify-center text-[#FEC401] shrink-0">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#02146B] to-[#000B3B] flex items-center justify-center text-[#FEC401] shrink-0">
                               {st.icon}
                             </div>
                             <div className="min-w-0">
-                              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7] inline-block">
+                              <span className="text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7] inline-block">
                                 {st.badge}
                               </span>
-                              <h3 className="text-xs sm:text-sm font-bold font-display text-[#0F172A] leading-snug mt-0.5">
+                              <h3 className="text-sm sm:text-base font-bold font-display text-[#0F172A] leading-snug mt-0.5">
                                 {st.title}
                               </h3>
                             </div>
                           </div>
 
-                          <span className="font-display font-black text-lg sm:text-xl text-[#FEC401] leading-none shrink-0">
+                          <span className="font-display font-black text-xl sm:text-2xl text-[#FEC401] leading-none shrink-0">
                             {st.step}
                           </span>
                         </div>
 
-                        <p className="text-[11px] text-[#556464] leading-snug mt-1.5">
+                        <p className="text-xs text-[#556464] leading-relaxed mt-2">
                           {st.desc}
                         </p>
                       </div>
