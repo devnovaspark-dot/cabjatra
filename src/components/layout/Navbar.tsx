@@ -226,68 +226,79 @@ export const Navbar: React.FC = () => {
 
                   <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
                     {/* Left Category Sidebar */}
-                    <div className="w-full sm:w-[215px] shrink-0 grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2 sm:border-r border-[#E2E8F0] sm:pr-4 pb-2 sm:pb-0 border-b sm:border-b-0 self-start">
-                      <button
-                        type="button"
-                        onMouseEnter={() => setServicesTab("cab")}
-                        onClick={() => setServicesTab("cab")}
-                        className={`w-full py-2.5 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors duration-150 flex items-center justify-between gap-2 cursor-pointer ${
-                          servicesTab === "cab"
-                            ? "bg-[#001162] text-white shadow-sm"
-                            : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#001162]"
-                        }`}
-                        role="tab"
-                        aria-selected={servicesTab === "cab"}
-                      >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                    <div className="w-full sm:w-[220px] shrink-0 flex flex-col justify-between sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0">
+                      <div className="grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2">
+                        <button
+                          type="button"
+                          onMouseEnter={() => setServicesTab("cab")}
+                          onClick={() => setServicesTab("cab")}
+                          className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 flex items-center justify-between gap-2 cursor-pointer ${
+                            servicesTab === "cab"
+                              ? "bg-[#001162] text-white shadow-sm"
+                              : "bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9] hover:text-[#001162]"
+                          }`}
+                          role="tab"
+                          aria-selected={servicesTab === "cab"}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                                servicesTab === "cab"
+                                  ? "bg-white/15 text-[#FEC401]"
+                                  : "bg-[#EFF6FF] text-[#001162]"
+                              }`}
+                            >
+                              <Car className="w-4 h-4" />
+                            </span>
+                            <span className="truncate">Book a Cab</span>
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
                               servicesTab === "cab"
-                                ? "bg-white/15 text-[#FEC401]"
-                                : "bg-[#EFF6FF] text-[#001162]"
+                                ? "-rotate-90 text-[#FEC401]"
+                                : "text-[#64748B]"
                             }`}
-                          >
-                            <Car className="w-4 h-4" />
-                          </span>
-                          <span className="truncate">Book a Cab</span>
-                        </span>
-                        {servicesTab === "cab" ? (
-                          <ChevronRight className="w-4 h-4 text-[#FEC401] shrink-0" />
-                        ) : (
-                          <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
-                        )}
-                      </button>
+                          />
+                        </button>
 
-                      <button
-                        type="button"
-                        onMouseEnter={() => setServicesTab("tour")}
-                        onClick={() => setServicesTab("tour")}
-                        className={`w-full py-2.5 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors duration-150 flex items-center justify-between gap-2 cursor-pointer ${
-                          servicesTab === "tour"
-                            ? "bg-[#001162] text-white shadow-sm"
-                            : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#001162]"
-                        }`}
-                        role="tab"
-                        aria-selected={servicesTab === "tour"}
-                      >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                              servicesTab === "tour"
-                                ? "bg-white/15 text-[#FEC401]"
-                                : "bg-[#ECFDF5] text-[#15803D]"
-                            }`}
-                          >
-                            <Palmtree className="w-4 h-4" />
+                        <button
+                          type="button"
+                          onMouseEnter={() => setServicesTab("tour")}
+                          onClick={() => setServicesTab("tour")}
+                          className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 flex items-center justify-between gap-2 cursor-pointer ${
+                            servicesTab === "tour"
+                              ? "bg-[#001162] text-white shadow-sm"
+                              : "bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9] hover:text-[#001162]"
+                          }`}
+                          role="tab"
+                          aria-selected={servicesTab === "tour"}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                                servicesTab === "tour"
+                                  ? "bg-white/15 text-[#FEC401]"
+                                  : "bg-[#ECFDF5] text-[#15803D]"
+                              }`}
+                            >
+                              <Palmtree className="w-4 h-4" />
+                            </span>
+                            <span className="truncate">Book a Tour</span>
                           </span>
-                          <span className="truncate">Book a Tour</span>
-                        </span>
-                        {servicesTab === "tour" ? (
-                          <ChevronRight className="w-4 h-4 text-[#FEC401] shrink-0" />
-                        ) : (
-                          <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
-                        )}
-                      </button>
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                              servicesTab === "tour"
+                                ? "-rotate-90 text-[#FEC401]"
+                                : "text-[#64748B]"
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      <div className="hidden sm:flex items-center gap-2 pt-3 mt-3 border-t border-[#F1F5F9] text-[11px] text-[#64748B] px-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                        <span>STA Verified Commercial Fleet</span>
+                      </div>
                     </div>
 
                     {/* Right Content: Clean 3-Column Icon Link Grid (Fixed min-height prevents shift on tab switch) */}
@@ -297,7 +308,7 @@ export const Navbar: React.FC = () => {
                       </span>
 
                       {servicesTab === "cab" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2.5 gap-y-1.5">
                           {[
                             {
                               href: "/cab-service-in-bhubaneswar",
@@ -360,17 +371,20 @@ export const Navbar: React.FC = () => {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F8FAFC] transition-colors duration-150"
+                                className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
                                 role="menuitem"
                               >
-                                <span
-                                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
-                                >
-                                  <Icon className="w-3.5 h-3.5" />
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                  >
+                                    <Icon className="w-3.5 h-3.5" />
+                                  </span>
+                                  <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
+                                    {item.label}
+                                  </span>
                                 </span>
-                                <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
-                                  {item.label}
-                                </span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                               </Link>
                             );
                           })}
@@ -378,7 +392,7 @@ export const Navbar: React.FC = () => {
                       )}
 
                       {servicesTab === "tour" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2.5 gap-y-1.5">
                           {[
                             {
                               href: "/odisha-sightseeing-tour-packages",
@@ -423,17 +437,20 @@ export const Navbar: React.FC = () => {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F8FAFC] transition-colors duration-150"
+                                className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
                                 role="menuitem"
                               >
-                                <span
-                                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
-                                >
-                                  <Icon className="w-3.5 h-3.5" />
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                  >
+                                    <Icon className="w-3.5 h-3.5" />
+                                  </span>
+                                  <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
+                                    {item.label}
+                                  </span>
                                 </span>
-                                <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
-                                  {item.label}
-                                </span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                               </Link>
                             );
                           })}
