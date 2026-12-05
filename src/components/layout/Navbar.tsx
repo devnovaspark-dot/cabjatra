@@ -301,161 +301,215 @@ export const Navbar: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Right Content: Clean 3-Column Icon Link Grid (Fixed min-height prevents shift on tab switch) */}
-                    <div className="flex-1 min-w-0 sm:min-h-[168px] flex flex-col justify-start">
-                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-1.5 block">
-                        {servicesTab === "cab" ? "Cab Services" : "Odisha Tour Packages"}
-                      </span>
+                    {/* Right Content: Clean 2-Column Icon Link Grid (Zero text cropping, fixed min-height) */}
+                    <div className="flex-1 min-w-0 sm:min-h-[224px] flex flex-col justify-between">
+                      <div>
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-1.5 block">
+                          {servicesTab === "cab" ? "Cab Services" : "Odisha Tour Packages"}
+                        </span>
 
-                      {servicesTab === "cab" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2.5 gap-y-1.5">
-                          {[
-                            {
-                              href: "/cab-service-in-bhubaneswar",
-                              label: "Cab in Bhubaneswar",
-                              icon: Building2,
-                              iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
-                            },
-                            {
-                              href: "/cab-service-in-puri",
-                              label: "Cab Service in Puri",
-                              icon: Landmark,
-                              iconClass: "bg-[#FEF3C7] text-[#B45309]",
-                            },
-                            {
-                              href: "/book-online-taxi-in-kataka",
-                              label: "Online Taxi in Kataka",
-                              icon: Train,
-                              iconClass: "bg-[#EEF2FF] text-[#4338CA]",
-                            },
-                            {
-                              href: "/services/airport-transfers",
-                              label: "Airport Transfers (BBI)",
-                              icon: Plane,
-                              iconClass: "bg-[#E0F2FE] text-[#0369A1]",
-                            },
-                            {
-                              href: "/services/outstation-cabs",
-                              label: "Outstation Cabs",
-                              icon: Compass,
-                              iconClass: "bg-[#ECFDF5] text-[#047857]",
-                            },
-                            {
-                              href: "/services/hourly-rentals",
-                              label: "Hourly Cab Rentals",
-                              icon: Clock,
-                              iconClass: "bg-[#FFFBEB] text-[#D97706]",
-                            },
-                            {
-                              href: "/services/local-city-rides",
-                              label: "Local City Rides",
-                              icon: Navigation,
-                              iconClass: "bg-[#F3E8FF] text-[#7E22CE]",
-                            },
-                            {
-                              href: "/services",
-                              label: "All Mobility Services",
-                              icon: ShieldCheck,
-                              iconClass: "bg-[#DCFCE7] text-[#15803D]",
-                            },
-                            {
-                              href: "/book-cab",
-                              label: "Book a Cab Online",
-                              icon: Car,
-                              iconClass: "bg-[#FEF9C3] text-[#A16207]",
-                            },
-                          ].map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
-                                role="menuitem"
-                              >
-                                <span className="flex items-center gap-2.5 min-w-0">
-                                  <span
-                                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
-                                  >
-                                    <Icon className="w-3.5 h-3.5" />
+                        {servicesTab === "cab" && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                            {[
+                              {
+                                href: "/cab-service-in-bhubaneswar",
+                                label: "Cab Service in Bhubaneswar",
+                                icon: Building2,
+                                iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                              },
+                              {
+                                href: "/cab-service-in-puri",
+                                label: "Cab Service in Puri",
+                                icon: Landmark,
+                                iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                              },
+                              {
+                                href: "/book-online-taxi-in-kataka",
+                                label: "Book Online Taxi in Kataka",
+                                icon: Train,
+                                iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                              },
+                              {
+                                href: "/services/airport-transfers",
+                                label: "Airport Transfers (BBI)",
+                                icon: Plane,
+                                iconClass: "bg-[#E0F2FE] text-[#0369A1]",
+                              },
+                              {
+                                href: "/services/outstation-cabs",
+                                label: "Outstation Cabs",
+                                icon: Compass,
+                                iconClass: "bg-[#ECFDF5] text-[#047857]",
+                              },
+                              {
+                                href: "/services/hourly-rentals",
+                                label: "Hourly Cab Rentals",
+                                icon: Clock,
+                                iconClass: "bg-[#FFFBEB] text-[#D97706]",
+                              },
+                              {
+                                href: "/services/local-city-rides",
+                                label: "Local City Rides",
+                                icon: Navigation,
+                                iconClass: "bg-[#F3E8FF] text-[#7E22CE]",
+                              },
+                              {
+                                href: "/services",
+                                label: "All Mobility Services",
+                                icon: ShieldCheck,
+                                iconClass: "bg-[#DCFCE7] text-[#15803D]",
+                              },
+                              {
+                                href: "/book-cab",
+                                label: "Book a Cab Online",
+                                icon: Car,
+                                iconClass: "bg-[#FEF9C3] text-[#A16207]",
+                              },
+                            ].map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={() => setIsServicesOpen(false)}
+                                  className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                  role="menuitem"
+                                >
+                                  <span className="flex items-center gap-2.5 min-w-0">
+                                    <span
+                                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                    >
+                                      <Icon className="w-3.5 h-3.5" />
+                                    </span>
+                                    <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] whitespace-nowrap">
+                                      {item.label}
+                                    </span>
                                   </span>
-                                  <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
-                                    {item.label}
-                                  </span>
-                                </span>
-                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      )}
+                                  <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
 
-                      {servicesTab === "tour" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2.5 gap-y-1.5">
-                          {[
-                            {
-                              href: "/odisha-sightseeing-tour-packages",
-                              label: "Odisha Sightseeing",
-                              icon: Compass,
-                              iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
-                            },
-                            {
-                              href: "/bhubaneswar-tour-packages",
-                              label: "Bhubaneswar Tours",
-                              icon: Building2,
-                              iconClass: "bg-[#FEF3C7] text-[#B45309]",
-                            },
-                            {
-                              href: "/puri-tour-packages",
-                              label: "Puri Tour Packages",
-                              icon: MapPin,
-                              iconClass: "bg-[#ECFDF5] text-[#047857]",
-                            },
-                            {
-                              href: "/konark-tour-packages",
-                              label: "Konark Tour Packages",
-                              icon: Sun,
-                              iconClass: "bg-[#FFF7ED] text-[#C2410C]",
-                            },
-                            {
-                              href: "/jagannath-puri-tour-package",
-                              label: "Jagannath Puri Yatra",
-                              icon: Landmark,
-                              iconClass: "bg-[#EEF2FF] text-[#4338CA]",
-                            },
-                            {
-                              href: "/book-tour",
-                              label: "Custom Odisha Tour",
-                              icon: Palmtree,
-                              iconClass: "bg-[#DCFCE7] text-[#15803D]",
-                            },
-                          ].map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setIsServicesOpen(false)}
-                                className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
-                                role="menuitem"
-                              >
-                                <span className="flex items-center gap-2.5 min-w-0">
-                                  <span
-                                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                        {servicesTab === "tour" && (
+                          <div className="space-y-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                              {[
+                                {
+                                  href: "/odisha-sightseeing-tour-packages",
+                                  label: "Odisha Sightseeing",
+                                  icon: Compass,
+                                  iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                                },
+                                {
+                                  href: "/bhubaneswar-tour-packages",
+                                  label: "Bhubaneswar Tours",
+                                  icon: Building2,
+                                  iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                                },
+                                {
+                                  href: "/puri-tour-packages",
+                                  label: "Puri Tour Packages",
+                                  icon: MapPin,
+                                  iconClass: "bg-[#ECFDF5] text-[#047857]",
+                                },
+                                {
+                                  href: "/konark-tour-packages",
+                                  label: "Konark Tour Packages",
+                                  icon: Sun,
+                                  iconClass: "bg-[#FFF7ED] text-[#C2410C]",
+                                },
+                                {
+                                  href: "/jagannath-puri-tour-package",
+                                  label: "Jagannath Puri Yatra",
+                                  icon: Landmark,
+                                  iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                                },
+                                {
+                                  href: "/book-tour",
+                                  label: "Custom Odisha Tour",
+                                  icon: Palmtree,
+                                  iconClass: "bg-[#DCFCE7] text-[#15803D]",
+                                },
+                              ].map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setIsServicesOpen(false)}
+                                    className="group flex items-center justify-between gap-2 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                    role="menuitem"
                                   >
-                                    <Icon className="w-3.5 h-3.5" />
+                                    <span className="flex items-center gap-2.5 min-w-0">
+                                      <span
+                                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                      >
+                                        <Icon className="w-3.5 h-3.5" />
+                                      </span>
+                                      <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] whitespace-nowrap">
+                                        {item.label}
+                                      </span>
+                                    </span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                                  </Link>
+                                );
+                              })}
+                            </div>
+
+                            {/* Illustrative Odisha Golden Triangle Route Strip */}
+                            <div className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#FAF9F5] via-[#FFFBEB]/70 to-[#FAF9F5] border border-[#E2E8F0]">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <svg
+                                  viewBox="0 0 120 40"
+                                  className="w-24 h-8 shrink-0"
+                                  fill="none"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d="M6 31 H114"
+                                    stroke="#CBD5E1"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M10 31 H110"
+                                    stroke="#FEC401"
+                                    strokeWidth="1.5"
+                                    strokeDasharray="4 4"
+                                  />
+                                  {/* Temple Silhouette */}
+                                  <path
+                                    d="M22 31 L25 14 L28 10 L31 14 L34 31 Z"
+                                    fill="#001162"
+                                  />
+                                  {/* Sun Wheel */}
+                                  <circle cx="60" cy="18" r="8" stroke="#D97706" strokeWidth="1.8" fill="#FEF3C7" />
+                                  <circle cx="60" cy="18" r="2.2" fill="#D97706" />
+                                  {/* Coastal Palm & Wave */}
+                                  <path d="M94 31 V16" stroke="#15803D" strokeWidth="1.8" strokeLinecap="round" />
+                                  <path d="M94 16 Q88 12 85 16 M94 16 Q100 12 103 16" stroke="#15803D" strokeWidth="1.6" strokeLinecap="round" />
+                                  <circle cx="28" cy="31" r="2.5" fill="#FEC401" />
+                                  <circle cx="60" cy="31" r="2.5" fill="#FEC401" />
+                                  <circle cx="94" cy="31" r="2.5" fill="#FEC401" />
+                                </svg>
+                                <div className="min-w-0">
+                                  <span className="block text-[11px] font-bold text-[#001162]">
+                                    Odisha Heritage &amp; Coastal Circuits
                                   </span>
-                                  <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
-                                    {item.label}
+                                  <span className="block text-[10.5px] text-[#64748B]">
+                                    Bhubaneswar &bull; Konark &bull; Puri &bull; Chilika
                                   </span>
-                                </span>
-                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      )}
+                                </div>
+                              </div>
+                              <span className="text-[10px] font-bold text-[#001162] bg-[#FEC401]/25 px-2.5 py-1 rounded-lg shrink-0">
+                                Private AC Cab
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
