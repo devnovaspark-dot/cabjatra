@@ -317,8 +317,8 @@ export const Navbar: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Right Content: Clean Symmetrical 2-Column Icon Link Grid */}
-                    <div className="flex-1 min-w-0 sm:min-h-[246px] flex flex-col justify-between">
+                    {/* Right Content: Clean Symmetrical 2-Column Icon Link Grid (Exact fixed height prevents any shift) */}
+                    <div className="flex-1 min-w-0 sm:h-[280px] flex flex-col justify-between">
                       <div>
                         <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-2 block">
                           {servicesTab === "cab" ? "Cab Services Across Odisha" : "Curated Odisha Tour Packages"}
