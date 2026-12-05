@@ -559,31 +559,26 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= SECTION 1: INTERACTIVE HIGHWAY SIMULATION (HOW IT WORKS / STEP-BY-STEP) ================= */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#F2F5F2] border-b border-[#E5EAE5] overflow-hidden">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#F2F5F2] border-b border-[#E5EAE5] overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Eyebrow & Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9] text-xs font-bold text-[#02146B] uppercase tracking-wider mb-2.5 border border-[#C1DAD7] shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>The Pre-Booked Guarantee • Step-by-Step Experience</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
               How to Book &amp; Travel with CabJatra
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
               Experience our 4-step verified dispatch lifecycle—from transparent per-km quote and advance deposit to guaranteed driver arrival.
             </p>
 
-            {/* Interactive Scroll Hint Badge */}
-            <div className="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#D5DDD5] text-xs font-semibold text-[#02146B] shadow-xs">
-              <Compass className="w-3.5 h-3.5 text-[#FEC401] animate-spin" style={{ animationDuration: "10s" }} />
-              <span>Scroll down to drive along the Odisha Highway</span>
-            </div>
           </div>
 
           {/* ================= VERTICAL HIGHWAY SIMULATION TIMELINE ================= */}
-          <div ref={roadTrackRef} className="relative mb-12 sm:mb-16">
+          <div ref={roadTrackRef} className="relative mb-4 sm:mb-6">
             
             {/* ================= PHOTOREALISTIC ASPHALT HIGHWAY ================= */}
             {/* Desktop: Centered Highway Spine. Mobile: Left-Aligned Road. */}
@@ -669,7 +664,7 @@ export default function HowItWorksPage() {
 
             {/* ================= 4 ALTERNATING LUXURY STEP CARDS ================= */}
             {/* Desktop: Alternating Left & Right. Mobile: Stacked beside road. */}
-            <div className="space-y-10 sm:space-y-14 lg:space-y-20 pl-16 sm:pl-28 lg:pl-0">
+            <div className="space-y-3 sm:space-y-3.5 lg:space-y-4 pl-12 sm:pl-20 lg:pl-0">
               {highwayMilestones.map((st, idx) => {
                 const isEven = idx % 2 === 0;
                 const isCurrent = activeStep === idx;
@@ -682,84 +677,34 @@ export default function HowItWorksPage() {
                   >
                     {/* Alternating Step Placement: Even on Left, Odd on Right */}
                     <div
-                      className={`transition-all duration-300 ${
-                        isEven ? "lg:col-start-1" : "lg:col-start-2"
-                      } ${isCurrent ? "scale-[1.02]" : "opacity-90 hover:opacity-100"}`}
+                      className={`transition-all duration-300  `}
                     >
                       <div
-                        className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${
-                          isCurrent
-                            ? "bg-white border-2 border-[#FEC401] ring-4 ring-[#FEC401]/20 shadow-[0_20px_50px_rgba(217,165,43,0.18)]"
-                            : "card-skeuo hover:border-[#02146B]/40 shadow-card"
-                        }`}
+                        className={`rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-300 `}
                       >
-                        {/* Gold Top Accent Bar */}
-                        <div
-                          className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-[#FEC401] to-transparent transition-opacity duration-300 ${
-                            isCurrent ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-
-                        <div>
-                          {/* Header: Medallion Icon, Step Numeral & Milestone */}
-                          <div className="flex items-center justify-between mb-4">
-                            <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#02146B] to-[#000B3B] flex items-center justify-center text-[#FEC401] shadow-sm">
-                                {st.icon}
-                              </div>
-                              <div>
-                                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7]">
-                                  {st.badge}
-                                </span>
-                                <span className="text-[11px] font-mono text-[#667575] block mt-1">
-                                  {st.milestone}
-                                </span>
-                              </div>
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#02146B] to-[#000B3B] flex items-center justify-center text-[#FEC401] shrink-0">
+                              {st.icon}
                             </div>
-
-                            <div className="text-right">
-                              <span className="font-display font-black text-3xl sm:text-4xl text-[#FEC401] drop-shadow-sm block leading-none">
-                                {st.step}
+                            <div className="min-w-0">
+                              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#02146B] border border-[#C1DAD7] inline-block">
+                                {st.badge}
                               </span>
-                              <span className="text-[10px] font-mono font-bold text-[#02146B] bg-[#EEF2EE] px-2 py-0.5 rounded-md mt-1 inline-block">
-                                {st.km}
-                              </span>
+                              <h3 className="text-xs sm:text-sm font-bold font-display text-[#0F172A] leading-snug mt-0.5">
+                                {st.title}
+                              </h3>
                             </div>
                           </div>
 
-                          {/* Title & Description */}
-                          <h3 className="text-lg sm:text-xl font-bold font-display text-[#0F172A] mb-2 leading-tight">
-                            {st.title}
-                          </h3>
-
-                          <p className="text-xs sm:text-sm text-[#556464] leading-relaxed">
-                            {st.desc}
-                          </p>
-
-                          {/* Specific Advantage Box */}
-                          <div className="mt-4 p-3 rounded-2xl bg-[#FAF9F5] border border-[#E5EAE5] flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                            <span className="text-xs font-semibold text-[#0F172A] leading-tight">
-                              {st.feature}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Card Footer: Corridor & Direct Booking Link */}
-                        <div className="mt-5 pt-3.5 border-t border-[#EEF2EE] flex items-center justify-between text-xs font-semibold text-[#667575]">
-                          <span className="flex items-center gap-1.5 text-[11px] text-[#02146B] font-bold">
-                            <Navigation className="w-3.5 h-3.5 text-[#FEC401]" />
-                            <span>{st.corridor}</span>
+                          <span className="font-display font-black text-lg sm:text-xl text-[#FEC401] leading-none shrink-0">
+                            {st.step}
                           </span>
-
-                          <Link
-                            href="/book-cab"
-                            className="inline-flex items-center gap-1 text-[#02146B] hover:text-[#FEC401] font-bold transition-colors group/link text-xs"
-                          >
-                            <span>Book Route</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
-                          </Link>
                         </div>
+
+                        <p className="text-[11px] text-[#556464] leading-snug mt-1.5">
+                          {st.desc}
+                        </p>
                       </div>
                     </div>
                   </div>
