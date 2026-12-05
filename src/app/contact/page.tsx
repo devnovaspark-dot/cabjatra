@@ -59,7 +59,7 @@ export default function ContactPage() {
     },
     {
       q: "How do I confirm a booking on WhatsApp?",
-      a: "Simply tap the WhatsApp button, send your pickup date, route, and passenger count. We send an instant itemized fare quote. Once you approve, you settle the 10% advance deposit online and receive your digital ride voucher.",
+      a: "Simply tap the WhatsApp button, send your pickup date, route, and passenger count. We send an instant itemized fare quote. Once you approve, you settle the advance deposit online and receive your digital ride voucher.",
     },
     {
       q: "Do you provide official GST invoices for business travel?",
@@ -515,7 +515,7 @@ export default function ContactPage() {
                   Direct Online Booking
                 </h3>
                 <p className="text-xs text-[#556464] leading-relaxed">
-                  Prefer web booking? Choose your route, inspect 3D fleet models, and book with 10% advance deposit.
+                  Prefer web booking? Choose your route, inspect 3D fleet models, and book with advance deposit.
                 </p>
 
                 <div className="pt-2 border-t border-[#EEF2EE] space-y-1.5">
@@ -539,7 +539,7 @@ export default function ContactPage() {
               <div className="pt-2">
                 <span className="text-[10px] text-[#10B981] font-semibold flex items-center justify-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
-                  <span>10% Advance Deposit Model</span>
+                  <span>Advance Deposit Model</span>
                 </span>
               </div>
             </div>
@@ -725,7 +725,7 @@ export default function ContactPage() {
             <div className="space-y-2 max-w-xl">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FEC401]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Zero Cancellation • 10% Advance After Verification</span>
+                <span>Zero Cancellation • Advance Deposit After Verification</span>
               </span>
               <h2 className="text-xl sm:text-3xl font-bold font-display text-white leading-tight">
                 Ready to Confirm Your Odisha Cab?

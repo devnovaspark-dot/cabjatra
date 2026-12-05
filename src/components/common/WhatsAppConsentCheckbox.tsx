@@ -53,7 +53,7 @@ export const WhatsAppConsentCheckbox: React.FC<WhatsAppConsentProps> = ({
             className="mt-0.5 w-3.5 h-3.5 rounded border-[#CBD5E1] text-[#001162] focus:ring-[#FEC401] cursor-pointer accent-[#001162]"
           />
           <span className="text-[11px] text-[#0F172A] leading-snug">
-            <strong className="font-semibold">I consent to receive essential booking updates</strong>, driver details &amp; 10% advance link via WhatsApp.{" "}
+            <strong className="font-semibold">I consent to receive essential booking updates</strong>, driver details &amp; advance link via WhatsApp.{" "}
             <span className="text-[#64748B]">(Required)</span>
           </span>
         </label>

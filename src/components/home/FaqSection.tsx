@@ -26,7 +26,7 @@ export const FaqSection: React.FC = () => {
             Common Booking Inquiries
           </h2>
           <p className="text-xs sm:text-sm text-[#667575] leading-relaxed">
-            Everything you need to know about our verified dispatch model, 10% advance deposit, vehicle hygiene, and travel policies.
+            Everything you need to know about our verified dispatch model, advance deposit, vehicle hygiene, and travel policies.
           </p>
         </div>
 

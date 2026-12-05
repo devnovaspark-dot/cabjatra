@@ -48,9 +48,9 @@ export const FAQS_DATA: FaqItem[] = [
     category: "support",
   },
   {
-    question: "When do I pay the 10% advance?",
+    question: "When do I pay the advance?",
     answer:
-      "Pay the 10% advance only after our team confirms your cab and sends a secure payment link via WhatsApp and SMS. Pay the remaining 90% directly to the driver via Cash or UPI after your trip.",
+      "Pay the advance only after our team confirms your cab and sends a secure payment link via WhatsApp and SMS. Pay the remaining balance directly to the driver via Cash or UPI after your trip.",
     category: "payment",
   },
   {

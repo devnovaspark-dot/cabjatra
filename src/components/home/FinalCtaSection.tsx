@@ -88,7 +88,7 @@ export const FinalCtaSection: React.FC = () => {
             <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] text-[#F1F5F9]/75">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
-                <span>10% advance deposit only after availability verification</span>
+                <span>advance deposit only after availability verification</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />

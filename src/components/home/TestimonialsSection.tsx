@@ -43,7 +43,7 @@ const EXPERIENCES: TestimonialItem[] = [
     vehicle: "Toyota Innova Crysta (7-Seater AC)",
     fleetId: "Fleet: CJ-084",
     feedback:
-      "Traveling with my 74-year-old mother required extremely patient highway driving and reliable AC. Subash met us right at BBI arrivals with a name placard, helped with wheelchairs at Puri temple gates, and guarded our luggage securely during the 3-hour darshan. Worth every rupee of the 10% advance deposit.",
+      "Traveling with my 74-year-old mother required extremely patient highway driving and reliable AC. Subash met us right at BBI arrivals with a name placard, helped with wheelchairs at Puri temple gates, and guarded our luggage securely during the 3-hour darshan. Worth every rupee of the advance deposit.",
     date: "Travel Date: Nov 2026",
   },
   {

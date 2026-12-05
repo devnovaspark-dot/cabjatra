@@ -300,7 +300,7 @@ function CabBookingContent() {
             Book Your Cab in 3 Easy Steps
           </h1>
           <p className="text-xs sm:text-sm text-white/90 drop-shadow-sm">
-            Nothing to pay right now — 10% advance only after driver allocation.
+            Nothing to pay right now — advance only after driver allocation.
           </p>
         </div>
       </div>
@@ -871,7 +871,7 @@ function CabBookingContent() {
                   ₹{fares.total.toLocaleString("en-IN")}
                 </span>
                 <span className="text-[10.5px] text-[#4ADE80] font-semibold block mt-0.5">
-                  10% Adv: ₹{fares.advance.toLocaleString("en-IN")} (after confirm)
+                  Advance: ₹{fares.advance.toLocaleString("en-IN")} (after confirm)
                 </span>
               </div>
             </div>
@@ -1088,7 +1088,7 @@ function CabBookingContent() {
                       </strong>
                     </div>
                     <div className="bg-[#F1F5F9] p-1.5 rounded-lg border border-[#C1DAD7]">
-                      <span className="text-[9px] font-bold text-[#02146B] block uppercase">10% Advance</span>
+                      <span className="text-[9px] font-bold text-[#02146B] block uppercase">Advance Deposit</span>
                       <strong className="text-xs font-extrabold text-[#02146B]">
                         ₹{fares.advance.toLocaleString("en-IN")}
                       </strong>
@@ -1205,7 +1205,7 @@ function CabBookingContent() {
                         <strong className="text-[#000B3B] font-mono">₹{fares.total.toLocaleString("en-IN")}</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#15803D]">10% Advance:</span>
+                        <span className="text-[#15803D]">Advance Deposit:</span>
                         <strong className="text-[#15803D] font-mono">₹{fares.advance.toLocaleString("en-IN")}</strong>
                       </div>
                       <div className="flex justify-between">

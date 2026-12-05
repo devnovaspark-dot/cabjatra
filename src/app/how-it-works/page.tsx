@@ -253,10 +253,10 @@ export default function HowItWorksPage() {
       step: "03",
       km: "KM 48",
       milestone: "Reservation Lock-in",
-      title: "10% Advance Deposit Model",
-      desc: "Once we allocate your cab and driver, lock your ride with an online cab booking in Odisha and a transparent 10% advance deposit. Zero surge pricing guaranteed. The remaining 90% is settled at drop.",
+      title: "Advance Deposit Model",
+      desc: "Once we allocate your cab and driver, lock your ride with an online cab booking in Odisha and a transparent advance deposit. Zero surge pricing guaranteed. The remaining balance is settled at drop.",
       icon: <CheckCircle2 className="w-5 h-5 text-[#FEC401]" />,
-      badge: "10% Advance Model",
+      badge: "Advance Model",
       feature: "Zero surge pricing • Remaining 90% at drop",
       corridor: "Bank-Grade Razorpay / UPI Security",
     },
@@ -280,7 +280,7 @@ export default function HowItWorksPage() {
       title: "Guaranteed Vehicle Allocation",
       tag: "Zero Cancellation SLA",
       seal: "CONTRACTUAL DISPATCH",
-      desc: "Once your 10% advance deposit is logged, we legally commit your designated vehicle and driver. While street apps cancel 2 to 3 times leaving passengers stranded, CabJatra provides contractual departure certainty.",
+      desc: "Once your advance deposit is logged, we legally commit your designated vehicle and driver. While street apps cancel 2 to 3 times leaving passengers stranded, CabJatra provides contractual departure certainty.",
       highlight: "100% Departure Certainty",
       subpoints: [
         "Binding driver assignment logged immediately upon confirmation",
@@ -344,7 +344,7 @@ export default function HowItWorksPage() {
       },
       cabjatra: {
         title: "Strict Zero-Surge Mileage Protection",
-        desc: "Fixed per-km rate locked with 10% advance deposit. The price agreed upon booking is the exact price you pay, rain or shine.",
+        desc: "Fixed per-km rate locked with advance deposit. The price agreed upon booking is the exact price you pay, rain or shine.",
       },
     },
     {
@@ -356,7 +356,7 @@ export default function HowItWorksPage() {
       },
       cabjatra: {
         title: "100% Guaranteed Vehicle Allocation",
-        desc: "10% deposit creates an enforceable dispatch commitment. Driver details issued hours in advance with zero driver cancellation.",
+        desc: "advance deposit creates an enforceable dispatch commitment. Driver details issued hours in advance with zero driver cancellation.",
       },
     },
     {
@@ -399,8 +399,8 @@ export default function HowItWorksPage() {
 
   const faqs = [
     {
-      q: "How does the 10% advance deposit model protect me?",
-      a: "The 10% advance deposit creates a binding mutual commitment. You are never forced into a 100% upfront lock-in, and our operations desk reserves your designated vehicle and driver. The remaining 90% is settled directly at your final destination via Cash or UPI.",
+      q: "How does the advance deposit model protect me?",
+      a: "The advance deposit creates a binding mutual commitment. You are never forced into a 100% upfront lock-in, and our operations desk reserves your designated vehicle and driver. The remaining balance is settled directly at your final destination via Cash or UPI.",
     },
     {
       q: "What happens if my flight arrives late at Bhubaneswar (BBI) Airport?",
@@ -408,7 +408,7 @@ export default function HowItWorksPage() {
     },
     {
       q: "When and how do I receive my driver's details?",
-      a: "Once your 10% advance deposit is verified, your official CabJatra digital ride voucher with booking reference is generated. Your driver's full name, phone number, and vehicle registration are dispatched via WhatsApp well prior to pickup.",
+      a: "Once your advance deposit is verified, your official CabJatra digital ride voucher with booking reference is generated. Your driver's full name, phone number, and vehicle registration are dispatched via WhatsApp well prior to pickup.",
     },
     {
       q: "Can I modify or cancel my reservation?",
@@ -532,14 +532,14 @@ export default function HowItWorksPage() {
 
           {/* Subtitle */}
           <p className="text-xs sm:text-base text-white/90 max-w-2xl mx-auto font-normal leading-relaxed">
-            From seamless online reservation and our 10% advance deposit model to background-verified drivers and The Pre-Booked Guarantee—explore how we deliver total arrival certainty across Odisha.
+            From seamless online reservation and our advance deposit model to background-verified drivers and The Pre-Booked Guarantee—explore how we deliver total arrival certainty across Odisha.
           </p>
 
           {/* 3 Quick Pillar Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-3 text-xs text-white/90">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
               <Lock className="w-3.5 h-3.5 text-[#FEC401]" />
-              <span>10% Advance Deposit Model</span>
+              <span>Advance Deposit Model</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
               <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
@@ -572,7 +572,7 @@ export default function HowItWorksPage() {
               How to Book &amp; Travel with CabJatra
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
-              Experience our 4-step verified dispatch lifecycle—from transparent per-km quote and 10% advance deposit to guaranteed driver arrival.
+              Experience our 4-step verified dispatch lifecycle—from transparent per-km quote and advance deposit to guaranteed driver arrival.
             </p>
 
             {/* Interactive Scroll Hint Badge */}
@@ -795,7 +795,7 @@ export default function HowItWorksPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10 sm:mb-12">
             {[
               { stat: "100%", label: "Departure Certainty", sub: "Contractual allocation" },
-              { stat: "10%", label: "Advance Commitment", sub: "Zero full lock-in" },
+              { stat: "Flexible", label: "Advance Commitment", sub: "Zero full lock-in" },
               { stat: "₹0", label: "Surge Extortion", sub: "Calibrated fixed tariffs" },
               { stat: "22°C", label: "Pre-Cooled AC", sub: "15 mins before boarding" },
             ].map((item, idx) => (
@@ -1005,7 +1005,7 @@ export default function HowItWorksPage() {
               <div className="flex items-center gap-2.5 text-center sm:text-left">
                 <ShieldCheck className="w-4 h-4 text-[#FEC401] shrink-0" />
                 <span className="text-[11px] sm:text-xs text-[#F1F5F9]">
-                  <strong className="text-white font-semibold">The 10% Advance Model:</strong> Locks commercial driver &amp; vehicle dispatch &bull; 100% refundable on 6hr notice.
+                  <strong className="text-white font-semibold">The Advance Model:</strong> Locks commercial driver &amp; vehicle dispatch &bull; 100% refundable on 6hr notice.
                 </span>
               </div>
               <Link
@@ -1088,7 +1088,7 @@ export default function HowItWorksPage() {
               </h2>
 
               <p className="text-xs sm:text-sm text-white/85 max-w-lg mx-auto leading-relaxed">
-                Lock your verified commercial vehicle and driver today with just a 10% advance deposit. Transparent, punctual, and zero surge pricing.
+                Lock your verified commercial vehicle and driver today with an advance deposit. Transparent, punctual, and zero surge pricing.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-3">

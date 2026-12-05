@@ -224,7 +224,7 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
         </span>
         <span className="flex items-center gap-1.5 font-medium">
           <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
-          <span>Only 10% advance deposit after fleet verification</span>
+          <span>Advance deposit after fleet verification</span>
         </span>
         <span className="hidden lg:flex items-center gap-1.5 text-[#FEC401] font-bold">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />

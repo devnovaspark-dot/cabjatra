@@ -57,7 +57,7 @@ export default function CancellationPolicyPage() {
                   <tr className="bg-[#001162] text-white font-bold">
                     <th className="p-3">Service Category</th>
                     <th className="p-3">Notice Window</th>
-                    <th className="p-3">10% Advance Refund</th>
+                    <th className="p-3">Advance Refund</th>
                     <th className="p-3">Cancellation Fee</th>
                   </tr>
                 </thead>
@@ -72,7 +72,7 @@ export default function CancellationPolicyPage() {
                     <td className="p-3 font-semibold text-[#0F172A]">Outstation &amp; Odisha Tours</td>
                     <td className="p-3">Between 4 and 12 hours prior</td>
                     <td className="p-3 font-bold text-[#FEC401]">50% Advance Refund</td>
-                    <td className="p-3">50% of 10% Advance</td>
+                    <td className="p-3">50% of Advance</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-[#0F172A]">Outstation &amp; Odisha Tours</td>

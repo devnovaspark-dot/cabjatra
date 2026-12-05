@@ -195,7 +195,7 @@ export const HeroSection: React.FC = () => {
   const currentMilestone = PASSING_MILESTONES[milestoneIndex];
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-2 sm:pb-1 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
+    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
       
       {/* =========================================================================
           LAYER 1: FULL REALISTIC ODISHA SKY & ATMOSPHERE (SPANS ENTIRE BACKGROUND)
@@ -274,7 +274,7 @@ export const HeroSection: React.FC = () => {
         {/* ================= CELESTIAL ORBS: VIBRANT & PROMINENT IN OPEN SKY ================= */}
         {/* 1. MORNING SUN (Soft Warm Golden Rise) */}
         {timeOfDay === "morning" && (
-          <div className="absolute top-20 sm:top-24 right-8 sm:right-20 lg:right-32 pointer-events-none transition-all duration-1000 z-30">
+          <div className="absolute top-14 sm:top-24 right-3 sm:right-20 lg:right-32 scale-[0.55] sm:scale-100 opacity-80 sm:opacity-100 pointer-events-none transition-all duration-1000 z-10">
             <div className="absolute -inset-10 rounded-full bg-gradient-to-br from-amber-300/30 via-yellow-500/20 to-transparent blur-2xl animate-celestial-pulse" />
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#EA580C] via-[#FACC15] to-[#FEF08A] shadow-[0_0_70px_rgba(250,204,21,0.95)] border-2 border-yellow-100/70" />
           </div>
@@ -282,7 +282,7 @@ export const HeroSection: React.FC = () => {
 
         {/* 2. AFTERNOON SUN (Brilliant Tropical Daylight Corona) */}
         {timeOfDay === "afternoon" && (
-          <div className="absolute top-20 sm:top-24 right-8 sm:right-20 lg:right-32 pointer-events-none transition-all duration-1000 z-30">
+          <div className="absolute top-14 sm:top-24 right-3 sm:right-20 lg:right-32 scale-[0.55] sm:scale-100 opacity-80 sm:opacity-100 pointer-events-none transition-all duration-1000 z-10">
             <div className="absolute -inset-14 rounded-full bg-gradient-to-br from-yellow-100/40 via-yellow-300/20 to-transparent blur-2xl animate-celestial-pulse" />
             <div className="relative w-18 h-18 sm:w-22 sm:h-22 rounded-full bg-gradient-to-tr from-[#FACC15] via-[#FEF08A] to-[#FFFFFF] shadow-[0_0_90px_rgba(250,204,21,1)] border-2 border-white/90" />
           </div>
@@ -290,7 +290,7 @@ export const HeroSection: React.FC = () => {
 
         {/* 3. EVENING SUN (Dramatic Crimson & Burnt Orange Sunset) */}
         {timeOfDay === "evening" && (
-          <div className="absolute top-20 sm:top-24 right-8 sm:right-20 lg:right-32 pointer-events-none transition-all duration-1000 z-30">
+          <div className="absolute top-14 sm:top-24 right-3 sm:right-20 lg:right-32 scale-[0.55] sm:scale-100 opacity-80 sm:opacity-100 pointer-events-none transition-all duration-1000 z-10">
             <div className="absolute -inset-12 rounded-full bg-gradient-to-br from-red-500/40 via-orange-500/25 to-transparent blur-2xl animate-celestial-pulse" />
             <div className="relative w-18 h-18 sm:w-22 sm:h-22 rounded-full bg-gradient-to-tr from-[#991B1B] via-[#EA580C] to-[#FBBF24] shadow-[0_0_80px_rgba(234,88,12,0.95)] border-2 border-orange-200/60" />
           </div>
@@ -298,7 +298,7 @@ export const HeroSection: React.FC = () => {
 
         {/* 4. NIGHT MOON (Luminous Moon with Realistic Crater Textures) */}
         {timeOfDay === "night" && (
-          <div className="absolute top-20 sm:top-24 right-8 sm:right-20 lg:right-32 pointer-events-none transition-all duration-1000 z-30">
+          <div className="absolute top-14 sm:top-24 right-3 sm:right-20 lg:right-32 scale-[0.55] sm:scale-100 opacity-80 sm:opacity-100 pointer-events-none transition-all duration-1000 z-10">
             <div className="absolute -inset-8 rounded-full bg-cyan-200/20 blur-xl animate-celestial-pulse" />
             <svg viewBox="0 0 80 80" className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_40px_rgba(186,230,253,0.85)]">
               <defs>
@@ -418,7 +418,7 @@ export const HeroSection: React.FC = () => {
           Book your cab with{" "}
           <span className="font-bold text-white">Cab Jatra</span> now,{" "}
           <span className="font-extrabold text-[#FEC401] underline decoration-[#FEC401]/50 decoration-2 underline-offset-4">
-            10% discount.
+            instant discount.
           </span>
         </p>
 
@@ -1084,7 +1084,7 @@ export const HeroSection: React.FC = () => {
       {/* =========================================================================
           LAYER 4: BOTTOM FOUNDATIONAL SERVICE GUARANTEES
           ========================================================================= */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full pt-1 pb-1 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs text-white/90">
+      <div className="relative z-20 max-w-4xl mx-auto px-3 sm:px-6 w-full pt-2 pb-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-6 text-[11px] sm:text-xs text-white/90">
         <span className="inline-flex items-center gap-1.5 font-medium">
           <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
           <span>100% Yellow-Board Commercial Fleet</span>

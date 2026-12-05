@@ -73,7 +73,7 @@ const VERTICALS: MobilityVertical[] = [
     badge: "Highway Specialists",
     perks: [
       { label: "Commercial Fitness", desc: "100% yellow-board legal permits" },
-      { label: "10% Advance Deposit", desc: "Lock reservation with zero surge traps" },
+      { label: "Advance Deposit", desc: "Lock reservation with zero surge traps" },
       { label: "Transparent Tolls", desc: "All route charges disclosed upfront" },
     ],
     ctaText: "Book Highway Cab",
@@ -205,7 +205,7 @@ export const ServicesSection: React.FC = () => {
               Odisha Cab Service Ecosystem
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
-              Six dedicated travel verticals designed around commercial safety, punctual driver arrival, and verified 10% advance deposits—eliminating aggregator cancellation traps across Odisha.
+              Six dedicated travel verticals designed around commercial safety, punctual driver arrival, and verified advance deposits—eliminating aggregator cancellation traps across Odisha.
             </p>
           </div>
 

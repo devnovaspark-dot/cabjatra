@@ -21,6 +21,10 @@ import {
   Sparkles,
   ChevronRight,
   Compass,
+  Plane,
+  Clock,
+  Navigation,
+  Sun,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { BrandLogo } from "@/components/common/BrandLogo";
@@ -211,401 +215,246 @@ export const Navbar: React.FC = () => {
                 />
               </button>
 
-              {/* Services Mega-Dropdown */}
+              {/* Services Mega-Dropdown (Left Sidebar + Right 3-Col Link Grid + Bottom CTA Bar) */}
               {isServicesOpen && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[min(640px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.2),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
+                  className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[min(860px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
                   role="menu"
                 >
                   {/* Upward Pointer Caret Arrow */}
                   <div className="hidden sm:block absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none" />
 
-                  {/* Clean Segmented Tab Switcher */}
-                  <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
-                    <button
-                      type="button"
-                      onMouseEnter={() => setServicesTab("cab")}
-                      onClick={() => setServicesTab("cab")}
-                      className={`py-2.5 px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer ${
-                        servicesTab === "cab"
-                          ? "bg-[#001162] text-white shadow-sm"
-                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
-                      }`}
-                      role="tab"
-                      aria-selected={servicesTab === "cab"}
-                    >
-                      <Car
-                        className={`w-4 h-4 ${
-                          servicesTab === "cab" ? "text-[#FEC401]" : "text-[#64748B]"
+                  <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
+                    {/* Left Category Sidebar */}
+                    <div className="w-full sm:w-[215px] shrink-0 grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2 sm:border-r border-[#E2E8F0] sm:pr-4 pb-2 sm:pb-0 border-b sm:border-b-0 self-start">
+                      <button
+                        type="button"
+                        onMouseEnter={() => setServicesTab("cab")}
+                        onClick={() => setServicesTab("cab")}
+                        className={`w-full py-2.5 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors duration-150 flex items-center justify-between gap-2 cursor-pointer ${
+                          servicesTab === "cab"
+                            ? "bg-[#001162] text-white shadow-sm"
+                            : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#001162]"
                         }`}
-                      />
-                      <span>Book a Cab</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesTab === "cab" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
-                        }`}
-                      />
-                    </button>
+                        role="tab"
+                        aria-selected={servicesTab === "cab"}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                              servicesTab === "cab"
+                                ? "bg-white/15 text-[#FEC401]"
+                                : "bg-[#EFF6FF] text-[#001162]"
+                            }`}
+                          >
+                            <Car className="w-4 h-4" />
+                          </span>
+                          <span className="truncate">Book a Cab</span>
+                        </span>
+                        {servicesTab === "cab" ? (
+                          <ChevronRight className="w-4 h-4 text-[#FEC401] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                        )}
+                      </button>
 
-                    <button
-                      type="button"
-                      onMouseEnter={() => setServicesTab("tour")}
-                      onClick={() => setServicesTab("tour")}
-                      className={`py-2.5 px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer ${
-                        servicesTab === "tour"
-                          ? "bg-[#001162] text-white shadow-sm"
-                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/80"
-                      }`}
-                      role="tab"
-                      aria-selected={servicesTab === "tour"}
-                    >
-                      <Palmtree
-                        className={`w-4 h-4 ${
-                          servicesTab === "tour" ? "text-[#FEC401]" : "text-[#64748B]"
+                      <button
+                        type="button"
+                        onMouseEnter={() => setServicesTab("tour")}
+                        onClick={() => setServicesTab("tour")}
+                        className={`w-full py-2.5 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors duration-150 flex items-center justify-between gap-2 cursor-pointer ${
+                          servicesTab === "tour"
+                            ? "bg-[#001162] text-white shadow-sm"
+                            : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#001162]"
                         }`}
-                      />
-                      <span>Book a Tour</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesTab === "tour" ? "text-[#FEC401]" : "text-[#94A3B8] -rotate-90"
-                        }`}
-                      />
-                    </button>
+                        role="tab"
+                        aria-selected={servicesTab === "tour"}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                              servicesTab === "tour"
+                                ? "bg-white/15 text-[#FEC401]"
+                                : "bg-[#ECFDF5] text-[#15803D]"
+                            }`}
+                          >
+                            <Palmtree className="w-4 h-4" />
+                          </span>
+                          <span className="truncate">Book a Tour</span>
+                        </span>
+                        {servicesTab === "tour" ? (
+                          <ChevronRight className="w-4 h-4 text-[#FEC401] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Right Content: Clean 3-Column Icon Link Grid */}
+                    <div className="flex-1 min-w-0">
+                      {servicesTab === "cab" && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-1.5">
+                          {[
+                            {
+                              href: "/cab-service-in-bhubaneswar",
+                              label: "Cab in Bhubaneswar",
+                              icon: Building2,
+                              iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                            },
+                            {
+                              href: "/cab-service-in-puri",
+                              label: "Cab Service in Puri",
+                              icon: Landmark,
+                              iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                            },
+                            {
+                              href: "/book-online-taxi-in-kataka",
+                              label: "Online Taxi in Kataka",
+                              icon: Train,
+                              iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                            },
+                            {
+                              href: "/services/airport-transfers",
+                              label: "Airport Transfers (BBI)",
+                              icon: Plane,
+                              iconClass: "bg-[#E0F2FE] text-[#0369A1]",
+                            },
+                            {
+                              href: "/services/outstation-cabs",
+                              label: "Outstation Cabs",
+                              icon: Compass,
+                              iconClass: "bg-[#ECFDF5] text-[#047857]",
+                            },
+                            {
+                              href: "/services/hourly-rentals",
+                              label: "Hourly Cab Rentals",
+                              icon: Clock,
+                              iconClass: "bg-[#FFFBEB] text-[#D97706]",
+                            },
+                            {
+                              href: "/services/local-city-rides",
+                              label: "Local City Rides",
+                              icon: Navigation,
+                              iconClass: "bg-[#F3E8FF] text-[#7E22CE]",
+                            },
+                            {
+                              href: "/services",
+                              label: "All Mobility Services",
+                              icon: ShieldCheck,
+                              iconClass: "bg-[#DCFCE7] text-[#15803D]",
+                            },
+                            {
+                              href: "/book-cab",
+                              label: "Book a Cab Online",
+                              icon: Car,
+                              iconClass: "bg-[#001162] text-[#FEC401]",
+                            },
+                          ].map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsServicesOpen(false)}
+                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#FAF9F5] transition-colors duration-150"
+                                role="menuitem"
+                              >
+                                <span
+                                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                >
+                                  <Icon className="w-3.5 h-3.5" />
+                                </span>
+                                <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
+                                  {item.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {servicesTab === "tour" && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-1.5">
+                          {[
+                            {
+                              href: "/odisha-sightseeing-tour-packages",
+                              label: "Odisha Sightseeing",
+                              icon: Compass,
+                              iconClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+                            },
+                            {
+                              href: "/bhubaneswar-tour-packages",
+                              label: "Bhubaneswar Tours",
+                              icon: Building2,
+                              iconClass: "bg-[#FEF3C7] text-[#B45309]",
+                            },
+                            {
+                              href: "/puri-tour-packages",
+                              label: "Puri Tour Packages",
+                              icon: MapPin,
+                              iconClass: "bg-[#ECFDF5] text-[#047857]",
+                            },
+                            {
+                              href: "/konark-tour-packages",
+                              label: "Konark Tour Packages",
+                              icon: Sun,
+                              iconClass: "bg-[#FFF7ED] text-[#C2410C]",
+                            },
+                            {
+                              href: "/jagannath-puri-tour-package",
+                              label: "Jagannath Puri Yatra",
+                              icon: Landmark,
+                              iconClass: "bg-[#EEF2FF] text-[#4338CA]",
+                            },
+                            {
+                              href: "/book-tour",
+                              label: "Custom Odisha Tour",
+                              icon: Palmtree,
+                              iconClass: "bg-[#001162] text-[#FEC401]",
+                            },
+                          ].map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsServicesOpen(false)}
+                                className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#FAF9F5] transition-colors duration-150"
+                                role="menuitem"
+                              >
+                                <span
+                                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconClass}`}
+                                >
+                                  <Icon className="w-3.5 h-3.5" />
+                                </span>
+                                <span className="text-[12.5px] font-semibold text-[#1E293B] group-hover:text-[#001162] truncate">
+                                  {item.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Tab 1: Book a Cab */}
-                  {servicesTab === "cab" && (
-                    <div className="pt-4 space-y-2.5">
-                      <div className="flex items-center justify-between px-1">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                          City Cab Services
-                        </span>
-                        <span className="text-[11px] font-medium text-[#64748B]">
-                          Fixed tariff &bull; Zero surge
-                        </span>
-                      </div>
-
-                      <div className="space-y-2">
-                        {/* 1. Cab Service in Bhubaneswar */}
-                        <Link
-                          href="/cab-service-in-bhubaneswar"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3.5 min-w-0">
-                            <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=200&auto=format&fit=crop"
-                                alt="Cab Service in Bhubaneswar"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13.5px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Cab Service in Bhubaneswar
-                              </span>
-                              <span className="block text-xs text-[#64748B] truncate">
-                                BBI Airport Pickups &bull; Infocity IT &bull; Outstation
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2.5 shrink-0 ml-3">
-                            <span className="hidden sm:inline-block text-[10.5px] text-[#15803D] font-semibold bg-[#DCFCE7] px-2.5 py-0.5 rounded-full">
-                              Live 24/7
-                            </span>
-                            <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#001162] flex items-center justify-center transition-colors duration-150">
-                              <ArrowRight className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </Link>
-
-                        {/* 2. Cab Service in Puri */}
-                        <Link
-                          href="/cab-service-in-puri"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3.5 min-w-0">
-                            <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=200&auto=format&fit=crop"
-                                alt="Cab Service in Puri"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13.5px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Cab Service in Puri
-                              </span>
-                              <span className="block text-xs text-[#64748B] truncate">
-                                Jagannath Temple Corridor &bull; Marine Drive
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2.5 shrink-0 ml-3">
-                            <span className="hidden sm:inline-block text-[10.5px] text-[#001162] font-semibold bg-[#E0E7FF] px-2.5 py-0.5 rounded-full">
-                              Temple Hub
-                            </span>
-                            <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#001162] flex items-center justify-center transition-colors duration-150">
-                              <ArrowRight className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </Link>
-
-                        {/* 3. Book Online Taxi in Kataka */}
-                        <Link
-                          href="/book-online-taxi-in-kataka"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3.5 min-w-0">
-                            <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=200&auto=format&fit=crop"
-                                alt="Book Online Taxi in Kataka"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13.5px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Book Online Taxi in Kataka
-                              </span>
-                              <span className="block text-xs text-[#64748B] truncate">
-                                High Court &bull; SCB Medical &bull; NH-16 Express
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2.5 shrink-0 ml-3">
-                            <span className="hidden sm:inline-block text-[10.5px] text-[#4338CA] font-semibold bg-[#EEF2FF] px-2.5 py-0.5 rounded-full">
-                              Twin-City NH-16
-                            </span>
-                            <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] group-hover:bg-[#FEC401] text-[#64748B] group-hover:text-[#001162] flex items-center justify-center transition-colors duration-150">
-                              <ArrowRight className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-
-                      {/* Primary Cab Action Bar */}
-                      <div className="pt-1">
-                        <Link
-                          href="/book-cab"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="w-full py-3 px-4 rounded-xl bg-[#001162] hover:bg-[#02146B] text-white flex items-center justify-between text-xs sm:text-[13px] font-bold transition-colors group"
-                        >
-                          <span className="flex items-center gap-2.5">
-                            <Car className="w-4 h-4 text-[#FEC401] shrink-0" />
-                            <span>Need hourly rental, airport or outstation cab?</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FEC401] text-[#001162] text-xs font-extrabold shrink-0">
-                            <span>Book Now</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
-                        </Link>
-                      </div>
+                  {/* Bottom Full-Width Action Bar */}
+                  <div className="mt-4 pt-3 border-t border-[#E2E8F0]">
+                    <div className="rounded-xl bg-[#001162] text-white px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                      <span className="text-xs font-medium text-white/95 text-center sm:text-left">
+                        {servicesTab === "cab"
+                          ? "Need an hourly cab, BBI airport transfer, or outstation ride?"
+                          : "Looking for a tailored Odisha temple or coastal tour itinerary?"}
+                      </span>
+                      <Link
+                        href={servicesTab === "cab" ? "/book-cab" : "/book-tour"}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="px-4 py-1.5 rounded-lg bg-[#FEC401] hover:bg-[#FFD700] text-[#001162] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                      >
+                        <span>{servicesTab === "cab" ? "Book a Cab" : "Plan Your Tour"}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
-                  )}
-
-                  {/* Tab 2: Book a Tour */}
-                  {servicesTab === "tour" && (
-                    <div className="pt-4 space-y-2.5">
-                      <div className="flex items-center justify-between px-1">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                          Odisha Tour Packages
-                        </span>
-                        <span className="text-[11px] font-medium text-[#64748B]">
-                          Private AC cab &bull; Custom stops
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {/* 1. Odisha Sightseeing Tour Packages */}
-                        <Link
-                          href="/odisha-sightseeing-tour-packages"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=200&auto=format&fit=crop"
-                                alt="Odisha Sightseeing Tour Packages"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Odisha Sightseeing
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                State Circuits &bull; Heritage
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-
-                        {/* 2. Bhubaneswar Tour Packages */}
-                        <Link
-                          href="/bhubaneswar-tour-packages"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=200&auto=format&fit=crop"
-                                alt="Bhubaneswar Tour Packages"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Bhubaneswar Tours
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                Lingaraj &bull; Dhauli &bull; Caves
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-
-                        {/* 3. Puri Tour Packages */}
-                        <Link
-                          href="/puri-tour-packages"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=200&auto=format&fit=crop"
-                                alt="Puri Tour Packages"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Puri Tour Packages
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                Golden Beach &bull; Marine Drive
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-
-                        {/* 4. Konark Tour Packages */}
-                        <Link
-                          href="/konark-tour-packages"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=80&w=200&auto=format&fit=crop"
-                                alt="Konark Tour Packages"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Konark Tour Packages
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                Sun Temple &bull; Chandrabhaga
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-
-                        {/* 5. Jagannath Puri Tour Package */}
-                        <Link
-                          href="/jagannath-puri-tour-package"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
-                              <Image
-                                src="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=80&w=200&auto=format&fit=crop"
-                                alt="Jagannath Puri Tour Package"
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Jagannath Puri Yatra
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                Sacred Darshan &bull; Temple Trail
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-
-                        {/* 6. Custom Tour Builder (balances 2x3 grid cleanly) */}
-                        <Link
-                          href="/book-tour"
-                          onClick={() => setIsServicesOpen(false)}
-                          className="group flex items-center justify-between p-3 rounded-xl bg-[#FAF9F5] hover:bg-[#FFFBEB] border border-[#E2E8F0] hover:border-[#FEC401] transition-colors duration-150"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-10 h-10 rounded-lg shrink-0 bg-[#001162] text-[#FEC401] flex items-center justify-center">
-                              <Palmtree className="w-5 h-5" />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="block text-[13px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
-                                Custom Odisha Tour
-                              </span>
-                              <span className="block text-[11px] text-[#64748B] truncate">
-                                Multi-day &bull; Tailored Route
-                              </span>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#001162] shrink-0 ml-2 transition-colors" />
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Dropdown Trust Footer */}
-                  <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#64748B] px-1">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                      <span>Commercial Fleet &bull; Verified Drivers</span>
-                    </span>
-                    <a
-                      href={COMPANY_CONFIG.contact.whatsAppLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-2.5 py-1 rounded-lg bg-[#DCFCE7]/80 hover:bg-[#DCFCE7] text-[#15803D] font-semibold flex items-center gap-1.5 transition-colors"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5 text-[#16A34A]" />
-                      <span>WhatsApp Desk</span>
-                    </a>
                   </div>
                 </div>
               )}
