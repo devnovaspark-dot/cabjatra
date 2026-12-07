@@ -435,17 +435,16 @@ export const HeroSection: React.FC = () => {
         <div className="pt-1 sm:pt-3 grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-x-1.5 gap-y-1.5 sm:gap-x-5 lg:gap-x-7 max-w-[330px] sm:max-w-3xl mx-auto">
           {HERO_BOOKING_OPTIONS.map((option, idx) => (
             <React.Fragment key={option.id}>
-              <Link
-                href={option.href}
-                className="group flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-1.5 py-1 px-1 text-white/95 hover:text-[#FEC401] active:scale-95 transition-all duration-150 cursor-pointer"
+              <div
+                className="flex flex-row sm:flex-col items-center justify-center gap-1 sm:gap-1.5 py-1 px-1 text-white/95 select-none"
               >
-                <span className="transition-transform duration-150 sm:group-hover:-translate-y-0.5 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+                <span className="drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
                   <BookingOptionIllustration kind={option.kind} />
                 </span>
-                <span className="text-[11px] sm:text-[13px] font-semibold tracking-tight whitespace-nowrap border-b border-transparent group-hover:border-[#FEC401]/80 sm:pb-0.5 transition-colors drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                <span className="text-[11px] sm:text-[13px] font-semibold tracking-tight whitespace-nowrap sm:pb-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                   {option.label}
                 </span>
-              </Link>
+              </div>
               {idx < HERO_BOOKING_OPTIONS.length - 1 && (
                 <span
                   aria-hidden="true"
