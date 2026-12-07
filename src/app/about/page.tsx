@@ -91,7 +91,7 @@ export default function AboutPage() {
       role: "Central Operations & Airport Standby",
       detail: "Biju Patnaik International Airport (BBI), Master Canteen Central Junction, and Patia Tech Corridor.",
       standby: "Live 24/7 Standby",
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Bhubaneswar.webp",
       link: "/book-cab?from=Bhubaneswar",
       cta: "Book Cab from BBI",
     },
@@ -102,7 +102,7 @@ export default function AboutPage() {
       role: "Pilgrimage & Coastal Fleet Cell",
       detail: "Grand Road Jagannath Temple, VIP Road, Golden Beach, and Marine Drive Coastal Express.",
       standby: "Live 24/7 Standby",
-      image: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Puri Dham.webp",
       link: "/puri-tour-packages",
       cta: "Explore Puri Circuits",
     },
@@ -113,7 +113,7 @@ export default function AboutPage() {
       role: "Commercial & High Court Corridor",
       detail: "Badambadi Transit Hub, OMP Square, Netaji Birthplace, and CDA Judicial District.",
       standby: "Standby Fleet Active",
-      image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Kataka.webp",
       link: "/book-online-taxi-in-kataka",
       cta: "Book Kataka Cab",
     },
@@ -124,7 +124,7 @@ export default function AboutPage() {
       role: "Heritage & Sun Temple Gateway",
       detail: "UNESCO 13th-century Sun Temple, Chandrabhaga Blue Flag Beach, and coastal forest trails.",
       standby: "Daily Tour Dispatch",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Konark.webp",
       link: "/konark-tour-packages",
       cta: "Konark Day Tour",
     },
@@ -135,7 +135,7 @@ export default function AboutPage() {
       role: "Eco-Tourism & Dolphin Lagoon",
       detail: "Barkul OTDC Harbor, Satapada Irrawaddy Dolphin Sanctuary, and Kalijai Temple Island.",
       standby: "Tour Circuit Standby",
-      image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Chilika.webp",
       link: "/odisha-sightseeing-tour-packages",
       cta: "Chilika Safari Tour",
     },
@@ -146,7 +146,7 @@ export default function AboutPage() {
       role: "South Odisha Gateway",
       detail: "Silk City Junction, Gopalpur-on-Sea coastal stretch, and Taratarini Hilltop Shaktipeeth.",
       standby: "Highway Corridor Fleet",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Berhampur.webp",
       link: "/book-cab",
       cta: "Book Highway Cab",
     },
@@ -161,8 +161,8 @@ export default function AboutPage() {
         {/* Heritage Backdrop Photography - Konark Sun Temple */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=2400&auto=format&fit=crop"
-            alt="Majestic Konark Sun Temple - UNESCO Heritage in Odisha"
+            src="/images/banner.webp"
+            alt="CabJatra Odisha Highway & Fleet Banner"
             fill
             priority
             sizes="100vw"
@@ -237,18 +237,18 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 2: THE REALITY VS CABJATRA STANDARD (SHOWDOWN COMPARISON)         */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-6 sm:py-8 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            
+
             {/* Left 6 Columns: The Narrative Arc (Aligned Top-to-Bottom with Right Card) */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-5">
-              <div className="space-y-4">
+            <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+              <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#000B3B] bg-white px-3.5 py-1.5 rounded-full border border-[#CBD5E1] shadow-2xs">
                   <span>The Story of CabJatra</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#000B3B] leading-tight">
+                <h2 className="text-xl sm:text-3xl font-extrabold font-display text-[#000B3B] leading-tight">
                   Restoring Dignity &amp; Trust to <br />
                   <span className="text-[#B45309]">Odisha Highway Travel.</span>
                 </h2>
@@ -258,9 +258,34 @@ export default function AboutPage() {
                 </p>
               </div>
 
+              {/* Editorial Travel Photo */}
+              <div className="relative h-32 sm:h-36 w-full rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+                <Image
+                  src="/images/cuttack-riverfront-cab.jpg"
+                  alt="CabJatra executive commercial cab cruising along Odisha riverfront highway"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/85 via-[#000B3B]/20 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FEC401] block">
+                      Odisha Highway Network
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-white">
+                      Pre-Booked Commercial AC Cabs
+                    </span>
+                  </div>
+                  <span className="text-[10.5px] font-bold bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 shrink-0">
+                    24/7 Dispatch
+                  </span>
+                </div>
+              </div>
+
               {/* 3 Clean Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-1.5">
                   <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
@@ -270,7 +295,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-1.5">
                   <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
                     <PhoneCall className="w-4 h-4" />
                   </div>
@@ -280,7 +305,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-white border border-[#E2E8F0] flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-1.5">
                   <div className="w-8 h-8 rounded-lg bg-[#001162]/5 text-[#001162] flex items-center justify-center shrink-0">
                     <Compass className="w-4 h-4" />
                   </div>
@@ -292,7 +317,7 @@ export default function AboutPage() {
               </div>
 
               {/* Clean Odia Hospitality Pledge Card (Anchored to Bottom, Zero Animations) */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#001162] shadow-xs space-y-3">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#001162] shadow-xs space-y-2">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#001162] flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>The Cultural Ethos: Atithi Devo Bhava</span>
@@ -317,7 +342,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6 flex">
               <div className="rounded-3xl border border-[#E2E8F0] bg-white shadow-xl overflow-hidden w-full flex flex-col justify-between">
                 {/* Executive Header */}
-                <div className="p-4 sm:p-5 bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] text-white flex items-center justify-between border-b border-white/10">
+                <div className="p-3 sm:p-4 bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] text-white flex items-center justify-between border-b border-white/10">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="w-2 h-2 rounded-full bg-[#10B981]" />
@@ -338,7 +363,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* Column Headings */}
-                <div className="grid grid-cols-2 bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-extrabold uppercase tracking-wider py-2.5 px-4 sm:px-5">
+                <div className="grid grid-cols-2 bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-extrabold uppercase tracking-wider py-2 px-4">
                   <span className="text-rose-700 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-rose-500" />
                     Street Hailing / Apps
@@ -350,110 +375,110 @@ export default function AboutPage() {
                 </div>
 
                 {/* Comparative Rows */}
-                <div className="p-4 sm:p-5 space-y-3 bg-white">
+                <div className="p-3 sm:p-3.5 space-y-2 bg-white">
                   {/* Row 1: Surge */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCross size="sm" interactive={false} />
                         <span className="text-xs font-bold text-rose-950 leading-tight">
                           2x–3x Surge Surcharges
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-rose-800 leading-relaxed">
+                      <p className="text-[10px] text-rose-800 leading-snug">
                         Arbitrary multiplier spikes during rain, temple rush &amp; midnight arrivals.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCheck size="sm" interactive={false} />
                         <span className="text-xs font-bold text-emerald-950 leading-tight">
                           Zero Surge Guarantee
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-emerald-900 leading-relaxed font-medium">
+                      <p className="text-[10px] text-emerald-900 leading-snug font-medium">
                         Fixed package fare locked upfront. Exactly what you agree is what you pay.
                       </p>
                     </div>
                   </div>
 
                   {/* Row 2: Permits */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCross size="sm" interactive={false} />
                         <span className="text-xs font-bold text-rose-950 leading-tight">
                           Private White Plates
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-rose-800 leading-relaxed">
+                      <p className="text-[10px] text-rose-800 leading-snug">
                         Unpermitted private cars without commercial permits or passenger insurance.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCheck size="sm" interactive={false} />
                         <span className="text-xs font-bold text-emerald-950 leading-tight">
                           100% Yellow-Board
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-emerald-900 leading-relaxed font-medium">
+                      <p className="text-[10px] text-emerald-900 leading-snug font-medium">
                         Full Odisha STA commercial carriage permits with comprehensive insurance.
                       </p>
                     </div>
                   </div>
 
                   {/* Row 3: Cancellations */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCross size="sm" interactive={false} />
                         <span className="text-xs font-bold text-rose-950 leading-tight">
                           Rampant Cancellations
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-rose-800 leading-relaxed">
+                      <p className="text-[10px] text-rose-800 leading-snug">
                         Drivers cancel at the last minute if offline cash offers or rain rates appear.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCheck size="sm" interactive={false} />
                         <span className="text-xs font-bold text-emerald-950 leading-tight">
                           Guaranteed Dispatch
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-emerald-900 leading-relaxed font-medium">
+                      <p className="text-[10px] text-emerald-900 leading-snug font-medium">
                         Dedicated human dispatch desk assigns pre-screened commercial chauffeurs.
                       </p>
                     </div>
                   </div>
 
                   {/* Row 4: AC */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCross size="sm" interactive={false} />
                         <span className="text-xs font-bold text-rose-950 leading-tight">
                           AC Refused / Demands
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-rose-800 leading-relaxed">
+                      <p className="text-[10px] text-rose-800 leading-snug">
                         Blowers only in high coastal humidity, or demands for extra cash tips.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <Icon3DCheck size="sm" interactive={false} />
                         <span className="text-xs font-bold text-emerald-950 leading-tight">
                           22°C Pre-Cooled AC
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-emerald-900 leading-relaxed font-medium">
+                      <p className="text-[10px] text-emerald-900 leading-snug font-medium">
                         Cabin pre-cooled 15 mins prior to boarding. Guaranteed chilled AC running.
                       </p>
                     </div>
@@ -461,7 +486,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* Card Footer Trust Bar */}
-                <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B] font-medium">
+                <div className="px-4 py-2.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B] font-medium">
                   <span className="flex items-center gap-1.5 text-[#000B3B] font-bold">
                     <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
                     Contractual Departure Protection
@@ -510,7 +535,7 @@ export default function AboutPage() {
                     {/* Top ambient hover glow */}
                     <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FEC401] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                    <div className="space-y-4">
+                    <div className="space-y-2.5">
                       {/* Step Header with Beacon Badge */}
                       <div className="flex items-center justify-between">
                         <div className="relative">
@@ -559,7 +584,7 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 4: THE 4 PILLARS OF CABJATRA DISTINCTION (ZERO "10%")             */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-6 sm:py-8 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#000B3B] uppercase tracking-wider border border-[#CBD5E1] shadow-2xs">
@@ -575,7 +600,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* PILLAR 1: ZERO CANCELLATION GUARANTEE */}
             <div className="rounded-3xl p-6 sm:p-7 bg-white border border-[#E2E8F0] hover:border-[#FEC401]/80 hover:shadow-xl transition-all duration-300 space-y-4 flex flex-col justify-between group shadow-xs">
               <div className="space-y-3.5">
@@ -964,7 +989,7 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 6: DEDICATED STATIONS ACROSS ODISHA                               */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-6 sm:py-8 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#000B3B] uppercase tracking-wider border border-[#CBD5E1] shadow-2xs">
@@ -1078,7 +1103,7 @@ export default function AboutPage() {
                 <span>MCA Registered Entity</span>
               </div>
             </div>
-            
+
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               <strong>CabJatra</strong> is an officially registered pre-booked mobility platform. All operational charters, vehicle compliance standards, brand trademarks, and guest protections are governed by <strong>NovaSpark Digital Marketing Pvt. Ltd.</strong> in strict accordance with the Motor Vehicles Act and transport directives of the State of Odisha.
             </p>

@@ -41,8 +41,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "UNESCO World Heritage Sun Temple",
     distanceFromBhubaneswar: "65 km",
     driveTime: "1 hr 30 min via Marine Drive",
-    heroImage: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/konark card.webp",
+    thumbnail: "/images/konark card.webp",
     tag: "Architectural Wonder",
     overview: "Home to the monumental 13th-century Sun Temple carved as a cosmic chariot with 24 colossal wheels and 7 horses. The coastal drive from Puri to Konark along Marine Drive is one of India's most scenic routes.",
     keyAttractions: [
@@ -61,8 +61,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "Asia's Largest Brackish Water Lagoon",
     distanceFromBhubaneswar: "105 km (Satapada) / 110 km (Barkul)",
     driveTime: "2 hr 15 min via NH 16",
-    heroImage: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/Chilika card.webp",
+    thumbnail: "/images/Chilika card.webp",
     tag: "Eco & Wildlife",
     overview: "A haven for nature enthusiasts, Chilika hosts rare Irrawaddy dolphins at Satapada, over a million migratory birds during winter at Nalabana, and the sacred island shrine of Maa Kalijai.",
     keyAttractions: [

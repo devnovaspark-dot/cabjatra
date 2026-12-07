@@ -7,42 +7,42 @@ export default function KonarkTourPackagesPage() {
       title: "Konark Sun Temple (Black Pagoda)",
       desc: "UNESCO World Heritage Site built in the 13th century by King Narasimhadeva I. Conceived as a colossal celestial chariot with 24 carved stone wheels and 7 spirited horses.",
       tag: "UNESCO World Heritage Site",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/konark suntemple.webp",
       keyAttractions: ["24 Colossal Chariot Wheels", "Intricate Erotic Sculptures", "Natya Mandapa Dance Hall", "ASI Interpretation Museum"],
     },
     {
       title: "Chandrabhaga Beach (Sunrise Point)",
       desc: "Famous for spectacular golden sunrises over the Bay of Bengal, clean surf, lighthouse views, and the sacred Chandrabhaga river confluence associated with Lord Samba.",
       tag: "Blue Flag Sunrise Beach",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=900&auto=format&fit=crop",
+      image: "/images/chandrabhaga beach.webp",
       keyAttractions: ["Spectacular Sunrise View", "Clean Beach Promenade", "Chandrabhaga Lighthouse", "Tender Coconut Stalls"],
     },
     {
       title: "Ramachandi Beach & River Confluence",
       desc: "Tranquil estuarine beach where the Kushabhadra River joins the Bay of Bengal, surrounded by casuarina pine groves and the ancient goddess Ramachandi shrine.",
       tag: "River-Ocean Confluence",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/ramchandi beach.webp",
       keyAttractions: ["Goddess Ramachandi Temple", "Quiet Estuary Waters", "Casuarina Pine Forest", "Water Boating Sports"],
     },
     {
       title: "Puri-Konark Marine Drive Highway",
       desc: "One of India's most scenic coastal expressways. Smooth 35-km coastal road with whispering ocean breeze, casuarina canopy, and tender coconut stalls.",
       tag: "Scenic Ocean Expressway",
-      image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=85&w=900&auto=format&fit=crop",
+      image: "/images/marine drive highway.webp",
       keyAttractions: ["Casuarina Canopy Highway", "Ocean Vista Lookouts", "Coastal Dhaba Stops", "Sunset Photography"],
     },
     {
       title: "ASI Archaeological Museum Konark",
       desc: "Located outside the temple complex, housing over 260 fallen sculptural masterworks, celestial nymphs (Apsaras), and intricate architectural fragments.",
       tag: "Archaeological Museum",
-      image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=85&w=900&auto=format&fit=crop",
+      image: "/images/museum.webp",
       keyAttractions: ["Celestial Musician Sculptures", "Surya Deva Stone Statues", "Navagraha Nine Planets Slab", "Historical Exhibits"],
     },
     {
       title: "Kuruma Buddhist Excavation Site",
       desc: "Historic 9th-century Buddhist monastery site situated 8 km from Konark, featuring excavated brick architecture and an ancient carved statue of Buddha.",
       tag: "Ancient Buddhist Monastery",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/kuruma.webp",
       keyAttractions: ["Excavated Brick Vihara", "Carved Buddha in Bhumisparsha", "Quiet Countryside Trail", "Rare Archaeological Artifacts"],
     },
   ];
@@ -195,7 +195,7 @@ export default function KonarkTourPackagesPage() {
       subtitle="Discover the UNESCO World Heritage Sun Temple, scenic Marine Drive highway, and Chandrabhaga Beach by private AC cab"
       tagline="Curated coastal heritage circuits with verified drivers and 100% commercial yellow-board fleet"
       badge="UNESCO World Heritage &bull; Marine Drive Coastal Trail"
-      heroImage="https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/banner copy 8.webp"
       overview="Behold the architectural wonder of the 13th-century Konark Sun Temple, a UNESCO World Heritage Site sculpted as a cosmic stone chariot with 24 colossal sundial wheels and 7 galloping horses. Combined with the scenic ocean expressway along the Puri-Konark Marine Drive and the golden sands of Chandrabhaga Beach, a private cab tour with CABJATRA delivers an unforgettable, unhurried coastal journey."
       durationBadge="Half Day to Full Day • 100% Flexible"
       startingFromNote="From ₹1,850 • Instant Confirmation"

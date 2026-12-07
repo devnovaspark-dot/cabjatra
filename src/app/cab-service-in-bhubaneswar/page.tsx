@@ -25,7 +25,7 @@ export default function CabServiceInBhubaneswarPage() {
       heroSubtitle="Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges."
       tagline="Odisha's certified commercial cab service with guaranteed on-time dispatch"
       badge="Bhubaneswar City & Airport Hub"
-      heroImage="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop"
+      heroImage="/images/banner copy 2.webp"
       heroPills={[
         "100% Yellow Plate",
         "No surge charges",
@@ -79,21 +79,21 @@ export default function CabServiceInBhubaneswarPage() {
         {
           title: "Live Flight Tracking BBI",
           desc: "If you are delayed in the air, your driver is able to adapt on the ground. We monitor Bhubaneswar flights in real time and will stand by at no extra charge.",
-          image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=85&w=800&auto=format&fit=crop",
+          image: "/images/Live Flight Tracking.webp",
           tag: "Live Flight Tracking BBI",
           badge: "BBI Radar Tracking",
         },
         {
           title: "No Cancelling",
           desc: "Drivers do not cancel at the last minute, and therefore you are not left waiting outside. All CABJATRA bookings are individually allocated and are supported by our assured car allocation system.",
-          image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=800&auto=format&fit=crop",
+          image: "/images/No Cancelling.webp",
           tag: "No Cancelling",
           badge: "0% Cancellation",
         },
         {
           title: "Clear Kilometre Charges",
           desc: "There are no uplifts. Assured car allocation secures your car. Charges are then clearly calculated and paid for on arrival back at your destination.",
-          image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=85&w=800&auto=format&fit=crop",
+          image: "/images/Clear Kilometre Charges.webp",
           tag: "Clear Kilometre Charges",
           badge: "Zero Surge Charges",
         },

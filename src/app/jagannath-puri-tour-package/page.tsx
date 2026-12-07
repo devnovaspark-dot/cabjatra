@@ -7,42 +7,42 @@ export default function JagannathPuriTourPackagePage() {
       title: "Sri Jagannath Temple & Singhadwara",
       desc: "One of the sacred Char Dham shrines. Witness the towering 65-meter temple spire, Patitapavana deity, the 22 holy steps (Baisi Pahacha), and the sacred Nilachakra flag changing ceremony.",
       tag: "Char Dham Mahaprabhu Shrine",
-      image: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=900&auto=format&fit=crop",
+      image: "/images/singhadwara.webp",
       keyAttractions: ["Lord Jagannath Inner Sanctum", "Singhadwara Lion Gate", "Baisi Pahacha 22 Steps", "Nilachakra Flag Ritual"],
     },
     {
       title: "Anand Bazaar & Sacred Mahaprasad",
       desc: "The world's largest open-air kitchen and sacred community food market inside the temple, where thousands partake in consecrated earthen pot Mahaprasad (Chappan Bhog).",
       tag: "World's Largest Sacred Food Market",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/anand bazar.webp",
       keyAttractions: ["Earthen Pot Mahaprasad", "Khaja Sweets of Puri", "Pakhala & Dalma Bhog", "Community Dining"],
     },
     {
       title: "Panchatirtha (Five Sacred Water Tanks)",
       desc: "The five holy pilgrimage bathing reservoirs in Puri: Indradyumna Tank, Rohini Kunda, Markandeya Sarovar, Sweta Ganga, and Mahodadhi (the sacred ocean sea beach).",
       tag: "Five Holy Tirthas",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/panchatirtha.webp",
       keyAttractions: ["Indradyumna Sacred Tank", "Markandeya Shiva Sarovar", "Sweta Ganga Spring", "Mahodadhi Sea Beach"],
     },
     {
       title: "Gundicha Temple & Garden Palace",
       desc: "The sacred garden retreat where Lord Jagannath, Balabhadra, and Subhadra reside for nine days during the historic annual Ratha Yatra festival.",
       tag: "Ratha Yatra Garden Palace",
-      image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=85&w=900&auto=format&fit=crop",
+      image: "/images/gundicha.webp",
       keyAttractions: ["Gundicha Temple Sanctum", "Lush Garden Mandapa", "Chariot Parking Point", "Serene Courtyard"],
     },
     {
       title: "Lokanath Temple & Alarnath Shrine",
       desc: "Ancient Shiva shrine where the Shivalinga remains immersed in natural holy spring water, and Brahmagiri Alarnath temple visited by thousands of devotees.",
       tag: "Submerged Shivalinga",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/loknath temple.webp",
       keyAttractions: ["Submerged Shivalinga Shrine", "Pankoddhar Ekadasi Ritual", "Brahmagiri Alarnath Temple", "Sacred Kheer Bhog"],
     },
     {
       title: "Tota Gopinath Temple & Sri Chaitanya Heritage",
       desc: "Sacred Gaudiya Vaishnava shrine where Sri Chaitanya Mahaprabhu spent his final days in deep spiritual ecstasy, beholding the seated deity of Tota Gopinath.",
       tag: "Sri Chaitanya Mahaprabhu Shrine",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=900&auto=format&fit=crop",
+      image: "/images/tota gopinath.webp",
       keyAttractions: ["Seated Tota Gopinath Idol", "Sri Chaitanya Living Quarters", "Quiet Orchard Courtyard", "Vaishnava Kirtan"],
     },
   ];
@@ -195,7 +195,7 @@ export default function JagannathPuriTourPackagePage() {
       subtitle="Experience the divine bliss of Mahaprabhu Jagannath Dham, Anand Bazaar Mahaprasad, and sacred Panchatirtha by private AC cab"
       tagline="Curated sacred pilgrimage and Char Dham darshan tours with verified local chauffeurs"
       badge="Sacred Char Dham &bull; Mahaprabhu Jagannath Pilgrimage"
-      heroImage="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/jagannath puri banner.webp"
       overview="Embark on a soul-stirring spiritual journey to Sri Jagannath Dham Puri, one of the four most sacred Char Dham pilgrimages of India. Behold the divine form of Lord Jagannath, Devi Subhadra, and Lord Balabhadra upon the Ratnavedi, walk through the hallowed Singhadwara Lion Gate, taste divine earthen-pot Mahaprasad at Anand Bazaar, and visit the sacred tanks of Panchatirtha. CABJATRA provides dedicated, senior-friendly private AC cabs, verified chauffeurs, and safe custody of your valuables during darshan."
       durationBadge="1 to 3 Days • Sacred Pilgrimage"
       startingFromNote="From ₹1,650 • Guaranteed Allocation"

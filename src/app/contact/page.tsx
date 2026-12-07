@@ -75,7 +75,7 @@ export default function ContactPage() {
         {/* High-Resolution Scenic Backdrop */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=85&w=2400&auto=format&fit=crop"
+            src="/images/banner copy.webp"
             alt="Odisha Coastal Highway Operations"
             fill
             priority
@@ -565,7 +565,7 @@ export default function ContactPage() {
             <div className="card-skeuo rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:shadow-lg border border-[#D5DDD5] bg-white">
               <div className="relative h-40 w-full overflow-hidden border-b border-[#D6E0D6]">
                 <Image
-                  src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=85&w=900&auto=format&fit=crop"
+                  src="/images/Bhubaneswar Hub.webp"
                   alt="Bhubaneswar Airport & Central Operations Hub"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -601,7 +601,7 @@ export default function ContactPage() {
             <div className="card-skeuo rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:shadow-lg border border-[#D5DDD5] bg-white">
               <div className="relative h-40 w-full overflow-hidden border-b border-[#D6E0D6]">
                 <Image
-                  src="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=900&auto=format&fit=crop"
+                  src="/images/Puri Dham Cell.webp"
                   alt="Puri Jagannath Dham Support Cell"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -637,7 +637,7 @@ export default function ContactPage() {
             <div className="card-skeuo rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:shadow-lg border border-[#D5DDD5] bg-white">
               <div className="relative h-40 w-full overflow-hidden border-b border-[#D6E0D6]">
                 <Image
-                  src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=900&auto=format&fit=crop"
+                  src="/images/Corporate Fleet.webp"
                   alt="Corporate & Event Logistics Fleet"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"

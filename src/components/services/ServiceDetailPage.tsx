@@ -111,7 +111,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
   title,
   subtitle,
   badge = "Bhubaneswar City & Airport Hub",
-  heroImage = "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop",
+  heroImage = "/images/banner copy 2.webp",
   cityBgImage,
   overview,
   whyUsPoints,
@@ -201,11 +201,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
   const activeCityBg =
     cityBgImage ||
     (bookingCategoryKey === "bhubaneswar" || title.toLowerCase().includes("bhubaneswar")
-      ? "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop"
+      ? "/images/banner copy 2.webp"
       : bookingCategoryKey === "puri" || title.toLowerCase().includes("puri")
-      ? "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1920&auto=format&fit=crop"
+      ? "/images/banner copy 4.webp"
       : bookingCategoryKey === "kataka" || title.toLowerCase().includes("kataka") || title.toLowerCase().includes("cuttack")
-      ? "/images/cuttack-riverfront-cab.jpg"
+      ? "/images/banner (1).webp"
       : heroImage);
 
   // FAQ accordion state

@@ -14,20 +14,23 @@ export default function OutstationCabsPage() {
       subtitle="Comfortable intercity travel across Odisha with experienced highway drivers"
       tagline="Travel across Odisha's cultural corridors in absolute peace"
       badge="Intercity & One-Way"
-      heroImage="https://images.unsplash.com/photo-1775050416787-fe3179f0679e?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/banner copy 7.webp"
       overview="Whether visiting holy shrines in Puri, exploring the architectural marvel at Konark, or cruising along Chilika Lake, our outstation cabs provide unmatched reliability. Travel at your own pace with clean air-conditioned vehicles and drivers who know every highway bypass and authentic dhaba stop."
       whyUsPoints={[
         {
           title: "Seasoned Highway Drivers",
           desc: "Our outstation drivers have over 5+ years of highway experience across NH-16, NH-316, and coastal state expressways with clean safety records.",
+          image: "/images/Seasoned Highway Drivers.webp",
         },
         {
           title: "Clear Kilometre & Toll Transparency",
           desc: "No hidden charges. Clear fixed route tariffs, upfront driver batta disclosure, and exact toll calculation so you are never surprised at journey's end.",
+          image: "/images/Clear Kilometre & Toll Transparency.webp",
         },
         {
           title: "Flexible Sightseeing Halts",
           desc: "Take leisurely breaks for fresh tender coconut water, roadside tea, temple blessings, or photo stops along the scenic Marine Drive without rushed meters.",
+          image: "/images/Flexible Sightseeing Halts.webp",
         },
       ]}
       routeFares={[

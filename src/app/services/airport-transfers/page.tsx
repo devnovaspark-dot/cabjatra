@@ -14,20 +14,23 @@ export default function AirportTransfersPage() {
       subtitle="Punctual, stress-free airport connections with flight tracking & terminal meet"
       tagline="Never miss a flight or wait anxiously at arrivals"
       badge="BBI Airport Special"
-      heroImage="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/banner copy 3.webp"
       overview="Biju Patnaik International Airport (BBI) handles hundreds of daily travelers visiting Odisha's capital, IT hubs, and sacred coastal cities. CABJATRA provides seamless pre-booked airport transfers with flight arrival monitoring, complimentary waiting buffers for baggage claim, and zero midnight surge multipliers."
       whyUsPoints={[
         {
           title: "Flight Delay Tracking",
           desc: "We track your flight number in real-time. If your incoming flight is delayed or rescheduled, your driver's arrival time is automatically adjusted at no extra waiting penalty.",
+          image: "/images/Flight Delay Tracking.webp",
         },
         {
           title: "Zero Surge at Odd Hours",
           desc: "Whether landing at 11:30 PM or departing at 04:00 AM, our pre-booked tariff remains completely transparent with zero last-minute surge multiplier gouging.",
+          image: "/images/Zero Surge at Odd Hours.webp",
         },
         {
           title: "Doorstep Luggage Assistance",
           desc: "Our polite drivers meet you outside the arrival gate with your name placard and assist with loading and unloading heavy suitcases.",
+          image: "/images/Doorstep Luggage Assistance.webp",
         },
       ]}
       routeFares={[

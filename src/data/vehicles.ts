@@ -25,7 +25,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     passengers: 4,
     luggage: 2,
     ac: true,
-    image: "/images/fleet/hatchback.webp",
+    image: "/images/hatchback.webp",
     indicativeBaseFare: "Commercial Permit • AC Guaranteed",
     availableForHourly: true,
     features: [
@@ -46,7 +46,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     passengers: 4,
     luggage: 3,
     ac: true,
-    image: "/images/fleet/sedan.webp",
+    image: "/images/sedan.webp",
     indicativeBaseFare: "Verified Driver • Dual-Zone AC",
     availableForHourly: true,
     features: [
@@ -67,7 +67,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     passengers: 6,
     luggage: 3,
     ac: true,
-    image: "/images/fleet/suv.webp",
+    image: "/images/SUV.webp",
     indicativeBaseFare: "High Ground Clearance • Rugged AC",
     availableForHourly: true,
     features: [
@@ -88,7 +88,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     passengers: 7,
     luggage: 4,
     ac: true,
-    image: "/images/fleet/large-car.webp",
+    image: "/images/largecar.webp",
     indicativeBaseFare: "Innova Crysta Class • Captain Seats",
     availableForHourly: true,
     features: [
@@ -109,7 +109,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     passengers: 17,
     luggage: 10,
     ac: true,
-    image: "/images/fleet/mini-bus.webp",
+    image: "/images/minibus.webp",
     indicativeBaseFare: "Push-back Seats • Group Travel",
     availableForHourly: false,
     features: [

@@ -14,20 +14,23 @@ export default function HourlyRentalsPage() {
       subtitle="Dedicated car and driver at your service for city meetings, errands, and temple tours"
       tagline="Move around town with zero waiting anxiety"
       badge="Flexible Packages"
-      heroImage="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200&auto=format&fit=crop"
+      heroImage="/images/banner copy 5.webp"
       overview="Need to attend multiple meetings across Patia, Saheed Nagar, and Secretariat? Or taking your family for a full-day temple tour of Lingaraj, Mukteshwar, and Khandagiri caves? Keep a private CABJATRA driver and comfortable vehicle on standby for your entire schedule."
       whyUsPoints={[
         {
           title: "Zero Repeated Re-Bookings",
           desc: "Never wait in the heat trying to find a new ride between stops. Your car and driver wait patiently at your destination until you are ready.",
+          image: "/images/Zero Repeated Re-Bookings.webp",
         },
         {
           title: "Multi-Stop Convenience",
           desc: "Make as many intermediate stops as your errands require. Safe luggage storage inside the vehicle while you shop or attend conferences.",
+          image: "/images/Multi-Stop Convenience.webp",
         },
         {
           title: "Economical Packaged Pricing",
           desc: "Choose from 4 Hrs / 40 Km, 8 Hrs / 80 Km, or 12 Hrs / 120 Km slabs with clear overtime / excess km rates disclosed upfront.",
+          image: "/images/Economical Packaged Pricing.webp",
         },
       ]}
       routeFares={[

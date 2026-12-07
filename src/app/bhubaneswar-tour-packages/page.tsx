@@ -7,35 +7,35 @@ export default function BhubaneswarTourPackagesPage() {
       title: "Lingaraj Temple & Bindusagar Sacred Lake",
       desc: "The monumental 11th-century shrine dedicated to Lord Harihara, showcasing quintessential Kalinga stone architecture, intricate carvings, and the sacred Bindusagar lake.",
       tag: "11th-Century Landmark",
-      image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=85&w=900&auto=format&fit=crop",
+      image: "/images/lingaraj temple.webp",
       keyAttractions: ["Lingaraj Main Temple", "Bindusagar Lake", "Ananta Vasudeva", "Old Town Heritage Lanes"],
     },
     {
       title: "Mukteswar & Parasurameswara Temples",
       desc: "Widely regarded as the 'Gem of Odisha Architecture', renowned for its arched torana gateway, miniature sculptures, and 7th-century shrines.",
       tag: "Gem of Odishan Art",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/mukteswar temple.webp",
       keyAttractions: ["Carved Torana Gateway", "Marichi Kunda", "Parasurameswara Shrine", "Shashthi Devi Sculptures"],
     },
     {
       title: "Dhauli Shanti Stupa & Daya River",
       desc: "The gleaming white Buddhist Peace Pagoda situated on Dhauli hill overlooking the Daya River, where Emperor Ashoka embraced non-violence after the Kalinga War.",
       tag: "Buddhist Peace Pagoda",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/santi stupa.webp",
       keyAttractions: ["White Stupa & Buddha Relics", "Ashokan Rock Edicts", "Daya River Panoramic View", "Peace Garden"],
     },
     {
       title: "Udayagiri & Khandagiri Jain Caves",
       desc: "Ancient rock-cut caves dating back to the 2nd century BCE (King Kharavela reign) featuring Rani Gumpha, Hathi Gumpha inscriptions, and panoramic city hill views.",
       tag: "Ancient Rock-Cut Caves",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/khandagiri udaygiri.webp",
       keyAttractions: ["Rani Gumpha Double Storey", "Hathi Gumpha Brahmi Edict", "Tiger Cave", "Khandagiri Jain Shrines"],
     },
     {
       title: "Nandankanan Zoological Park & Safari",
       desc: "World-renowned zoo located in Chandaka forest, famous for White Tigers, lion safari, reptile park, and tranquil botanical garden around Kanjia lake.",
       tag: "White Tiger Safari",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=900&auto=format&fit=crop",
+      image: "/images/nandankanan.webp",
       keyAttractions: ["White Tiger Safari", "Lion Safari Bus", "Reptile & Nocturnal Park", "Kanjia Lake Toy Train"],
     },
     {
@@ -195,7 +195,7 @@ export default function BhubaneswarTourPackagesPage() {
       subtitle="Explore the Temple City of India with private commercial AC cabs, experienced chauffeurs, and flexible temple sightseeing"
       tagline="Curated Temple City circuits covering Lingaraj, Mukteswar, Dhauli Peace Pagoda & Khandagiri Caves"
       badge="Ekamra Kshetra & Temple City Heritage Trail"
-      heroImage="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/bhubaneswar banner.webp"
       overview="Discover Bhubaneswar, the ancient capital of Kalinga and the Temple City of India. Home to over 500 ancient sandstone shrines, Emperor Ashoka's rock edicts at Dhauli, and the rock-hewn Jain monastic caves of Udayagiri, Bhubaneswar offers an extraordinary journey into India's spiritual and architectural heritage. Travel effortlessly with CABJATRA's private commercial AC cabs, verified local chauffeurs, and flexible itineraries tailored to your family's pace."
       durationBadge="Half Day to Full Day • 100% Flexible"
       startingFromNote="From ₹1,199 • Instant Confirmation"

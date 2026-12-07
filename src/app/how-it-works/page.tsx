@@ -507,7 +507,7 @@ export default function HowItWorksPage() {
         {/* Scenic Coastal Highway Backdrop Photography */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1775050416787-fe3179f0679e?q=85&w=2400&auto=format&fit=crop"
+            src="/images/How it works.webp"
             alt="Puri-Konark Marine Drive Coastal Highway, Odisha"
             fill
             priority

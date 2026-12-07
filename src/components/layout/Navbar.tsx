@@ -300,8 +300,8 @@ export const Navbar: React.FC = () => {
                         <Image
                           src={
                             servicesTab === "cab"
-                              ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=600&auto=format&fit=crop"
-                              : "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=600&auto=format&fit=crop"
+                              ? "/images/Menu Sidebar Photo Card.webp"
+                              : "/images/konark card.webp"
                           }
                           alt={
                             servicesTab === "cab"
@@ -510,7 +510,7 @@ export const Navbar: React.FC = () => {
                               <div className="flex items-center gap-3 min-w-0">
                                 <div className="relative w-20 h-12 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
                                   <Image
-                                    src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=400&auto=format&fit=crop"
+                                    src="/images/Menu Tour Strip Thumbnail.webp"
                                     alt="Puri & Odisha Coastal Tour"
                                     fill
                                     sizes="80px"

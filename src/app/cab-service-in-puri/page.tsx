@@ -25,7 +25,7 @@ export default function CabServiceInPuriPage() {
       heroSubtitle="Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides"
       tagline="Pilgrimage-ready commercial fleet with courteous drivers who know every temple bypass"
       badge="Puri Dham & Coastal Circuit"
-      heroImage="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1920&auto=format&fit=crop"
+      heroImage="/images/banner copy 4.webp"
       heroPills={[
         "100% Commercial Yellow-Plate",
         "Zero-Surge Policy",
@@ -76,21 +76,21 @@ export default function CabServiceInPuriPage() {
         {
           title: "Temple Corridor & Parking Mastery",
           desc: "Our drivers do not park in police-designated zones near Singhadwara and the Grand Road (Bada Danda), avoiding pilgrim gridlock so your family can walk minimal distances.",
-          image: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=800&auto=format&fit=crop",
+          image: "/images/parking mastery.webp",
           tag: "Temple Corridor Pass",
           badge: "Minimal Walking",
         },
         {
           title: "Senior Citizen & Pilgrim Friendly",
           desc: "Spacious vehicles with easy boarding, enough boot space for sacred Mahaprasad earthen pots and luggage, and patient drivers who wait calmly during extended temple rituals.",
-          image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=800&auto=format&fit=crop",
+          image: "/images/senior citizen.webp",
           tag: "Senior Comfort Cabs",
           badge: "Mahaprasad Care",
         },
         {
           title: "Bespoke Marine Drive Coastal Halts",
           desc: "Love leisurely ocean drives from Puri to Konark through unhurried halts at Ramachandi Beach, Chandrabhaga Beach zero metered stress.",
-          image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=85&w=800&auto=format&fit=crop",
+          image: "/images/marine drive.webp",
           tag: "Marine Drive Highway",
           badge: "Flexible Halts",
         },

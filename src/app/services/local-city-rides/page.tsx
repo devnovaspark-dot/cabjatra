@@ -14,20 +14,23 @@ export default function LocalCityRidesPage() {
       subtitle="Dependable point-to-point urban transit without last-minute app cancellations"
       tagline="Guaranteed arrival when punctuality matters most"
       badge="Urban Mobility"
-      heroImage="https://images.unsplash.com/photo-1563720223185-11003d516935?q=85&w=1600&auto=format&fit=crop"
+      heroImage="/images/banner copy 6.webp"
       overview="Tired of hailing app cabs that accept your ride only to cancel 10 minutes later? CABJATRA brings scheduled certainty back to urban travel. Pre-book your early morning railway connections, medical appointments at AIIMS or Apollo, or evening family visits with a verified driver arriving at your doorstep on time."
       whyUsPoints={[
         {
           title: "Guaranteed Car Allocation",
           desc: "Once confirmed, your ride is assigned to an active vehicle in our local fleet. You won't face sudden driver refusals or demands for offline cash.",
+          image: "/images/Guaranteed Car Allocation.webp",
         },
         {
           title: "Spotless Sanitized Interiors",
           desc: "We enforce high cleanliness standards. Every car features fresh upholstery, functioning air-conditioning, and smoke-free interiors.",
+          image: "/images/Spotless Sanitized Interiors.webp",
         },
         {
           title: "Punctual Morning & Night Pickups",
           desc: "Catching an early 05:30 AM Vande Bharat Express or returning home from a late family dinner? Schedule with confidence.",
+          image: "/images/Punctual Morning & Night Pickups.webp",
         },
       ]}
       routeFares={[

@@ -7,42 +7,42 @@ export default function OdishaSightseeingTourPackagesPage() {
       title: "Puri & Konark Coastal Belt",
       desc: "Revered Jagannath Temple, Chandrabhaga Beach, and the colossal Sun Temple along the famous Marine Drive casuarina corridor.",
       tag: "Coastal Heritage",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/puri konark coastal belt.webp",
       keyAttractions: ["Jagannath Temple", "Konark Sun Temple", "Chandrabhaga Beach", "Marine Drive"],
     },
     {
       title: "Chilika Lake & Satapada Lagoon",
       desc: "Asia's largest brackish water lagoon featuring playful Irrawaddy dolphins, migratory birds, and tranquil motorboat cruises to Rajhans island.",
       tag: "Eco Wildlife Lagoon",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Chilika Lake & Satapada Lagoon.webp",
       keyAttractions: ["Irrawaddy Dolphins", "OTDC Cruise Pier", "Rajhans Island", "Sea-Mouth Sandbar"],
     },
     {
       title: "Ekamra Kshetra & Temple City",
       desc: "Over 500 ancient Kalinga temples in Bhubaneswar, including Lingaraj, Mukteswar, Rajarani, and the ancient Jain caves of Khandagiri.",
       tag: "Temple City Trail",
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Ekamra Kshetra & Temple City.webp",
       keyAttractions: ["Lingaraj Temple", "Mukteswar Temple", "Rajarani Temple", "Khandagiri Caves"],
     },
     {
       title: "Dhauli Shanti Stupa & Kalinga War",
       desc: "The historic white peace pagoda on Daya River hill, where Emperor Ashoka renounced warfare and embraced Buddhism after the Kalinga War.",
       tag: "Peace Pagoda",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Dhauli Shanti Stupa_.webp",
       keyAttractions: ["White Peace Pagoda", "Ashokan Rock Inscriptions", "Daya River Valley", "Light & Sound Show"],
     },
     {
       title: "Raghurajpur Heritage Craft Village",
       desc: "A living museum where master artisans practice ancient Pattachitra scroll painting, palm-leaf engraving, and wooden toy carving.",
       tag: "Heritage Craft Village",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Raghurajpur Heritage Craft Village.webp",
       keyAttractions: ["Pattachitra Scroll Art", "Palm-Leaf Carving", "Artisan Workshops", "Gotipua Dance Academy"],
     },
     {
       title: "Gopalpur-on-Sea & Tampara Lake",
       desc: "A serene colonial beach town in southern Odisha with virgin golden sands, quiet casuarina groves, and motorized watersports at Tampara Lake.",
       tag: "Southern Coastline",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Gopalpur-on-Sea & Tampara Lake.webp",
       keyAttractions: ["Gopalpur Light House", "Quiet Golden Sands", "Tampara Lake Boating", "Casuarina Groves"],
     },
   ];
@@ -196,7 +196,7 @@ export default function OdishaSightseeingTourPackagesPage() {
       subtitle="Discover Odisha's glorious temples, pristine coastal highways, and eco-wildlife lagoons by private AC cab"
       tagline="Curated private sightseeing itineraries with verified drivers and 100% commercial yellow-board fleet"
       badge="Comprehensive Odisha Sightseeing &bull; All Key Corridors"
-      heroImage="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop"
+      heroImage="/images/banner copy 9.webp"
       overview="Experience the rich soul of Odisha with our curated sightseeing cab packages. From the soaring spire of the Puri Jagannath Temple and the UNESCO World Heritage Sun Temple at Konark, to the tranquil waters of Chilika Lake and the ancient caves of Bhubaneswar, travel in total comfort with a private air-conditioned vehicle, verified local driver, and flexible sightseeing stops designed around your family."
       durationBadge="1 to 5 Days • 100% Flexible"
       startingFromNote="Transparent Day Tariffs • Instant Confirmation"

@@ -7,42 +7,42 @@ export default function PuriTourPackagesPage() {
       title: "Sri Jagannath Temple & Bada Danda",
       desc: "One of India's revered Char Dham pilgrimages. Behold the 12th-century Kalinga temple spire, Nilachakra flag ritual, and taste authentic Anand Bazaar Mahaprasad.",
       tag: "Char Dham Sacred Shrine",
-      image: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=900&auto=format&fit=crop",
+      image: "/images/jagannath temple.webp",
       keyAttractions: ["Lord Jagannath Sanctum", "Singhadwara Lion Gate", "Anand Bazaar Mahaprasad", "Patitapavana Shrine"],
     },
     {
       title: "Puri Golden Beach (Blue Flag Certified)",
       desc: "Asia's premier eco-friendly certified beach, famous for pristine golden sands, clean bathing zones, lifeguards, and vibrant evening sea food and shell markets.",
       tag: "Blue Flag Certified Beach",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/golden beach.webp",
       keyAttractions: ["Clean Golden Sands", "Sunrise & Sunset Promenade", "Swargadwar Beach Market", "Camel & Horse Rides"],
     },
     {
       title: "Gundicha Temple & Narendra Sacred Lake",
       desc: "The sacred Garden House of Lord Jagannath during the annual Ratha Yatra festival, alongside Narendra Sarovar where the Chandan Yatra boat festival takes place.",
       tag: "Ratha Yatra Garden Palace",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/gundicha temple.webp",
       keyAttractions: ["Gundicha Temple Gardens", "Narendra Lake Chandan Mandapa", "Holy Water Sprinkling", "Quiet Shrines"],
     },
     {
       title: "Raghurajpur Heritage Craft Village",
       desc: "World-famous heritage artisan village where every household preserves ancient Pattachitra scroll paintings, palm-leaf engravings, and traditional Gotipua dance.",
       tag: "UNESCO Craft Heritage",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=900&auto=format&fit=crop",
+      image: "/images/raghurajpur copy.webp",
       keyAttractions: ["Pattachitra Scroll Painting", "Palm Leaf Engraving", "Tussar Silk Painting", "Gotipua Dance Academy"],
     },
     {
       title: "Puri – Konark Marine Drive Highway",
       desc: "A breathtaking 35 km coastal expressway bordered by the Bay of Bengal on one side and whispering casuarina pine forests on the other.",
       tag: "Scenic Coastal Highway",
-      image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=85&w=900&auto=format&fit=crop",
+      image: "/images/puri konark marine drive.webp",
       keyAttractions: ["Ramachandi River Confluence", "Casuarina Pine Groves", "Tender Coconut Shacks", "Chandrabhaga Beach"],
     },
     {
       title: "Lokanath Temple & Alarnath Shrine",
       desc: "Revered Shiva shrine at Lokanath where the Shivalinga remains submerged under natural spring water, and Brahmagiri Alarnath temple visited during Anavasara.",
       tag: "Ancient Spiritual Sites",
-      image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=85&w=900&auto=format&fit=crop",
+      image: "/images/loknath temple copy.webp",
       keyAttractions: ["Submerged Shivalinga", "Sacred Spring", "Brahmagiri Alarnath Temple", "Kheer Bhog Offering"],
     },
   ];
@@ -195,7 +195,7 @@ export default function PuriTourPackagesPage() {
       subtitle="Experience holy Jagannath Dham, Blue Flag Golden Beach, and scenic Marine Drive coastal drives by private AC cab"
       tagline="Curated sacred pilgrimage and coastal sightseeing tours with verified local chauffeurs"
       badge="Puri Jagannath Dham & Coastal Marine Drive Trail"
-      heroImage="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1920&auto=format&fit=crop"
+      heroImage="/images/puri banner.webp"
       overview="Visit the sacred abode of Mahaprabhu Jagannath with total peace of mind. As one of India's revered Char Dham pilgrimages, Puri is blessed with ancient spiritual energy, the vibrant Grand Road, the pristine Blue Flag Golden Beach, and the breathtaking coastal expressway to Konark. CABJATRA delivers 100% yellow-board commercial AC cabs, verified drivers who know every temple corridor bypass, and safe custody of your belongings during darshan."
       durationBadge="1 to 3 Days • 100% Flexible"
       startingFromNote="From ₹1,450 • Guaranteed Fixed Tariffs"

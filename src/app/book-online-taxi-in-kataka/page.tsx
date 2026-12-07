@@ -21,27 +21,27 @@ export default function BookOnlineTaxiInKatakaPage() {
       subtitle="High Court legal appointments, SCB Medical transit, and Twin-City NH-16 express rides"
       tagline="Punctual corporate mobility, healthcare transfers, and legal transit connecting Kataka & Bhubaneswar"
       badge="Kataka Silver City & Twin-City NH-16"
-      heroImage="/images/cuttack-riverfront-cab.jpg"
+      heroImage="/images/banner (1).webp"
       overview="Experience reliable online taxi booking across Kataka Silver City. CABJATRA offers dedicated point-to-point and hourly cabs connecting CDA Sectors, Badambadi Bus Stand, Kataka Railway Station, Orissa High Court, Ravenshaw University, and SCB Medical College. Avoid generic ride-hailing drivers who cancel at the last minute — our dispatch desk ensures your car arrives exactly when you need it."
       whyUsPoints={[
         {
           title: "Twin-City NH-16 Highway Express",
           desc: "Seamless 40-minute direct transit between Kataka (CDA / Badambadi) and Bhubaneswar (Patia / Master Canteen / BBI Airport) via the smooth NH-16 corridor.",
-          image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=85&w=800&auto=format&fit=crop",
+          image: "/images/nh16.webp",
           tag: "NH-16 Express Corridor",
           badge: "✓ 40-Min Twin Transit",
         },
         {
           title: "High Court & Medical Priority Dispatch",
           desc: "Never miss crucial morning court call-overs or OPD appointments. We assign verified drivers who know Kataka's ring roads and bypasses inside out.",
-          image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=85&w=800&auto=format&fit=crop",
+          image: "/images/highcourt.webp",
           tag: "Legal & Healthcare Priority",
           badge: "✓ On-Time Arrival",
         },
         {
           title: "Zero Cancellation Guarantee",
           desc: "Unlike app-based aggregators with frequent driver cancellations, every CABJATRA reservation is confirmed by our operations team and dispatched with absolute certainty.",
-          image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=800&auto=format&fit=crop",
+          image: "/images/no canvellation.webp",
           tag: "Dispatch Assurance",
           badge: "✓ 0% App Cancellation",
         },

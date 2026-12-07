@@ -134,7 +134,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Ground mobility engineered for visiting delegations, leadership conclaves, and institutional guests across Bhubaneswar Infocity and KIIT conventions. Features uniform protocol, pristine sedans, Crystas, and centralized monthly GST invoicing.",
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=85&w=1200&auto=format&fit=crop",
+      "/images/corporate_fleet card.webp",
     icon: Briefcase,
     badge: "Enterprise Mobility",
     perks: [

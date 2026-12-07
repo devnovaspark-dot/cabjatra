@@ -40,7 +40,7 @@ export const PopularJourneysSection: React.FC = () => {
             {/* Background Image with Rich Dramatic Contrast Overlay */}
             <div className="absolute inset-0 z-0">
               <Image
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=1200&auto=format&fit=crop"
+                src="/images/Bhubaneswar ⇄ Puri card.webp"
                 alt="Bhubaneswar to Puri Golden Beach Highway"
                 fill
                 priority
@@ -111,7 +111,7 @@ export const PopularJourneysSection: React.FC = () => {
           <div className="lg:col-span-5 card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-[#D5DDD5] shadow-card bg-white">
             <div className="relative h-36 sm:h-52 w-full overflow-hidden border-b border-[#D6E0D6]">
               <Image
-                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=85&w=900&auto=format&fit=crop"
+                src="/images/Bhubaneswar Airport Transfers.webp"
                 alt="Bhubaneswar BBI Airport Transfers"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -157,7 +157,7 @@ export const PopularJourneysSection: React.FC = () => {
           <div className="lg:col-span-6 card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-[#D5DDD5] shadow-card bg-white">
             <div className="relative h-36 sm:h-52 w-full overflow-hidden border-b border-[#D6E0D6]">
               <Image
-                src="https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop"
+                src="/images/Konark Sun Temple.webp"
                 alt="Majestic Konark Sun Temple stone architecture and carvings"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -202,7 +202,7 @@ export const PopularJourneysSection: React.FC = () => {
           <div className="lg:col-span-6 card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-[#D5DDD5] shadow-card bg-white">
             <div className="relative h-36 sm:h-52 w-full overflow-hidden border-b border-[#D6E0D6]">
               <Image
-                src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=900&auto=format&fit=crop"
+                src="/images/Bhubaneswar ⇄ Kataka Express.webp"
                 alt="Highway transit between Bhubaneswar and Kataka"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
