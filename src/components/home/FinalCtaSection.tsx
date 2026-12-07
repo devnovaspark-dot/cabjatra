@@ -23,7 +23,7 @@ export const FinalCtaSection: React.FC = () => {
           {/* Subtle Ambient Background Photography */}
           <div className="absolute inset-0 z-0 opacity-30 mix-blend-luminosity pointer-events-none">
             <Image
-              src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1600&auto=format&fit=crop"
+              src="/images/marine drive highway.webp"
               alt="Scenic coastal highway in Odisha"
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-1000"

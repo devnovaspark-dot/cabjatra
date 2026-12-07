@@ -139,7 +139,7 @@ function TourBookingContent() {
       <div className="relative overflow-hidden pt-32 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=1920&auto=format&fit=crop"
+            src="/images/banner copy 9.webp"
             alt="Happy traveler enjoying an Odisha cab tour"
             fill
             priority

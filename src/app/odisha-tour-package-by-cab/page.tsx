@@ -10,42 +10,42 @@ export default function OdishaTourPackageByCabPage() {
       title: "Bhubaneswar – The Temple City",
       desc: "In Bhubaneswar Odishas capital city you can explore temples, architectural landmarks, museums and cultural attractions. Bhubaneswar is a starting point for Odisha sightseeing tours.",
       tag: "Capital & Temple City",
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Ekamra Kshetra & Temple City.webp",
       keyAttractions: ["Lingaraj Temple", "Mukteswar Temple", "Dhauli Shanti Stupa", "Khandagiri Caves"],
     },
     {
       title: "Puri – The Spiritual Destination",
       desc: "Visit the Jagannath Temple walk through the vibrant streets of Puri and enjoy the beautiful coastline. Puri is a destination for family holidays and pilgrimage tours.",
       tag: "Jagannath Dham & Beach",
-      image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=900&auto=format&fit=crop",
+      image: "/images/jagannath temple.webp",
       keyAttractions: ["Lord Jagannath Temple", "Puri Golden Beach", "Gundicha Temple", "Raghurajpur Village"],
     },
     {
       title: "Konark – Heritage & Architecture",
       desc: "Discover the Sun Temple of Konark a UNESCO World Heritage Site known for its magnificent stone architecture, sculptures and historical significance.",
       tag: "UNESCO World Heritage",
-      image: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=900&auto=format&fit=crop",
+      image: "/images/konark suntemple.webp",
       keyAttractions: ["Konark Sun Temple", "Chandrabhaga Beach", "Puri-Konark Marine Drive", "ASI Museum"],
     },
     {
       title: "Chilika Lake – Nature & Scenic Beauty",
       desc: "Experience the beauty of Chilika Lake enjoy scenic surroundings visit popular lake destinations and explore the regions birdlife and boating experiences where available.",
       tag: "Asia's Largest Lagoon",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Chilika Lake & Satapada Lagoon.webp",
       keyAttractions: ["Satapada Boat Jetty", "Irrawaddy Dolphins", "Rajhans Island", "Scenic Lagoon Cruise"],
     },
     {
       title: "Dhauli – History & Peace",
       desc: "Explore Dhauli Shanti Stupa and the historic region associated with the Kalinga War and Emperor Ashoka.",
       tag: "Peace Pagoda & Kalinga War",
-      image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Dhauli Shanti Stupa_.webp",
       keyAttractions: ["Dhauli White Stupa", "Ashokan Rock Edicts", "Daya River Viewpoint", "Light & Sound Show"],
     },
     {
       title: "Satapada – Dolphin & Lake Experience",
       desc: "Explore the Satapada region of Chilika, known for its lake views and dolphin-watching opportunities, subject, to local conditions.",
       tag: "Irrawaddy Dolphin Sanctuary",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Raghurajpur Heritage Craft Village.webp",
       keyAttractions: ["Dolphin Point", "OTDC Cruise Pier", "Crab & Prawn Stalls", "Chilika Sea Mouth"],
     },
   ];
@@ -254,7 +254,7 @@ Plan your Odisha tour today and make your next road trip memorable.`;
       subtitle="Explore the beauty, culture, temples, beaches and heritage of Odisha with an Odisha Tour Package offered by Cab from Cabjatra. Travel at your pace with a private cab, experienced driver and flexible sightseeing options. These options cover Bhubaneswar, Puri, Konark, Chilika and popular destinations. Whether you are planning a family vacation, a temple visit, a weekend getaway or a multi‑day Odisha road trip enjoy a hassle‑free journey, with travel itineraries designed around your preferences."
       tagline="Travel at your pace with a private cab, experienced driver and flexible sightseeing options"
       badge="Golden Triangle &bull; 6 Destinations &bull; 100% Commercial Fleet"
-      heroImage="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop"
+      heroImage="/images/banner copy 9.webp"
       overview="Explore the beauty, culture, temples, beaches and heritage of Odisha with an Odisha Tour Package offered by Cab from Cabjatra. Travel at your pace with a private cab, experienced driver and flexible sightseeing options. These options cover Bhubaneswar, Puri, Konark, Chilika and popular destinations. Whether you are planning a family vacation, a temple visit, a weekend getaway or a multi-day Odisha road trip enjoy a hassle-free journey, with travel itineraries designed around your preferences."
       durationBadge="3 to 5 Days • 100% Flexible"
       startingFromNote="Transparent Tariff • Instant Confirmation"

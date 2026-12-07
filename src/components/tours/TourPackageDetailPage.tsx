@@ -32,6 +32,7 @@ import {
   HelpCircle,
   ThumbsUp,
   ShieldAlert,
+  User,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { TESTIMONIALS_DATA } from "@/data/testimonials";
@@ -192,12 +193,12 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
     cityBgImage ||
     heroImage ||
     (bookingTourSlug === "temple" || title.toLowerCase().includes("bhubaneswar")
-      ? "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop"
+      ? "/images/bhubaneswar banner.webp"
       : bookingTourSlug === "puri" || title.toLowerCase().includes("puri")
-      ? "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=1920&auto=format&fit=crop"
+      ? "/images/puri banner.webp"
       : bookingTourSlug === "konark" || title.toLowerCase().includes("konark")
-      ? "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=1920&auto=format&fit=crop"
-      : "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=85&w=1920&auto=format&fit=crop");
+      ? "/images/banner copy 8.webp"
+      : "/images/bhubaneswar banner.webp");
 
   // Route tags helper for packages
   const getPackageRoute = (pkgTitle: string) => {
@@ -1311,7 +1312,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
               <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-[0_10px_35px_rgba(0,11,59,0.06)] hover:shadow-[0_25px_50px_rgba(0,11,59,0.14)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group">
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#000B3B]">
                   <Image
-                    src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=85&w=800&auto=format&fit=crop"
+                    src="/images/Seasoned Highway Drivers.webp"
                     alt="Flexible Road Travel"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -1352,7 +1353,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
               <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-[0_10px_35px_rgba(0,11,59,0.06)] hover:shadow-[0_25px_50px_rgba(0,11,59,0.14)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group">
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#000B3B]">
                   <Image
-                    src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=800&auto=format&fit=crop"
+                    src="/images/sedan.webp"
                     alt="Dedicated Commercial Fleet"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -1394,7 +1395,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
               <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-[0_10px_35px_rgba(0,11,59,0.06)] hover:shadow-[0_25px_50px_rgba(0,11,59,0.14)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group">
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#000B3B]">
                   <Image
-                    src="https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=85&w=800&auto=format&fit=crop"
+                    src="/images/singhadwara.webp"
                     alt="Senior & Family First"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -1535,7 +1536,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
               <span>Verified Tour Experiences</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
-              Trusted by 12,000+ Travelers in Odisha
+              What Our Travelers Say
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] mt-2 max-w-2xl mx-auto">
               Read how fellow families, pilgrim groups, and tourists experienced our curated cab tour packages.
@@ -1587,14 +1588,8 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                 {/* Customer Profile Row with Real Avatar Image */}
                 <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#FEC401]/70 shadow-md shrink-0 bg-[#000B3B]">
-                      <Image
-                        src={t.avatarUrl}
-                        alt={t.name}
-                        fill
-                        sizes="48px"
-                        className="object-cover group-hover:scale-108 transition-transform duration-500"
-                      />
+                    <div className="w-12 h-12 rounded-2xl border-2 border-[#FEC401]/70 shadow-md shrink-0 bg-[#000B3B] flex items-center justify-center">
+                      <User className="w-6 h-6 text-[#FEC401]" />
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] truncate font-display">
@@ -1629,7 +1624,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
               </div>
               <div>
                 <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                  4.9 / 5.0 Average Rating across 12,000+ Completed Trips
+                  Verified Pre-Booked Cab & Tour Feedback
                 </p>
                 <p className="text-[11px] text-[#64748B]">
                   100% Yellow-Board Commercial Fleet • Dedicated Sightseeing Drivers • Flexible Halts

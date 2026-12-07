@@ -1,30 +1,27 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import {
   Quote,
   MapPin,
-  Sparkles,
   Star,
   CheckCircle2,
   ShieldCheck,
   Car,
   UserCheck,
+  User,
   Check,
 } from "lucide-react";
 
 interface TestimonialItem {
   id: string;
   author: string;
-  avatar: string;
   travelerType: string;
   location: string;
   route: string;
   driverMention: string;
   driverExp: string;
   vehicle: string;
-  fleetId: string;
   feedback: string;
   date: string;
 }
@@ -32,51 +29,42 @@ interface TestimonialItem {
 const EXPERIENCES: TestimonialItem[] = [
   {
     id: "exp-1",
-    author: "Debabrata & Sunita Ghosh",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=250&auto=format&fit=crop",
-    travelerType: "Family Pilgrimage with Senior Parents",
+    author: "Subham & Rita Mohanty",
+    travelerType: "Family Pilgrimage",
     location: "Kolkata, West Bengal",
-    route: "BBI Airport ➔ Puri Jagannath Dham ➔ Konark Marine Drive",
-    driverMention: "Driver Subash Chandra",
-    driverExp: "9+ Yrs Odisha Highway",
-    vehicle: "Toyota Innova Crysta (7-Seater AC)",
-    fleetId: "Fleet: CJ-084",
+    route: "BBI Airport → Puri Jagannath Temple → Konark",
+    driverMention: "Driver Subash",
+    driverExp: "Puri-Konark Route",
+    vehicle: "Toyota Innova Crysta (AC)",
     feedback:
-      "Traveling with my 74-year-old mother required extremely patient highway driving and reliable AC. Subash met us right at BBI arrivals with a name placard, helped with wheelchairs at Puri temple gates, and guarded our luggage securely during the 3-hour darshan. Worth every rupee of the advance deposit.",
-    date: "Travel Date: Nov 2026",
+      "Booked a 3-day cab for my parents' Puri darshan and Konark trip. Subash arrived before time at BBI arrivals, drove calmly along Marine Drive, and dropped us as close as permitted to the temple gate so my mother didn't have to walk far.",
+    date: "Nov 2026",
   },
   {
     id: "exp-2",
-    author: "Vikramaditya Rao",
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=250&auto=format&fit=crop",
-    travelerType: "Corporate Business Traveler",
+    author: "Karthik Nair",
+    travelerType: "Business Travel",
     location: "Bengaluru, Karnataka",
-    route: "BBI Airport Radar ➔ Patia Infocity Tech Park",
-    driverMention: "Driver Rakesh Mohapatra",
-    driverExp: "7+ Yrs Airport Radar Desk",
-    vehicle: "Executive Prime Sedan (Dual-Zone AC)",
-    fleetId: "Fleet: CJ-021",
+    route: "BBI Airport → Patia Infocity",
+    driverMention: "Driver Rakesh",
+    driverExp: "Airport Pickup",
+    vehicle: "Sedan (AC)",
     feedback:
-      "My IndiGo flight was delayed by 45 minutes past midnight. Unlike generic ride apps where 3 drivers canceled on me last month, CabJatra's team tracked my flight arrival, and Rakesh was waiting at Gate 1 with AC already running. Clean car, phone charger provided, and prompt GST invoice emailed next morning.",
-    date: "Travel Date: Nov 2026",
+      "My evening flight was delayed by 45 minutes. Unlike app cabs that cancel late at night, the driver tracked the flight and waited outside the gate. Clean car, straightforward fare, and GST bill arrived the next morning.",
+    date: "Oct 2026",
   },
   {
     id: "exp-3",
-    author: "Ananya Deshmukh & Family",
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=250&auto=format&fit=crop",
-    travelerType: "Nature & Coastal Eco-Safari",
-    location: "Mumbai, Maharashtra",
-    route: "Bhubaneswar ➔ Satapada Chilika Dolphin Lagoon",
-    driverMention: "Driver Manoj Kumar",
-    driverExp: "11+ Yrs Coastal Corridors",
-    vehicle: "Premium Highway SUV (Innova Crysta)",
-    fleetId: "Fleet: CJ-067",
+    author: "Pravat Kumar Panda",
+    travelerType: "Family Day Trip",
+    location: "Bhubaneswar, Odisha",
+    route: "Bhubaneswar → Satapada Chilika Lake",
+    driverMention: "Driver Manoj",
+    driverExp: "Chilika Highway",
+    vehicle: "SUV (AC)",
     feedback:
-      "We booked the full-day Chilika package. Manoj knew the highway road conditions intimately, guided us to the official OTDC dolphin boat counter in Satapada, and recommended authentic local fresh seafood stalls on the drive back to Bhubaneswar. Flawless hospitality throughout our holiday.",
-    date: "Travel Date: Oct 2026",
+      "Took a full-day cab to Satapada with family. No surprises on pricing—fuel and route charges were clear before the trip started. Manoj knew the highway well and waited comfortably while we did the boat ride.",
+    date: "Oct 2026",
   },
 ];
 
@@ -92,17 +80,17 @@ export const TestimonialsSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 border-b border-[#E2E8E2]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider mb-2.5 border border-[#B6D6D2] shadow-xs">
-              <span>Verified Passenger Logs &bull; 100% Commercial Fleet</span>
+              <span>Guest Reviews &bull; Pre-Booked Odisha Cabs</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
-              Real Traveler Experiences
+              What Our Travelers Say
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
-              Authentic feedback from families, solo pilgrims, and corporate executives who depend on our pre-booked cab service across Odisha.
+              Feedback from families, pilgrims, and business travelers who booked cabs with us across Odisha.
             </p>
           </div>
 
-          {/* Aggregate Rating Plaque */}
+          {/* Verified Booking Badge */}
           <div className="flex items-center gap-3 self-start lg:self-auto bg-white px-4 py-2.5 rounded-2xl border border-[#D5DDD5] shadow-xs">
             <div className="flex text-[#FEC401]">
               {[...Array(5)].map((_, i) => (
@@ -111,10 +99,10 @@ export const TestimonialsSection: React.FC = () => {
             </div>
             <div className="border-l border-[#E5ECE5] pl-3">
               <span className="text-xs font-black text-[#0F172A] block leading-none">
-                4.9 / 5.0
+                Verified Trips
               </span>
               <span className="text-[10px] text-[#667575] font-semibold">
-                14,200+ Journeys Across Odisha
+                Commercial Yellow-Plate Fleet
               </span>
             </div>
           </div>
@@ -186,23 +174,15 @@ export const TestimonialsSection: React.FC = () => {
                       <Car className="w-3.5 h-3.5 text-[#02146B] shrink-0" />
                       <span>{exp.vehicle}</span>
                     </div>
-                    <span className="text-[9.5px] sm:text-[10px] text-[#10B981] font-bold">
-                      {exp.fleetId}
-                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* Author Profile Footer - Clean, NO Truncation */}
+              {/* Author Profile Footer */}
               <div className="mt-4 sm:mt-5 pt-3 sm:pt-3.5 border-t border-[#E5ECE5] flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#FEC401] shadow-[0_2px_8px_rgba(217,165,43,0.35)] shrink-0">
-                    <Image
-                      src={exp.avatar}
-                      alt={exp.author}
-                      fill
-                      className="object-cover object-center"
-                    />
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#02146B] border-2 border-[#FEC401] shadow-[0_2px_8px_rgba(217,165,43,0.3)] flex items-center justify-center shrink-0">
+                    <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#FEC401]" />
                   </div>
                   <div>
                     <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-1 font-display">

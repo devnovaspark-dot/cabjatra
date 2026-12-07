@@ -42,7 +42,7 @@ export default function BhubaneswarTourPackagesPage() {
       title: "Ekamra Haat & Odisha State Museum",
       desc: "Rich cultural hub showcasing ancient palm-leaf manuscripts, tribal bronzes, and local handloom craft pavilions with live artisan stalls.",
       tag: "Culture & Handicrafts",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=900&auto=format&fit=crop",
+      image: "/images/Ekamra Kshetra & Temple City.webp",
       keyAttractions: ["Palm-Leaf Manuscript Gallery", "Tribal Craft Stalls", "Odisha Handloom Silk", "Traditional Odia Food"],
     },
   ];

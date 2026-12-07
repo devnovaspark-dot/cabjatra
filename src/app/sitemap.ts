@@ -52,12 +52,13 @@ const SITEMAP_ROUTES: SitemapRouteConfig[] = [
   },
 
   // Tier 3 — Mobility Verticals & Service Hubs
-  {
-    path: "/services",
-    lastModified: SERVICES_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  },
+  // Temporarily disabled /services hub page:
+  // {
+  //   path: "/services",
+  //   lastModified: SERVICES_UPDATED,
+  //   changeFrequency: "weekly",
+  //   priority: 0.9,
+  // },
   {
     path: "/services/airport-transfers",
     lastModified: SERVICES_UPDATED,

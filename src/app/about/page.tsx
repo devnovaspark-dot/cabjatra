@@ -192,10 +192,10 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 max-w-3xl mx-auto">
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-center shadow-lg hover:border-[#FEC401]/50 transition-all">
               <span className="block text-2xl sm:text-3xl font-black font-display text-[#FEC401]">
-                14,200+
+                24/7
               </span>
               <span className="text-[11px] sm:text-xs text-white/85 font-medium block mt-0.5">
-                Journeys Dispatched
+                Live Dispatch Desk
               </span>
             </div>
 
@@ -491,7 +491,7 @@ export default function AboutPage() {
                     <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
                     Contractual Departure Protection
                   </span>
-                  <span className="text-[#D97706] font-bold">14,200+ Dispatched</span>
+                  <span className="text-[#D97706] font-bold">Pre-Booked Guarantee</span>
                 </div>
               </div>
             </div>

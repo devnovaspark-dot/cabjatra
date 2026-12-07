@@ -21,8 +21,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "The Sacred Abode of Lord Jagannath",
     distanceFromBhubaneswar: "60 km",
     driveTime: "1 hr 20 min via NH 316",
-    heroImage: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1706790574525-d218c4c52b5c?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/jagannath temple.webp",
+    thumbnail: "/images/jagannath temple.webp",
     tag: "Spiritual & Coastal",
     overview: "Puri is one of the four revered Char Dham pilgrimage sites, blessed with the ancient Sri Jagannath Temple, the pristine Golden Beach (Blue Flag certified), and vibrant culinary traditions.",
     keyAttractions: [
@@ -81,8 +81,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "Peace Pagoda & Applique Heritage",
     distanceFromBhubaneswar: "12 km (Dhauli) / 20 km (Pipili)",
     driveTime: "25 to 40 min",
-    heroImage: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/Kataka.webp",
+    thumbnail: "/images/Kataka.webp",
     tag: "Buddhist History",
     overview: "Perched atop Dhauli Hills alongside the Daya River, where Emperor Ashoka renounced warfare for Dharma. Close by lies Pipili, the world-famous bazaar of colorful hand-stitched applique crafts.",
     keyAttractions: [
@@ -101,8 +101,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "The Temple City of 1,000 Shrines",
     distanceFromBhubaneswar: "City Center",
     driveTime: "Local city transit",
-    heroImage: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/Bhubaneswar.webp",
+    thumbnail: "/images/Bhubaneswar.webp",
     tag: "Heritage & Modern Hub",
     overview: "A seamless synthesis of 7th-12th century Kalinga architecture and modern green urban planning. From the towering spires of Lingaraj to the ancient rock-cut Jain caves of Khandagiri, every street tells a tale.",
     keyAttractions: [
@@ -122,8 +122,8 @@ export const ODISHA_DESTINATIONS: DestinationItem[] = [
     odishaTitle: "Colonial Charm & Tranquil Surfing Coast",
     distanceFromBhubaneswar: "165 km",
     driveTime: "3 hr 15 min via NH 16",
-    heroImage: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop",
+    heroImage: "/images/Gopalpur-on-Sea & Tampara Lake.webp",
+    thumbnail: "/images/Gopalpur-on-Sea & Tampara Lake.webp",
     tag: "Coastal Haven",
     overview: "A serene coastal retreat once bustling as an ancient seaport. Renowned for its calm sandy shores, colonial-era lighthouse, and nearby Tampara freshwater lake with water sports.",
     keyAttractions: [
@@ -167,7 +167,7 @@ export const ODISHA_TOURS: TourPackage[] = [
     duration: "3 Days / 2 Nights",
     destinations: ["Bhubaneswar", "Dhauli", "Pipili", "Puri", "Konark", "Chandrabhaga"],
     startingCity: "Bhubaneswar",
-    heroImage: "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/puri konark coastal belt.webp",
     inclusions: [
       "Private air-conditioned cab for entire 3-day itinerary",
       "Dedicated driver with verified background and local route expertise",
@@ -212,7 +212,7 @@ export const ODISHA_TOURS: TourPackage[] = [
     duration: "1 Day (10 to 12 Hours)",
     destinations: ["Bhubaneswar", "Dhauli", "Puri", "Marine Drive", "Konark"],
     startingCity: "Bhubaneswar",
-    heroImage: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/puri konark marine drive.webp",
     inclusions: [
       "Dedicated AC cab with driver for 12 hours / 180 km",
       "Fuel, interstate / toll taxes, parking fees",
@@ -245,7 +245,7 @@ export const ODISHA_TOURS: TourPackage[] = [
     duration: "1 Day (8 to 10 Hours)",
     destinations: ["Bhubaneswar / Puri", "Satapada", "Sea Mouth", "Rajhans Island"],
     startingCity: "Bhubaneswar or Puri",
-    heroImage: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/Chilika Lake & Satapada Lagoon.webp",
     inclusions: [
       "Driver-driven AC cab round-trip to Satapada / Barkul",
       "Assistance with OTDC certified boat hire counters",

@@ -20,7 +20,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Punctual, stress-free pickups and drops to & from Biju Patnaik International Airport (BBI).",
     fullDesc: "Dedicated airport cab service with flight tracking, zero wait anxiety, doorstep luggage assistance, and air-conditioned comfortable rides across Bhubaneswar, Kataka, and Puri.",
     iconName: "Plane",
-    heroImage: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/banner copy 3.webp",
     features: [
       "Flight arrival monitoring & buffer time",
       "Meet & Greet at BBI Airport Terminal gates",
@@ -38,7 +38,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Reliable one-way and round-trip intercity cabs with seasoned highway drivers.",
     fullDesc: "Travel across Odisha's cultural corridors, beaches, and historic towns with peace of mind. Experienced drivers who know local terrain, transparent toll & tax clarity, and well-maintained vehicles.",
     iconName: "Compass",
-    heroImage: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/banner copy 7.webp",
     features: [
       "One-way & multi-day round trip packages",
       "Experienced highway drivers with verified records",
@@ -56,7 +56,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Dedicated car and driver at your disposal for city meetings, shopping, or temple visits.",
     fullDesc: "Retain your cab as long as you need. Move between client meetings in Patia, shopping in Master Canteen, or temple hopping in Old Town without re-booking repeatedly.",
     iconName: "Clock",
-    heroImage: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/banner copy 5.webp",
     features: [
       "Flexible packages: 4 Hrs / 40 Km up to 12 Hrs / 120 Km",
       "Unlimited stops and wait-time within booked slot",
@@ -74,7 +74,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Comfortable pre-booked rides for everyday commutes, medical visits, and family outings.",
     fullDesc: "Avoid the frustration of last-minute app cancellations. Pre-book your city trip with CABJATRA for scheduled, dependable pickups on time every time.",
     iconName: "MapPin",
-    heroImage: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/banner copy 6.webp",
     features: [
       "Guaranteed vehicle assignment upon confirmation",
       "Zero last-minute driver cancellations",
@@ -92,7 +92,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Curated multi-destination heritage, beach, and wildlife itineraries across Odisha.",
     fullDesc: "Experience the Golden Triangle (Bhubaneswar - Puri - Konark), peaceful dolphin cruises at Chilika, and ancient Buddhist heritage at Dhauli & Ratnagiri with complete travel coordination.",
     iconName: "Palmtree",
-    heroImage: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/banner copy 9.webp",
     features: [
       "Golden Triangle 2-Day & 3-Day Circuits",
       "Dedicated, cultured driver-guides with local insights",
@@ -110,7 +110,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDesc: "Standardized travel logistics for company executives, conferences, and institutional events.",
     fullDesc: "Professional fleet solutions for business hubs in Bhubaneswar & Kataka, with consolidated billing estimates, executive sedans, and dedicated dispatch coordinators.",
     iconName: "Briefcase",
-    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "/images/Corporate Fleet.webp",
     features: [
       "Executive sedans and luxury SUVs (Innova Crysta)",
       "Dedicated account coordinator for event bookings",

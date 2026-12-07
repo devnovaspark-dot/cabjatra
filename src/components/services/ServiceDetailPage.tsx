@@ -30,6 +30,7 @@ import {
   HelpCircle,
   TrendingDown,
   AirVent,
+  User,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
 import { VEHICLE_FLEET } from "@/data/vehicles";
@@ -958,9 +959,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8 mb-8 sm:mb-16">
             {whyUsPoints.slice(0, 3).map((pt, i) => {
               const defaultImages = [
-                "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=85&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=85&w=800&auto=format&fit=crop",
+                "/images/Live Flight Tracking.webp",
+                "/images/No Cancelling.webp",
+                "/images/Clear Kilometre Charges.webp",
               ];
               const cardImage = pt.image || defaultImages[i % defaultImages.length];
 
@@ -1310,7 +1311,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         <span>Verified Rider Experiences</span>
       </div>
       <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
-        Trusted by 12,000+ Travelers in Odisha
+        What Our Travelers Say
       </h2>
       <p className="text-xs sm:text-sm text-[#64748B] mt-1.5 sm:mt-2">
         Read how fellow business executives, pilgrim families, and tourists experienced our commercial cab dispatch.
@@ -1362,14 +1363,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           {/* Customer Profile Row with Real Avatar Image */}
           <div className="pt-3 sm:pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#FEC401]/70 shadow-md shrink-0 bg-[#000B3B]">
-                <Image
-                  src={t.avatarUrl}
-                  alt={t.name}
-                  fill
-                  sizes="48px"
-                  className="object-cover group-hover:scale-108 transition-transform duration-500"
-                />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border-2 border-[#FEC401]/70 shadow-md shrink-0 bg-[#000B3B] flex items-center justify-center">
+                <User className="w-5 h-5 sm:w-6 sm:h-6 text-[#FEC401]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -1406,7 +1401,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         </div>
         <div>
           <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
-            4.9 / 5.0 Average Rating across 12,000+ Completed Trips
+            Verified Pre-Booked Cab & Tour Feedback
           </p>
           <p className="text-[11px] text-[#64748B]">
             100% Yellow-Board Commercial Fleet • Zero Surge Fare Assurance • Verified Drivers

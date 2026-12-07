@@ -46,7 +46,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Your commercial driver monitors your inbound flight number in real time. If your flight is delayed or lands early, dispatch automatically reschedules your pickup with a complimentary 45-minute terminal baggage wait buffer.",
     image:
-      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=85&w=1200&auto=format&fit=crop",
+      "/images/banner copy 3.webp",
     icon: Plane,
     badge: "Flight-Radar Synchronized",
     perks: [
@@ -68,7 +68,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Direct intercity connectivity between Bhubaneswar, Puri, Kataka, Konark, Sambalpur, and Rourkela. Driven by seasoned highway drivers with dual-zone air conditioning, comprehensive passenger insurance, and verified vehicle fitness.",
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=85&w=1200&auto=format&fit=crop",
+      "/images/banner copy 7.webp",
     icon: Compass,
     badge: "Highway Specialists",
     perks: [
@@ -90,7 +90,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Experience timeless Odisha—from Puri Jagannath Dham and Konark Sun Temple to the serene dolphin lagoons of Chilika Satapada. Your dedicated driver remains on standby at every temple gate, safeguarding your family luggage during darshans.",
     image:
-      "https://images.unsplash.com/photo-1600100397608-f010f421a182?q=85&w=1200&auto=format&fit=crop",
+      "/images/marine drive.webp",
     icon: Palmtree,
     badge: "Curated Heritage Trails",
     perks: [
@@ -112,7 +112,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Complete multi-stop errands, executive conclave meetings, hospital visits, or wedding logistics with a dedicated driver on standby. The air-conditioned vehicle remains exclusively reserved and parked at your location between stops.",
     image:
-      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=1200&auto=format&fit=crop",
+      "/images/banner copy 5.webp",
     icon: Clock,
     badge: "Standby On-Demand",
     perks: [
@@ -156,7 +156,7 @@ const VERTICALS: MobilityVertical[] = [
     description:
       "Eliminate the anxiety of driver cancellations for 4 AM railway station departures or critical medical appointments. Cabs are pre-allocated and verified the evening prior with real-time driver coordinates sent to your WhatsApp.",
     image:
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?q=85&w=1200&auto=format&fit=crop",
+      "/images/banner copy 6.webp",
     icon: Car,
     badge: "Guaranteed Urban Punctuality",
     perks: [

@@ -12,7 +12,6 @@ import {
   X,
   Phone,
   ArrowRight,
-  ShieldCheck,
   MessageSquare,
   Building2,
   Landmark,
@@ -385,13 +384,6 @@ export const Navbar: React.FC = () => {
                                 icon: Navigation,
                                 iconClass: "bg-[#F3E8FF] text-[#7E22CE] border-[#E9D5FF]",
                               },
-                              {
-                                href: "/services",
-                                label: "All Mobility Services",
-                                sub: "View Complete Fleet & SLA",
-                                icon: ShieldCheck,
-                                iconClass: "bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]",
-                              },
                             ].map((item) => {
                               const Icon = item.icon;
                               return (
@@ -755,18 +747,6 @@ export const Navbar: React.FC = () => {
                 }`}
               >
                 <span>Home</span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-              <Link
-                href="/services"
-                onClick={closeMobileMenu}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                  pathname === "/services"
-                    ? "text-[#000B3B] bg-white shadow-2xs border border-slate-200"
-                    : "text-[#334155] hover:text-[#000B3B] hover:bg-white/80"
-                }`}
-              >
-                <span>Services Overview</span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
               </Link>
               <Link

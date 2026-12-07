@@ -295,7 +295,7 @@ function CabBookingContent() {
       <div className="relative overflow-hidden pt-28 sm:pt-30 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=1920&auto=format&fit=crop"
+            src="/images/banner copy 2.webp"
             alt="Happy traveler enjoying a comfortable cab ride"
             fill
             priority

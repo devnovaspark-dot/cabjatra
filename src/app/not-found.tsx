@@ -38,11 +38,11 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/services"
+            href="/book-tour"
             className="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:border-brand-300 text-slate-800 font-bold text-xs flex items-center justify-center gap-2 hover:bg-slate-50 transition"
           >
             <Compass className="w-4 h-4 text-accent-600" />
-            <span>Explore All Services</span>
+            <span>Explore Odisha Tours</span>
           </Link>
         </div>
 

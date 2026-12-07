@@ -29,7 +29,7 @@ export default function OdishaToursServicePage() {
       <section className="relative bg-gradient-to-b from-[#021617] via-[#001162] to-[#000B3B] text-white pt-28 sm:pt-36 pb-16 lg:pt-40 lg:pb-24 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0 opacity-25 mix-blend-luminosity pointer-events-none">
           <Image
-            src="https://images.unsplash.com/photo-1626014303757-6467368e7b16?q=80&w=1400&auto=format&fit=crop"
+            src="/images/banner copy 9.webp"
             alt="Odisha Tours"
             fill
             priority

@@ -44,7 +44,7 @@ export const OdishaDestinationsSection: React.FC = () => {
           <div className="lg:col-span-7 card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group">
             <div className="relative h-36 sm:h-80 w-full overflow-hidden border-b border-[#D6E0D6]">
               <Image
-                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop"
+                src="/images/puri konark coastal belt.webp"
                 alt="Puri Golden Beach and Bay of Bengal Coast"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
