@@ -44,9 +44,9 @@ export const PopularJourneysSection: React.FC = () => {
                 alt="Bhubaneswar to Puri Golden Beach Highway"
                 fill
                 priority
-                className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-65"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B] via-[#000B3B]/80 via-40% to-[#000B3B]/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 via-45% to-transparent" />
             </div>
 
             {/* Top Badges */}
