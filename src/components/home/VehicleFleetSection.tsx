@@ -117,10 +117,10 @@ export const VehicleFleetSection: React.FC = () => {
                 <div className="p-2.5 sm:p-4 pt-0 border-t border-[#EEF2EE] flex items-center justify-between mt-1 sm:mt-1.5">
                   <div>
                     <span className="text-[9px] uppercase font-bold text-[#778686] block leading-none">
-                      Tariff
+                      Availability
                     </span>
                     <span className="text-xs font-extrabold text-[#001162]">
-                      Fixed Package
+                      24/7 Ready
                     </span>
                   </div>
 
