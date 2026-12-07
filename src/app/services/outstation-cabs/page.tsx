@@ -4,7 +4,7 @@ import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 export const metadata = {
   title: "Outstation Cabs Odisha — CABJATRA Intercity Cab Service",
   description:
-    "Reliable one-way and round-trip outstation cabs from Bhubaneswar, Puri, and Kataka. Experienced highway drivers, clean AC cars, and transparent per-km billing.",
+    "Reliable one-way and round-trip outstation cabs from Bhubaneswar, Puri, and Kataka. Experienced highway drivers, clean AC cars, and transparent fixed-fare billing.",
 };
 
 export default function OutstationCabsPage() {
@@ -23,7 +23,7 @@ export default function OutstationCabsPage() {
         },
         {
           title: "Clear Kilometre & Toll Transparency",
-          desc: "No hidden charges. Clear base per-km tariffs, upfront driver batta disclosure, and exact toll calculation so you are never surprised at journey's end.",
+          desc: "No hidden charges. Clear fixed route tariffs, upfront driver batta disclosure, and exact toll calculation so you are never surprised at journey's end.",
         },
         {
           title: "Flexible Sightseeing Halts",

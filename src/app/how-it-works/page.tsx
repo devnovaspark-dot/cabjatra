@@ -344,7 +344,7 @@ export default function HowItWorksPage() {
       },
       cabjatra: {
         title: "Strict Zero-Surge Mileage Protection",
-        desc: "Fixed per-km rate locked with advance deposit. The price agreed upon booking is the exact price you pay, rain or shine.",
+        desc: "Fixed package rate locked with advance deposit. The price agreed upon booking is the exact price you pay, rain or shine.",
       },
     },
     {
@@ -554,7 +554,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* QUICK BOOKING FORM (MATCHES HOMEPAGE) */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6">
+      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
         <QuickBookingWidget />
       </section>
 
@@ -572,7 +572,7 @@ export default function HowItWorksPage() {
               How to Book &amp; Travel with CabJatra
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
-              Experience our 4-step verified dispatch lifecycle—from transparent per-km quote and advance deposit to guaranteed driver arrival.
+              Experience our 4-step verified dispatch lifecycle—from transparent fare quote and advance deposit to guaranteed driver arrival.
             </p>
 
           </div>
@@ -722,14 +722,14 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= SECTION 2: THE PRE-BOOKED GUARANTEE (PASSENGER CHARTER) ================= */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
+      <section className="py-10 sm:py-12 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
         {/* Subtle decorative background watermarks */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#FEC401]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#02146B]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
+          <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9 space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9]/90 text-[10px] font-extrabold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7] shadow-xs">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Binding Passenger Charter • Enforceable Mobility SLA</span>
@@ -972,7 +972,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= SECTION 4: FREQUENTLY ASKED QUESTIONS ================= */}
-      <section className="py-12 sm:py-16 bg-white border-b border-[#E5EAE5]">
+      <section className="py-10 sm:py-12 bg-white border-b border-[#E5EAE5]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">
@@ -1020,7 +1020,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= SECTION 5: SLENDER LUXURY CLOSING CTA ================= */}
-      <section className="py-12 sm:py-16 bg-[#FAF9F5]">
+      <section className="py-10 sm:py-12 bg-[#FAF9F5]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#001162] via-[#001254] to-[#000B3B] text-white p-8 sm:p-12 text-center flex flex-col items-center justify-center border border-white/15 shadow-2xl">
             <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FEC401]/15 rounded-full blur-3xl pointer-events-none" />

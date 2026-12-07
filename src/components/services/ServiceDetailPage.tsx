@@ -219,7 +219,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
       models: "Swift Dzire, Toyota Etios, Honda Amaze",
       passengers: 4,
       luggage: 3,
-      rate: "₹13/km",
+      rate: "Fixed Tariff",
       tag: "Most Popular",
       image: "/images/fleet/sedan.webp",
       desc: "Plush AC seating & generous boot space for executive transfers & Golden Triangle tours.",
@@ -230,7 +230,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
       models: "Innova Crysta, Maruti Ertiga, Kia Carens",
       passengers: 7,
       luggage: 4,
-      rate: "₹19/km",
+      rate: "Fixed Tariff",
       tag: "Family Comfort",
       image: "/images/fleet/large-car.webp",
       desc: "Dual-zone chilled AC, captain seats & high ground clearance for senior family trips.",
@@ -471,7 +471,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                     <span>Executive Sedan</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
-                    ₹13/km
+                    Fixed Tariff
                   </div>
 
                   <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">
@@ -579,7 +579,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                     <span>Premium Family Class</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
-                    ₹19/km
+                    Fixed Tariff
                   </div>
 
                   <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">

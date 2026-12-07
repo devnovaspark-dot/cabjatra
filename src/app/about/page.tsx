@@ -231,14 +231,14 @@ export default function AboutPage() {
       </section>
 
       {/* QUICK BOOKING FORM (MATCHES HOMEPAGE) */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6">
         <QuickBookingWidget />
       </section>
 
       {/* ========================================================================= */}
       {/* SECTION 2: THE REALITY VS CABJATRA STANDARD (SHOWDOWN COMPARISON)         */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             
@@ -379,7 +379,7 @@ export default function AboutPage() {
                         </span>
                       </div>
                       <p className="text-[10.5px] text-emerald-900 leading-relaxed font-medium">
-                        Fixed per-km rate locked upfront. Exactly what you agree is what you pay.
+                        Fixed package fare locked upfront. Exactly what you agree is what you pay.
                       </p>
                     </div>
                   </div>
@@ -484,9 +484,9 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 3: 4-STEP TRAVEL LIFECYCLE (TIMELINE FLOW)                        */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0] relative overflow-hidden">
+      <section className="py-10 sm:py-14 bg-[#F8FAFC] border-b border-[#E2E8F0] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-2.5">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[11px] font-extrabold text-[#000B3B] uppercase tracking-wider border border-[#CBD5E1] shadow-2xs">
               <Compass className="w-3.5 h-3.5 text-[#D97706]" />
               <span>The Journey Experience • Step-by-Step</span>
@@ -565,9 +565,9 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 4: THE 4 PILLARS OF CABJATRA DISTINCTION (ZERO "10%")             */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#000B3B] uppercase tracking-wider border border-[#CBD5E1] shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D97706]" />
               <span>Core Service Pillars</span>
@@ -753,7 +753,7 @@ export default function AboutPage() {
               <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs font-bold text-[#000B3B]">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                  <span>Honest Per-KM Quotation on WhatsApp</span>
+                  <span>Transparent Fare Quotation on WhatsApp</span>
                 </span>
                 <span className="text-[#D97706]">Pillar 03</span>
               </div>
@@ -823,7 +823,7 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 5: FLEET QUALITY & VEHICLE STANDARDS                               */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+      <section className="py-10 sm:py-14 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -971,9 +971,9 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 6: DEDICATED STATIONS ACROSS ODISHA                               */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F5] border-b border-[#E2E8F0]">
+      <section className="py-10 sm:py-14 bg-[#FAF9F5] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#000B3B] uppercase tracking-wider border border-[#CBD5E1] shadow-2xs">
               <MapPin className="w-3.5 h-3.5 text-[#D97706]" />
               <span>Odisha Operating Presence</span>
@@ -1059,7 +1059,7 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 7: CORPORATE GOVERNANCE & CHARTER                                 */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 bg-white border-b border-[#E2E8F0]">
+      <section className="py-10 sm:py-14 bg-white border-b border-[#E2E8F0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-6 sm:p-8 rounded-3xl space-y-5 border border-[#E2E8F0] bg-[#FAF9F5] shadow-lg relative overflow-hidden">
             {/* Top gold line */}
@@ -1128,7 +1128,7 @@ export default function AboutPage() {
       {/* ========================================================================= */}
       {/* SECTION 8: CLOSING CTA                                                    */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F5]">
+      <section className="py-10 sm:py-14 bg-[#FAF9F5]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] text-white p-8 sm:p-12 text-center flex flex-col items-center justify-center border border-white/15 shadow-2xl">
             <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FEC401]/15 rounded-full blur-3xl pointer-events-none" />

@@ -256,7 +256,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                   <span>Prime Commercial Sedan</span>
                 </div>
                 <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-xs font-black text-[#000B3B] shadow-md">
-                  From ₹13/km
+                  Fixed Tour Tariff
                 </div>
 
                 <div className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">
@@ -364,7 +364,7 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                   <span>Premium Family Class</span>
                 </div>
                 <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-xs font-black text-[#000B3B] shadow-md">
-                  From ₹19/km
+                  Fixed Tour Tariff
                 </div>
 
                 <div className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">

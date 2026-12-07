@@ -169,8 +169,21 @@ function CabBookingContent() {
     }
   }, [currentStep]);
 
+  const displayedVehicles =
+    serviceType === "hourly"
+      ? VEHICLE_FLEET.filter((v) => v.availableForHourly)
+      : VEHICLE_FLEET;
+
+  useEffect(() => {
+    if (serviceType === "hourly" && !displayedVehicles.some((v) => v.id === selectedVehicleId)) {
+      setSelectedVehicleId("sedan");
+    }
+  }, [serviceType, selectedVehicleId, displayedVehicles]);
+
   const selectedVehicle =
-    VEHICLE_FLEET.find((v) => v.id === selectedVehicleId) || VEHICLE_FLEET[1];
+    displayedVehicles.find((v) => v.id === selectedVehicleId) ||
+    displayedVehicles[1] ||
+    displayedVehicles[0];
 
   const selectedHourly = HOURLY_PACKAGES.find((h) => h.id === hourlyId) || HOURLY_PACKAGES[1];
   const selectedDaily = DAILY_PACKAGES.find((d) => d.id === dailyId) || DAILY_PACKAGES[0];
@@ -776,7 +789,7 @@ function CabBookingContent() {
             </div>
 
             <div className="space-y-2">
-              {VEHICLE_FLEET.map((v) => {
+              {displayedVehicles.map((v) => {
                 const isSelected = selectedVehicleId === v.id;
                 const est = calculateEstimatedFare(v.category).total;
                 return (

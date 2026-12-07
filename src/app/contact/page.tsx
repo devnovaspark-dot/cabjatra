@@ -417,7 +417,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================= SECONDARY CONTACT CHANNELS & HUBS MATRIX ================= */}
-      <section className="py-12 sm:py-16 bg-[#FAF9F5] border-b border-[#E5EAE5]">
+      <section className="py-10 sm:py-12 bg-[#FAF9F5] border-b border-[#E5EAE5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             
@@ -549,9 +549,9 @@ export default function ContactPage() {
       </section>
 
       {/* ================= SECTION: ODISHA REGIONAL STATIONS DIRECTORY ================= */}
-      <section className="py-12 sm:py-16 bg-[#F2F5F2] border-b border-[#E5EAE5]">
+      <section className="py-10 sm:py-12 bg-[#F2F5F2] border-b border-[#E5EAE5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-2">
+          <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">
               <Navigation className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Odisha Station Hubs</span>
@@ -674,7 +674,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================= SECTION: FREQUENTLY ASKED INQUIRIES ACCORDION ================= */}
-      <section className="py-12 sm:py-16 bg-white border-b border-[#E5EAE5]">
+      <section className="py-10 sm:py-12 bg-white border-b border-[#E5EAE5]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">

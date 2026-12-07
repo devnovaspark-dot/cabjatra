@@ -226,7 +226,7 @@ export const Navbar: React.FC = () => {
 
                   <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
                     {/* Left Category Sidebar */}
-                    <div className="w-full sm:w-[225px] shrink-0 flex flex-col justify-between sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0 gap-3">
+                    <div className="w-full sm:w-[228px] shrink-0 flex flex-col sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0 gap-2.5">
                       <div className="grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2">
                         <button
                           type="button"
@@ -295,24 +295,33 @@ export const Navbar: React.FC = () => {
                         </button>
                       </div>
 
-                      {/* Sidebar Illustrative Graphic Card */}
-                      <div className="hidden sm:block rounded-xl bg-gradient-to-br from-[#001162] to-[#02146B] p-3 text-white border border-[#FEC401]/30 space-y-2">
-                        <svg viewBox="0 0 180 46" className="w-full h-11" fill="none" aria-hidden="true">
-                          <path d="M8 38 H172" stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeLinecap="round" />
-                          <path d="M12 38 H168" stroke="#FEC401" strokeWidth="1.5" strokeDasharray="5 5" />
-                          {/* Executive Sedan Silhouette */}
-                          <path d="M26 32 H84 C86 32 87 30 86 28 L82 24 C79 21 72 20 66 20 H44 C38 20 33 22 30 25 L26 28 C25 29 25 32 26 32 Z" fill="#FFFFFF" />
-                          <path d="M44 21.5 H64 L71 25.5 H37 L44 21.5 Z" fill="#001162" />
-                          <circle cx="38" cy="32" r="4.5" fill="#0F172A" stroke="#FEC401" strokeWidth="1.5" />
-                          <circle cx="72" cy="32" r="4.5" fill="#0F172A" stroke="#FEC401" strokeWidth="1.5" />
-                          {/* Odisha Landmark Silhouettes */}
-                          <path d="M114 38 L118 17 L122 12 L126 17 L130 38 Z" fill="rgba(254,196,1,0.85)" />
-                          <circle cx="152" cy="23" r="9" stroke="#FEC401" strokeWidth="1.6" fill="rgba(254,196,1,0.15)" />
-                          <circle cx="152" cy="23" r="2.2" fill="#FEC401" />
-                        </svg>
-                        <div className="flex items-center justify-between text-[10.5px]">
-                          <span className="font-bold text-[#FEC401]">Zero Surge Tariff</span>
-                          <span className="text-white/80">24/7 Ops</span>
+                      {/* Sidebar Real Photo Preview Card */}
+                      <div className="hidden sm:block relative rounded-xl overflow-hidden flex-1 min-h-[168px] border border-[#E2E8F0] shadow-xs group">
+                        <Image
+                          src={
+                            servicesTab === "cab"
+                              ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=85&w=600&auto=format&fit=crop"
+                              : "https://images.unsplash.com/photo-1576235282476-debff2a4d0b9?q=85&w=600&auto=format&fit=crop"
+                          }
+                          alt={
+                            servicesTab === "cab"
+                              ? "CabJatra Commercial AC Sedan Fleet"
+                              : "Odisha Heritage & Temple Tour"
+                          }
+                          fill
+                          sizes="225px"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/95 via-[#000B3B]/40 to-transparent" />
+                        <div className="absolute bottom-2.5 left-3 right-3 text-white space-y-0.5">
+                          <span className="inline-block text-[9.5px] font-extrabold uppercase tracking-wider text-[#FEC401]">
+                            {servicesTab === "cab" ? "Zero Surge Tariff" : "Private AC Cab"}
+                          </span>
+                          <p className="text-xs font-bold leading-snug text-white">
+                            {servicesTab === "cab"
+                              ? "Verified Commercial Fleet • 24/7 Ops"
+                              : "Odisha Temples, Beaches & Heritage"}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -390,7 +399,7 @@ export const Navbar: React.FC = () => {
                                   key={item.href}
                                   href={item.href}
                                   onClick={() => setIsServicesOpen(false)}
-                                  className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                  className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#FEC401]/60 hover:bg-[#FAF9F5] hover:shadow-2xs transition-all duration-150"
                                   role="menuitem"
                                 >
                                   <span className="flex items-center gap-3 min-w-0">
@@ -468,7 +477,7 @@ export const Navbar: React.FC = () => {
                                     key={item.href}
                                     href={item.href}
                                     onClick={() => setIsServicesOpen(false)}
-                                    className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#FAF9F5] transition-all duration-150"
+                                    className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#FEC401]/60 hover:bg-[#FAF9F5] hover:shadow-2xs transition-all duration-150"
                                     role="menuitem"
                                   >
                                     <span className="flex items-center gap-3 min-w-0">
@@ -492,34 +501,36 @@ export const Navbar: React.FC = () => {
                               })}
                             </div>
 
-                            {/* Illustrative Odisha Golden Triangle Route Strip */}
-                            <div className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FAF9F5] via-[#FFFBEB]/80 to-[#FAF9F5] border border-[#E2E8F0]">
+                            {/* Real Photo Coastal & Heritage Tour Strip */}
+                            <Link
+                              href="/odisha-sightseeing-tour-packages"
+                              onClick={() => setIsServicesOpen(false)}
+                              className="hidden sm:flex items-center justify-between gap-3 p-2 rounded-xl bg-[#FAF9F5] hover:bg-[#FFFBEB]/60 border border-[#E2E8F0] hover:border-[#FEC401] transition-colors group"
+                            >
                               <div className="flex items-center gap-3 min-w-0">
-                                <svg viewBox="0 0 130 34" className="w-28 h-7 shrink-0" fill="none" aria-hidden="true">
-                                  <path d="M6 27 H124" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-                                  <path d="M10 27 H120" stroke="#FEC401" strokeWidth="1.5" strokeDasharray="4 4" />
-                                  <path d="M18 27 L21 12 L24 8 L27 12 L30 27 Z" fill="#001162" />
-                                  <circle cx="62" cy="15" r="7.5" stroke="#D97706" strokeWidth="1.6" fill="#FEF3C7" />
-                                  <circle cx="62" cy="15" r="2" fill="#D97706" />
-                                  <path d="M102 27 V13" stroke="#15803D" strokeWidth="1.6" strokeLinecap="round" />
-                                  <path d="M102 13 Q96 9 93 13 M102 13 Q108 9 111 13" stroke="#15803D" strokeWidth="1.5" strokeLinecap="round" />
-                                  <circle cx="24" cy="27" r="2.2" fill="#FEC401" />
-                                  <circle cx="62" cy="27" r="2.2" fill="#FEC401" />
-                                  <circle cx="102" cy="27" r="2.2" fill="#FEC401" />
-                                </svg>
+                                <div className="relative w-20 h-12 rounded-lg overflow-hidden shrink-0 border border-[#E2E8F0]">
+                                  <Image
+                                    src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=400&auto=format&fit=crop"
+                                    alt="Puri & Odisha Coastal Tour"
+                                    fill
+                                    sizes="80px"
+                                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                                  />
+                                </div>
                                 <div className="min-w-0">
-                                  <span className="block text-[11px] font-bold text-[#001162]">
+                                  <span className="block text-[11.5px] font-bold text-[#001162]">
                                     Golden Triangle &amp; Coastal Circuits
                                   </span>
-                                  <span className="block text-[10px] text-[#64748B]">
+                                  <span className="block text-[10.5px] text-[#64748B]">
                                     Bhubaneswar &bull; Konark &bull; Puri &bull; Chilika
                                   </span>
                                 </div>
                               </div>
-                              <span className="text-[10px] font-bold text-[#001162] bg-[#FEC401]/25 px-2.5 py-1 rounded-lg shrink-0">
-                                Private AC Cab
+                              <span className="text-[10.5px] font-bold text-[#001162] bg-[#FEC401]/30 px-2.5 py-1 rounded-lg shrink-0 inline-flex items-center gap-1">
+                                <span>Explore</span>
+                                <ArrowRight className="w-3 h-3" />
                               </span>
-                            </div>
+                            </Link>
                           </div>
                         )}
                       </div>
@@ -528,16 +539,23 @@ export const Navbar: React.FC = () => {
 
                   {/* Bottom Full-Width Action Bar */}
                   <div className="mt-4 pt-3 border-t border-[#E2E8F0]">
-                    <div className="rounded-xl bg-[#001162] text-white px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                      <span className="text-xs font-medium text-white/95 text-center sm:text-left">
-                        {servicesTab === "cab"
-                          ? "Need an hourly cab, BBI airport transfer, or outstation ride?"
-                          : "Looking for a tailored Odisha temple or coastal tour itinerary?"}
+                    <div className="rounded-xl bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] border border-[#FEC401]/25 text-white px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-sm">
+                      <span className="text-xs font-medium text-white/95 text-center sm:text-left flex items-center gap-2">
+                        {servicesTab === "cab" ? (
+                          <Car className="w-4 h-4 text-[#FEC401] shrink-0 hidden sm:inline-block" />
+                        ) : (
+                          <Palmtree className="w-4 h-4 text-[#FEC401] shrink-0 hidden sm:inline-block" />
+                        )}
+                        <span>
+                          {servicesTab === "cab"
+                            ? "Need an hourly cab, BBI airport transfer, or outstation ride?"
+                            : "Looking for a tailored Odisha temple or coastal tour itinerary?"}
+                        </span>
                       </span>
                       <Link
                         href={servicesTab === "cab" ? "/book-cab" : "/book-tour"}
                         onClick={() => setIsServicesOpen(false)}
-                        className="px-4 py-1.5 rounded-lg bg-[#FEC401] hover:bg-[#FFD700] text-[#001162] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                        className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#FEC401] to-[#F59E0B] hover:brightness-105 text-[#001162] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition-all shadow-xs"
                       >
                         <span>{servicesTab === "cab" ? "Book a Cab" : "Plan Your Tour"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -618,237 +636,108 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="mt-2.5 lg:hidden rounded-3xl border border-slate-200/90 bg-[#FAF9F5] p-3.5 sm:p-4 space-y-3 shadow-[0_20px_50px_rgba(0,11,59,0.25)] max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200">
-            {/* Quick Booking Service Accordions (Both Closed by Default) */}
-            <div className="space-y-2 pb-2.5 border-b border-[#E2E8F0]">
-              {/* 1. Book a Cab Collapsible Card */}
-              <div className="rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs bg-white transition-all">
-                <div className="p-2.5 sm:p-3 bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white flex items-center justify-between">
-                  <Link
-                    href="/book-cab"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-2.5 min-w-0 flex-1 group"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                      <Car className="w-4 h-4 text-[#FEC401]" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-white">Book a Cab</span>
-                        <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FEC401] text-[#000B3B]">
-                          Instant
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-white/70 truncate">Pre-booked commercial cabs across Odisha</p>
-                    </div>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleToggleMobileCab}
-                    className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all shrink-0 ml-1.5"
-                    aria-label="Toggle Cab Routes"
-                    aria-expanded={isMobileCabExpanded}
-                  >
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isMobileCabExpanded ? "rotate-180 text-[#FEC401]" : "text-white/80"
-                      }`}
-                    />
-                  </button>
-                </div>
+          <div className="mt-2.5 lg:hidden rounded-2xl border border-[#E2E8F0] bg-white p-3 space-y-2 shadow-[0_20px_50px_rgba(0,11,59,0.22)] max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200">
+            {/* Clean Service Accordions */}
+            <div className="space-y-1.5 pb-2 border-b border-[#F1F5F9]">
+              {/* 1. Book a Cab */}
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FAF9F5]/60 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={handleToggleMobileCab}
+                  className="w-full px-3 py-2.5 flex items-center justify-between text-left cursor-pointer"
+                  aria-expanded={isMobileCabExpanded}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-7 h-7 rounded-lg bg-[#001162] text-[#FEC401] flex items-center justify-center shrink-0">
+                      <Car className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-xs font-bold text-[#0F172A]">Book a Cab</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#64748B] transition-transform duration-200 ${
+                      isMobileCabExpanded ? "rotate-180 text-[#001162]" : ""
+                    }`}
+                  />
+                </button>
 
                 {isMobileCabExpanded && (
-                  <div className="p-2.5 bg-[#F8FAFC] space-y-1.5 border-t border-[#E2E8F0] animate-in fade-in duration-150">
-                    <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#02146B] px-1.5 py-0.5 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
-                      <span>Dedicated City Cab Services:</span>
-                    </div>
-
-                    {/* Bhubaneswar */}
-                    <Link
-                      href="/cab-service-in-bhubaneswar"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Building2 className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Cab Service in Bhubaneswar</span>
-                      </div>
-                      <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
-                        Airport
-                      </span>
-                    </Link>
-
-                    {/* Cab in Puri */}
-                    <Link
-                      href="/cab-service-in-puri"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Landmark className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Cab Service in Puri</span>
-                      </div>
-                      <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
-                        Temple Hub
-                      </span>
-                    </Link>
-
-                    {/* Online Taxi in Kataka */}
-                    <Link
-                      href="/book-online-taxi-in-kataka"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Book Online Taxi in Kataka</span>
-                      </div>
-                      <span className="text-[9px] text-[#02146B] font-bold bg-[#02146B]/10 px-1.5 py-0.5 rounded">
-                        Twin-City
-                      </span>
-                    </Link>
-
-                    {/* Full Booking CTA */}
-                    <Link
-                      href="/book-cab"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-center gap-1.5 p-2.5 mt-1 rounded-xl bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white text-[11.5px] font-bold shadow-xs hover:brightness-110 active:translate-y-0.5 transition-all"
-                    >
-                      <span>Open Full Cab Fare Calculator</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FEC401]" />
-                    </Link>
+                  <div className="px-2 pb-2 pt-1 space-y-1 border-t border-[#E2E8F0] bg-white">
+                    {[
+                      { href: "/cab-service-in-bhubaneswar", label: "Cab Service in Bhubaneswar", icon: Building2 },
+                      { href: "/cab-service-in-puri", label: "Cab Service in Puri", icon: Landmark },
+                      { href: "/book-online-taxi-in-kataka", label: "Book Online Taxi in Kataka", icon: Train },
+                      { href: "/services/airport-transfers", label: "Airport Transfers (BBI)", icon: Plane },
+                      { href: "/services/outstation-cabs", label: "Outstation Cabs", icon: Compass },
+                      { href: "/services/hourly-rentals", label: "Hourly Cab Rentals", icon: Clock },
+                      { href: "/book-cab", label: "Book a Cab Online", icon: Car },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[#FAF9F5] text-xs font-semibold text-[#1E293B]"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Icon className="w-3.5 h-3.5 text-[#001162]" />
+                            <span>{item.label}</span>
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>
 
-              {/* 2. Book a Tour Collapsible Card */}
-              <div className="rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs bg-white transition-all">
-                <div className="p-2.5 sm:p-3 bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white flex items-center justify-between">
-                  <Link
-                    href="/book-tour"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-2.5 min-w-0 flex-1 group"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                      <Palmtree className="w-4 h-4 text-[#FEC401]" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-white">Book an Odisha Tour</span>
-                        <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FEC401] text-[#000B3B]">
-                          Circuits
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-white/70 truncate">Sacred circuits &amp; sightseeing itineraries</p>
-                    </div>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleToggleMobileTour}
-                    className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all shrink-0 ml-1.5"
-                    aria-label="Toggle Tour Circuits"
-                    aria-expanded={isMobileTourExpanded}
-                  >
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isMobileTourExpanded ? "rotate-180 text-[#FEC401]" : "text-white/80"
-                      }`}
-                    />
-                  </button>
-                </div>
+              {/* 2. Book a Tour */}
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FAF9F5]/60 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={handleToggleMobileTour}
+                  className="w-full px-3 py-2.5 flex items-center justify-between text-left cursor-pointer"
+                  aria-expanded={isMobileTourExpanded}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-7 h-7 rounded-lg bg-[#ECFDF5] text-[#15803D] flex items-center justify-center shrink-0">
+                      <Palmtree className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-xs font-bold text-[#0F172A]">Book a Tour</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#64748B] transition-transform duration-200 ${
+                      isMobileTourExpanded ? "rotate-180 text-[#001162]" : ""
+                    }`}
+                  />
+                </button>
 
                 {isMobileTourExpanded && (
-                  <div className="p-2.5 bg-[#F8FAFC] space-y-1.5 border-t border-[#E2E8F0] animate-in fade-in duration-150">
-                    <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#02146B] px-1.5 py-0.5 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
-                      <span>Curated Odisha Tour Packages:</span>
-                    </div>
-
-                    {/* 2. Odisha Sightseeing Tour Packages */}
-                    <Link
-                      href="/odisha-sightseeing-tour-packages"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Compass className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Odisha Sightseeing Packages</span>
-                      </div>
-                      <span className="text-[9px] text-[#0D9488] font-bold bg-[#CCFBF1] px-1.5 py-0.5 rounded">
-                        State-Wide
-                      </span>
-                    </Link>
-
-                    {/* 3. Bhubaneswar Tour Packages */}
-                    <Link
-                      href="/bhubaneswar-tour-packages"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Landmark className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Bhubaneswar Tour Packages</span>
-                      </div>
-                      <span className="text-[9px] text-[#9333EA] font-bold bg-[#F3E8FF] px-1.5 py-0.5 rounded">
-                        Temple City
-                      </span>
-                    </Link>
-
-                    {/* 4. Puri Tour Packages */}
-                    <Link
-                      href="/puri-tour-packages"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Palmtree className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Puri Tour Packages</span>
-                      </div>
-                      <span className="text-[9px] text-[#16A34A] font-bold bg-[#DCFCE7] px-1.5 py-0.5 rounded">
-                        Coast &amp; Dham
-                      </span>
-                    </Link>
-
-                    {/* 5. Konark Tour Packages */}
-                    <Link
-                      href="/konark-tour-packages"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Konark Tour Packages</span>
-                      </div>
-                      <span className="text-[9px] text-[#B45309] font-bold bg-[#FEF3C7] px-1.5 py-0.5 rounded">
-                        UNESCO
-                      </span>
-                    </Link>
-
-                    {/* 6. Jagannath Puri Tour Package */}
-                    <Link
-                      href="/jagannath-puri-tour-package"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-all"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Landmark className="w-3.5 h-3.5 text-[#02146B]" />
-                        <span className="font-semibold text-[11.5px]">Jagannath Puri Tour Package</span>
-                      </div>
-                      <span className="text-[9px] text-[#DC2626] font-bold bg-[#FEE2E2] px-1.5 py-0.5 rounded">
-                        Pilgrimage
-                      </span>
-                    </Link>
-
-                    {/* Full Custom Tour CTA */}
-                    <Link
-                      href="/book-tour"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-center gap-1.5 p-2.5 mt-1 rounded-xl bg-gradient-to-r from-[#000B3B] to-[#02146B] text-white text-[11.5px] font-bold shadow-xs hover:brightness-110 active:translate-y-0.5 transition-all"
-                    >
-                      <span>Custom Odisha Tour Planner</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FEC401]" />
-                    </Link>
+                  <div className="px-2 pb-2 pt-1 space-y-1 border-t border-[#E2E8F0] bg-white">
+                    {[
+                      { href: "/odisha-sightseeing-tour-packages", label: "Odisha Sightseeing", icon: Compass },
+                      { href: "/bhubaneswar-tour-packages", label: "Bhubaneswar Tours", icon: Building2 },
+                      { href: "/puri-tour-packages", label: "Puri Tour Packages", icon: MapPin },
+                      { href: "/konark-tour-packages", label: "Konark Tour Packages", icon: Sun },
+                      { href: "/jagannath-puri-tour-package", label: "Jagannath Puri Yatra", icon: Landmark },
+                      { href: "/book-tour", label: "Custom Odisha Tour", icon: Palmtree },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[#FAF9F5] text-xs font-semibold text-[#1E293B]"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Icon className="w-3.5 h-3.5 text-[#001162]" />
+                            <span>{item.label}</span>
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>

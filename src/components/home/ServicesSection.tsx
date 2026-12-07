@@ -188,14 +188,14 @@ export const ServicesSection: React.FC = () => {
   const ActiveIcon = active.icon;
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
+    <section className="py-8 sm:py-12 lg:py-14 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
       {/* Subtle Ambient Decorative Gradients */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FEC401]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-96 h-96 bg-[#02146B]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header - Non-card, Editorial Typography */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-4 pb-6 border-b border-[#E2E8E2]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 border-b border-[#E2E8E2]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9]/80 px-3 py-1 rounded-full border border-[#B6D6D2] shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />

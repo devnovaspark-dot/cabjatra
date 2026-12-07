@@ -60,7 +60,7 @@ export default function HourlyRentalsPage() {
         "Option to extend hours on request with transparent per-hour tariffs",
       ]}
       exclusions={[
-        "Excess kilometre charges beyond package threshold (billed at ₹12/km Sedan, ₹16/km SUV)",
+        "Additional distance or extra hours beyond your selected package (confirmed upfront before dispatch)",
         "Excess hourly waiting beyond booked slot (billed at ₹150/hr)",
         "Municipal parking tickets and mall parking receipts",
       ]}

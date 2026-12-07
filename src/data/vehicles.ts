@@ -9,7 +9,7 @@ export interface VehicleCategory {
   ac: boolean;
   image: string;
   indicativeBaseFare: string;
-  ratePerKm: number;
+  availableForHourly: boolean;
   features: string[];
   recommendedFor: string;
   tag?: string;
@@ -27,7 +27,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     ac: true,
     image: "/images/fleet/hatchback.webp",
     indicativeBaseFare: "Commercial Permit • AC Guaranteed",
-    ratePerKm: 11,
+    availableForHourly: true,
     features: [
       "Full AC with clean fabric upholstery",
       "Compact luggage storage (2 travel bags)",
@@ -48,7 +48,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     ac: true,
     image: "/images/fleet/sedan.webp",
     indicativeBaseFare: "Verified Driver • Dual-Zone AC",
-    ratePerKm: 13,
+    availableForHourly: true,
     features: [
       "Extra rear legroom & plush ergonomic seating",
       "Generous boot space for up to 3 large suitcases",
@@ -69,7 +69,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     ac: true,
     image: "/images/fleet/suv.webp",
     indicativeBaseFare: "High Ground Clearance • Rugged AC",
-    ratePerKm: 16,
+    availableForHourly: true,
     features: [
       "High ground clearance for interior routes and ghat corridors",
       "Comfortable seating configuration for up to 6 passengers",
@@ -90,7 +90,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     ac: true,
     image: "/images/fleet/large-car.webp",
     indicativeBaseFare: "Innova Crysta Class • Captain Seats",
-    ratePerKm: 19,
+    availableForHourly: true,
     features: [
       "Dual-zone climate control with dedicated rear AC roof vents",
       "Plush captain chairs / flexible 7-passenger configuration",
@@ -111,7 +111,7 @@ export const VEHICLE_FLEET: VehicleCategory[] = [
     ac: true,
     image: "/images/fleet/mini-bus.webp",
     indicativeBaseFare: "Push-back Seats • Group Travel",
-    ratePerKm: 28,
+    availableForHourly: false,
     features: [
       "Individual reclining push-back seats with padded armrests",
       "High-roof standing aisle with panoramic tour windows",
