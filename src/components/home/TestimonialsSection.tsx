@@ -92,7 +92,6 @@ export const TestimonialsSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 border-b border-[#E2E8E2]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider mb-2.5 border border-[#B6D6D2] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Verified Passenger Logs &bull; 100% Commercial Fleet</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
@@ -247,7 +246,6 @@ export const TestimonialsSection: React.FC = () => {
             className="px-5 py-2.5 rounded-xl bg-[#FAF9F5] hover:bg-white text-[#02146B] font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition shrink-0"
           >
             <span>Experience Verified Travel</span>
-            <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
           </a>
         </div>
       </div>

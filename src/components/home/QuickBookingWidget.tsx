@@ -227,7 +227,6 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
           <span>Advance deposit after fleet verification</span>
         </span>
         <span className="hidden lg:flex items-center gap-1.5 text-[#FEC401] font-bold">
-          <Sparkles className="w-3.5 h-3.5 shrink-0" />
           <span>Prime Sedans, Innova Crysta &amp; Urbania</span>
         </span>
       </div>

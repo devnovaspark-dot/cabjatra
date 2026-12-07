@@ -175,7 +175,6 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           {/* Kicker Pill */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#FEC401]/40 text-xs font-bold text-[#FEC401] shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>Odisha Cab Service Distinction • Established Mobility Protocol</span>
           </div>
 
@@ -246,7 +245,6 @@ export default function AboutPage() {
             <div className="lg:col-span-6 flex flex-col justify-between gap-5">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#000B3B] bg-white px-3.5 py-1.5 rounded-full border border-[#CBD5E1] shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>The Story of CabJatra</span>
                 </div>
 
@@ -795,13 +793,12 @@ export default function AboutPage() {
                       <span>5+ Yrs Highway Mastery</span>
                     </div>
                     <div className="flex items-center gap-1.5 p-2 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] shadow-2xs">
-                      <Sparkles className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
                       <span>Non-Smoking Fleet</span>
                     </div>
                   </div>
 
                   <div className="px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#64748B] italic flex items-center gap-1.5">
-                    <span className="text-[#D97706] font-bold">★ 4.9/5:</span>
+                    <span className="text-[#D97706] font-bold">4.9/5:</span>
                     <span>&ldquo;Courteous, smooth driving along Marine Drive for our elderly parents.&rdquo;</span>
                   </div>
                 </div>
@@ -1135,7 +1132,6 @@ export default function AboutPage() {
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-4 flex flex-col items-center justify-center">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-[#FEC401]/40 text-xs font-bold text-[#FEC401]">
-                <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
                 <span>Odisha Cab Service Distinction</span>
               </div>
 

@@ -19,7 +19,6 @@ export const FaqSection: React.FC = () => {
         {/* Section Header - Clean and Centered as Before */}
         <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7 space-y-2 sm:space-y-2.5">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">
-            <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>Frequently Asked Questions</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] font-display">

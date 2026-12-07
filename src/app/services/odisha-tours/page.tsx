@@ -40,7 +40,6 @@ export default function OdishaToursServicePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-900/90 text-xs font-semibold text-accent-300 border border-brand-800">
-              <Sparkles className="w-3.5 h-3.5 text-accent-400" />
               <span>Curated Odisha Heritage Circuits</span>
             </div>
 

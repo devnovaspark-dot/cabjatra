@@ -1092,7 +1092,6 @@ export const HeroSection: React.FC = () => {
         </span>
         <span className="hidden sm:inline text-white/30">&bull;</span>
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
           <span>Zero Surge Pricing Guarantee</span>
         </span>
       </div>

@@ -421,7 +421,6 @@ export const HowItWorksSection: React.FC = () => {
         {/* Compact Header */}
         <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#F1F5F9] text-[10.5px] font-bold text-[#02146B] uppercase tracking-wider mb-1.5 border border-[#C1DAD7]">
-            <Sparkles className="w-3 h-3 text-[#FEC401]" />
             <span>The Pre-Booked Guarantee</span>
           </div>
           <h2 className="text-xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">

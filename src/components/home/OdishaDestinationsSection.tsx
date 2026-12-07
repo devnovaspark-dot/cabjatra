@@ -19,7 +19,6 @@ export const OdishaDestinationsSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-7 gap-3 sm:gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9]/70 px-3 py-1 rounded-full border border-[#C1DAD7]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Editorial Travelogue Showcase</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] font-display">

@@ -22,7 +22,6 @@ export const VehicleFleetSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-6 gap-3 sm:gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9]/70 px-3 py-1 rounded-full border border-[#C1DAD7]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Verified Commercial Fleet Showroom</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] font-display">
@@ -59,7 +58,7 @@ export const VehicleFleetSection: React.FC = () => {
             return (
               <div
                 key={vehicle.id}
-                className="card-skeuo rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group bg-white border border-[#E2E8E2] hover:border-[#02146B]/40 hover:shadow-lg transition-all"
+                className="rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between bg-white border border-[#E2E8E2] shadow-sm"
               >
                 <div>
                   {/* Real Commercial Vehicle Showcase (Compact on Mobile) */}
@@ -69,7 +68,7 @@ export const VehicleFleetSection: React.FC = () => {
                       alt={`${vehicle.name} - ${vehicle.models}`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-center"
                       priority={vehicle.id === "sedan" || vehicle.id === "hatchback"}
                     />
                     {/* Subtle lower gradient vignette for depth */}
@@ -126,7 +125,7 @@ export const VehicleFleetSection: React.FC = () => {
 
                   <Link
                     href={`/book-cab?vehicle=${vehicle.id}`}
-                    className="py-1.5 px-3.5 sm:py-2 sm:px-3.5 rounded-xl btn-skeuo-dark text-white text-xs font-bold transition-all flex items-center gap-1.5 hover:brightness-110 active:scale-[0.98]"
+                    className="py-1.5 px-3.5 sm:py-2 sm:px-3.5 rounded-xl bg-[#001162] text-white text-xs font-bold flex items-center gap-1.5"
                   >
                     <span>Select</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#FEC401]" />

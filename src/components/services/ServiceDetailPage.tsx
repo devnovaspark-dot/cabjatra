@@ -338,7 +338,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white shadow-xs">
                 <div className="flex items-center gap-1.5 text-[#FEC401]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
                   <span>{badge}</span>
                 </div>
                 <span className="w-1 h-1 rounded-full bg-white/40" />
@@ -575,7 +574,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none" />
 
                   <div className="absolute top-2.5 sm:top-3.5 left-2.5 sm:left-3.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#FEC401]/50 text-[10px] sm:text-[11px] font-bold text-[#FEC401] shadow-xs flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3 text-[#FEC401]" />
                     <span>Premium Family Class</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
@@ -946,7 +944,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Service Value Proposition</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
@@ -1000,7 +997,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
 
                     <div className="absolute top-2.5 sm:top-3.5 inset-x-2.5 sm:inset-x-3.5 flex items-center justify-between">
                       <span className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[9.5px] sm:text-[10.5px] font-bold text-[#FEC401] shadow-sm flex items-center gap-1.5">
-                        <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#FEC401]" />
                         <span>{cardTag}</span>
                       </span>
 

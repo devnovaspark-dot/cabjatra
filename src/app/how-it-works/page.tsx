@@ -521,7 +521,6 @@ export default function HowItWorksPage() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 sm:space-y-5">
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-[#FEC401]/40 text-xs font-semibold text-[#FEC401] shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
             <span>The Pre-Booked Guarantee • How It Works</span>
           </div>
 
@@ -565,7 +564,6 @@ export default function HowItWorksPage() {
           {/* Eyebrow & Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9] text-xs font-bold text-[#02146B] uppercase tracking-wider mb-2.5 border border-[#C1DAD7] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>The Pre-Booked Guarantee • Step-by-Step Experience</span>
             </div>
             <h2 className="text-xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
@@ -756,7 +754,6 @@ export default function HowItWorksPage() {
               >
                 <div className="text-xl sm:text-2xl font-black font-display text-[#02146B] flex items-center gap-1">
                   <span>{item.stat}</span>
-                  <Sparkles className="w-3 h-3 text-[#FEC401]" />
                 </div>
                 <div className="text-xs font-bold text-[#0F172A] mt-0.5">{item.label}</div>
                 <div className="text-[10px] text-[#718080] font-medium mt-0.5">{item.sub}</div>
@@ -843,7 +840,6 @@ export default function HowItWorksPage() {
           {/* Compact Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F1F5F9]/90 text-[10px] font-extrabold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Comparative Standard • The Mobility Divide</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
@@ -976,7 +972,6 @@ export default function HowItWorksPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Workflow Clarity</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#0F172A]">
@@ -1027,7 +1022,6 @@ export default function HowItWorksPage() {
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-4 flex flex-col items-center justify-center">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-[#FEC401]/40 text-xs font-bold text-[#FEC401]">
-                <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
                 <span>Ready to Travel with Certainty?</span>
               </div>
 

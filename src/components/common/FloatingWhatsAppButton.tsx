@@ -88,7 +88,6 @@ export const FloatingWhatsAppButton: React.FC = () => {
 
             <div className="pt-2.5 border-t border-[#E5EAE5] flex items-center justify-between text-[11px] text-[#667575]">
               <span className="flex items-center gap-1 text-[#075E54] font-medium">
-                <Sparkles className="w-3 h-3 text-[#FEC401]" />
                 Typically replies in 2 mins
               </span>
               <a

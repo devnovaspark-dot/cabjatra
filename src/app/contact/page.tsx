@@ -253,7 +253,6 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-[#25D366]/25 border border-white/10 hover:border-[#25D366]/50 text-xs text-white/90 hover:text-white transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
                   <span>Konark Marine Drive</span>
                 </a>
               </div>
@@ -678,7 +677,6 @@ export default function ContactPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9]/80 text-[10px] font-bold text-[#02146B] uppercase tracking-wider border border-[#C1DAD7]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Contact Clarifications</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#0F172A]">

@@ -360,7 +360,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none" />
 
                 <div className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#FEC401]/50 text-[11px] font-bold text-[#FEC401] shadow-xs flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3 text-[#FEC401]" />
                   <span>Premium Family Class</span>
                 </div>
                 <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-xs font-black text-[#000B3B] shadow-md">
@@ -555,7 +554,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
         {fleetFooterNote && (
           <div className="mt-8 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF9F5] border border-[#CBD5E1] text-xs font-bold text-[#0F172A] shadow-2xs">
-              <Sparkles className="w-4 h-4 text-[#D97706]" />
               <span>{fleetFooterNote}</span>
             </div>
           </div>
@@ -631,7 +629,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
             {/* Top Badge Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-bold text-white shadow-xs">
               <div className="flex items-center gap-1.5 text-[#FEC401]">
-                <Sparkles className="w-4 h-4 text-[#FEC401]" />
                 <span>{badge.split("&bull;")[0].trim()}</span>
               </div>
               <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
@@ -738,7 +735,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
             </div>
 
             <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FEF08A] text-[11px] font-bold text-[#92400E] self-start sm:self-auto">
-              <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
               <span>100% Bespoke Flexible Stops</span>
             </div>
           </div>
@@ -995,7 +991,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
 
                   {/* Top Right Sightseeing Badge */}
                   <div className="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[10.5px] font-black uppercase tracking-wider text-[#000B3B] shadow-md flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#000B3B]" />
                     <span>Must-Visit</span>
                   </div>
 
@@ -1106,7 +1101,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                       {/* Badge and Duration Row */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-black uppercase tracking-wider text-[#000B3B] bg-gradient-to-r from-[#FEC401] to-[#E5AD00] px-3 py-1 rounded-full shadow-xs flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-[#000B3B]" />
                           <span>{pkg.badge}</span>
                         </span>
                         <span className="text-[11px] text-[#0F172A] font-bold flex items-center gap-1.5 bg-[#FAF9F5] px-2.5 py-1 rounded-full border border-[#CBD5E1] shadow-2xs">
@@ -1222,7 +1216,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                   <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.05)] hover:shadow-[0_20px_45px_rgba(0,11,59,0.1)] hover:-translate-y-1 transition-all space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <span className="text-xs font-black uppercase tracking-wider text-[#000B3B] bg-gradient-to-r from-[#FEC401] to-[#E5AD00] px-3.5 py-1 rounded-full shadow-xs flex items-center gap-1.5">
-                        <Sparkles className="w-3 h-3 text-[#000B3B]" />
                         <span>{dayItem.day}</span>
                       </span>
                       <span className="text-[11px] font-bold text-[#16A34A] bg-[#DCFCE7] px-3 py-1 rounded-full border border-[#BBF7D0] inline-flex items-center gap-1.5">
@@ -1246,7 +1239,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                             key={hlIdx}
                             className="text-[11px] font-bold text-[#0F172A] bg-[#FAF9F5] px-3 py-1 rounded-xl border border-[#CBD5E1] inline-flex items-center gap-1.5 shadow-2xs hover:border-[#FEC401] transition-colors"
                           >
-                            <Sparkles className="w-3 h-3 text-[#D97706]" />
                             <span>{hl}</span>
                           </span>
                         ))}
@@ -1267,7 +1259,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#02146B] mb-2.5 bg-white px-3.5 py-1.5 rounded-full border border-[#CBD5E1] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
               <span>Tour Value Proposition</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
@@ -1329,7 +1320,6 @@ export const TourPackageDetailPage: React.FC<TourDetailProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
                   <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
                     <span className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[10.5px] font-bold text-[#FEC401] shadow-sm flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
                       <span>Flexible Road Travel</span>
                     </span>
                     <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FEC401] to-[#E5AD00] text-[#000B3B] font-black text-xs flex items-center justify-center shadow-md">

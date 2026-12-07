@@ -198,7 +198,6 @@ export const ServicesSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 border-b border-[#E2E8E2]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9]/80 px-3 py-1 rounded-full border border-[#B6D6D2] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEC401]" />
               <span>Dedicated Mobility Verticals</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
