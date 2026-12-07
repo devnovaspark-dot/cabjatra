@@ -46,7 +46,7 @@ export const PopularJourneysSection: React.FC = () => {
                 priority
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 via-45% to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 via-55% to-black/10" />
             </div>
 
             {/* Top Badges */}
@@ -71,7 +71,7 @@ export const PopularJourneysSection: React.FC = () => {
                 <h3 className="text-lg sm:text-3xl font-bold font-display text-white drop-shadow-md">
                   Bhubaneswar ⇄ Puri Golden Beach
                 </h3>
-                <p className="text-xs sm:text-sm text-[#F1F5F9]/90 max-w-xl mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
+                <p className="text-xs sm:text-sm text-white/95 max-w-xl mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                   Direct highway transit via NH-316 to Lord Jagannath Temple &amp; the Blue Flag Golden Beach. Drivers hold designated temple parking passes and know the Marine Drive bypass.
                 </p>
               </div>
