@@ -254,11 +254,7 @@ export default function AboutPage() {
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  Every year, hundreds of thousands of pilgrims, families, and corporate executives arrive in Odisha. Yet, the initial moment of arrival is all too frequently marred by street chaos: sudden cancellations on generic ride-hailing apps, unpermitted private white-plate cars with broken ACs, and aggressive 3x surge extortion during peak heat or festival seasons.
-                </p>
-
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  We founded <strong>CabJatra</strong> on a simple principle: <em>travelers in Odisha deserve unwavering certainty</em>. By operating a dedicated human dispatch desk, enforcing 100% yellow-board commercial licensing, and guaranteeing locked fixed tariffs, we eliminate transit anxiety so you can focus on the sacred beauty of Odisha.
+                  Travelers arriving in Odisha deserve certainty—not last-minute app cancellations, broken ACs, or festival surge pricing. With a dedicated 24/7 human dispatch desk and 100% yellow-board commercial cabs, <strong>CabJatra</strong> delivers punctual, stress-free journeys across all 30 districts.
                 </p>
               </div>
 
