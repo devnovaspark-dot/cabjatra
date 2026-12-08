@@ -350,13 +350,8 @@ export const ServicesSection: React.FC = () => {
               {/* Subtle Edge Contrast Gradients */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#021819] via-transparent to-black/30 pointer-events-none" />
 
-              {/* TOP BAR: Floating Guarantee Badges */}
-              <div className="relative z-10 p-3.5 sm:p-5 flex items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[#FEC401] text-xs font-bold shadow-md">
-                  <ActiveIcon className="w-3.5 h-3.5" />
-                  <span>{active.badge}</span>
-                </div>
-
+              {/* TOP BAR: Floating Guarantee Badge */}
+              <div className="relative z-10 p-3.5 sm:p-5 flex items-center justify-end gap-3">
                 <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-medium shadow-md">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
                   <span>100% Commercial Fleet</span>
