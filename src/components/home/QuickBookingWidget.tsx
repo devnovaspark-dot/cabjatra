@@ -101,7 +101,11 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#FEC401]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* 4 Purpose Tabs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-black/50 rounded-xl sm:rounded-2xl mb-4 sm:mb-5 border border-white/15 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]">
+      <div
+        role="tablist"
+        aria-label="Booking type"
+        className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-[#000622]/75 rounded-2xl mb-4 sm:mb-5 border border-white/15 shadow-inner"
+      >
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = serviceType === tab.id;
@@ -109,14 +113,16 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => {
                 setServiceType(tab.id);
                 setSubOption(tab.defaultSub);
               }}
-              className={`py-2.5 px-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 select-none cursor-pointer ${
+              className={`py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 select-none cursor-pointer transition-all duration-150 ${
                 isActive
-                  ? "bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-bold shadow-sm"
-                  : "text-white/85 hover:text-white"
+                  ? "bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-extrabold border border-[#FEF08A]/70 shadow-[0_2px_10px_rgba(254,196,1,0.3)]"
+                  : "bg-white/[0.06] hover:bg-white/[0.13] text-white/90 hover:text-white font-semibold border border-white/10 hover:border-white/25"
               }`}
             >
               <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#001162]" : "text-[#FEC401]"}`} />
