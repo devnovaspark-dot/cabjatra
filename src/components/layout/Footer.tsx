@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
           <div className="text-center lg:text-left space-y-1">
             <h3 className="text-lg sm:text-xl font-bold font-display text-white">
               Need Instant Cab Dispatch or a{" "}
-              <span className="text-[#FEC401]">Custom Tour Plan?</span>
+              <span className="text-[#FEC401]">Scheduled Ride?</span>
             </h3>
             <p className="text-xs text-[#F1F5F9]/80">
               100% yellow-board commercial fleet • Verified drivers • advance after confirmation
@@ -135,17 +135,16 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-[#F1F5F9]/80">
               <li><Link href="/" className="hover:text-[#FEC401] transition-colors">Home</Link></li>
               <li><Link href="/book-cab" className="hover:text-[#FEC401] transition-colors">Book a Cab</Link></li>
-              <li><Link href="/book-tour" className="hover:text-[#FEC401] transition-colors">Book a Tour</Link></li>
               <li><Link href="/how-it-works" className="hover:text-[#FEC401] transition-colors">How It Works</Link></li>
               <li><Link href="/about" className="hover:text-[#FEC401] transition-colors">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-[#FEC401] transition-colors">Contact Us</Link></li>
             </ul>
           </div>
 
-          {/* Column 3: Cabs & Tours */}
+          {/* Column 3: Cab Services */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#FEC401]">
-              Cabs &amp; Tours
+              Cab Services
             </h4>
             <ul className="space-y-2 text-xs text-[#F1F5F9]/80">
               <li><Link href="/cab-service-in-bhubaneswar" className="hover:text-[#FEC401] transition-colors">Cab Service in Bhubaneswar</Link></li>
@@ -153,7 +152,7 @@ export const Footer: React.FC = () => {
               <li><Link href="/book-online-taxi-in-kataka" className="hover:text-[#FEC401] transition-colors">Online Taxi in Kataka</Link></li>
               <li><Link href="/services/airport-transfers" className="hover:text-[#FEC401] transition-colors">BBI Airport Transfers</Link></li>
               <li><Link href="/services/outstation-cabs" className="hover:text-[#FEC401] transition-colors">Outstation Cabs</Link></li>
-              <li><Link href="/odisha-sightseeing-tour-packages" className="hover:text-[#FEC401] transition-colors">Odisha Tour Packages</Link></li>
+              <li><Link href="/services/hourly-rentals" className="hover:text-[#FEC401] transition-colors">Hourly Cab Rentals</Link></li>
             </ul>
           </div>
 

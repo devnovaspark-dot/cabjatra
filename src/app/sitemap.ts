@@ -84,49 +84,14 @@ const SITEMAP_ROUTES: SitemapRouteConfig[] = [
     priority: 0.9,
   },
 
-  // Tier 4 — Curated Odisha Tour Packages & Custom Tour Flow
-  {
-    path: "/odisha-sightseeing-tour-packages",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/bhubaneswar-tour-packages",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/puri-tour-packages",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/konark-tour-packages",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/jagannath-puri-tour-package",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/services/odisha-tours",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
-  {
-    path: "/book-tour",
-    lastModified: TOURS_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  },
+  // Tier 4 — Temporarily disabled tour package routes:
+  // { path: "/odisha-sightseeing-tour-packages", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/bhubaneswar-tour-packages", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/puri-tour-packages", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/konark-tour-packages", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/jagannath-puri-tour-package", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/services/odisha-tours", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+  // { path: "/book-tour", lastModified: TOURS_UPDATED, changeFrequency: "weekly", priority: 0.85 },
 
   // Tier 5 — Informational & Trust Pages
   {

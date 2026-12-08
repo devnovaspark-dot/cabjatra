@@ -188,10 +188,10 @@ export const PopularJourneysSection: React.FC = () => {
                   <span>Standby Included</span>
                 </span>
                 <Link
-                  href="/book-tour?destination=konark"
+                  href="/book-cab?service=outstation&to=Konark%20Sun%20Temple"
                   className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-b from-white to-[#EEF3EE] hover:bg-[#02146B] text-[#02146B] hover:text-white border border-[#CBD7CB] hover:border-transparent text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-skeuo shrink-0"
                 >
-                  <span>Explore Circuit</span>
+                  <span>Book Cab</span>
                   <ArrowRight className="w-3 h-3 text-[#FEC401]" />
                 </Link>
               </div>

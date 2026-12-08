@@ -58,15 +58,6 @@ const CATEGORIES: DiscoveryCategory[] = [
     badge: "Zero Surges",
     actionText: "Book City Ride",
   },
-  {
-    title: "Odisha Tour Packages",
-    subtitle: "Curated heritage circuits covering Golden Triangle, Puri temple yatras & Chilika boat safaris.",
-    icon: <Palmtree className="w-5 h-5 text-white" />,
-    image: "/images/banner copy 9.webp",
-    link: "/services/odisha-tours",
-    badge: "Curated Heritage",
-    actionText: "Explore Tour Circuits",
-  },
 ];
 
 export const ServiceDiscoverySection: React.FC = () => {

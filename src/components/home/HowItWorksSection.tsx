@@ -253,10 +253,10 @@ export const HowItWorksSection: React.FC = () => {
       km: "KM 00",
       milestone: "Bhubaneswar Departure Hub",
       title: "Select Journey & Vehicle Class",
-      desc: "Pick your travel format: Bhubaneswar Airport (BBI) pickup, one-way or round-trip outstation cab, or Odisha tour circuit (Puri, Konark, Cuttack). Select your verified AC Sedan, Innova Crysta, or Urbania with zero upfront lock-in.",
+      desc: "Pick your travel format: Bhubaneswar Airport (BBI) pickup, one-way or round-trip outstation cab, or intercity ride to Puri, Konark, and Cuttack. Select your verified AC Sedan, Innova Crysta, or Urbania with zero upfront lock-in.",
       icon: <CalendarSearch className="w-5 h-5 text-[#FEC401]" />,
       badge: "No Upfront Lock-in",
-      feature: "BBI pickup, outstation or Odisha tour circuits",
+      feature: "BBI pickup, outstation or city cab rides",
       corridor: "NH-316 Coastal Hub • Live Standby",
     },
     {
@@ -678,7 +678,7 @@ export const HowItWorksSection: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#FEC401] shrink-0 mt-0.5" />
-                  <span><strong>24/7 Human WhatsApp Desk:</strong> Direct phone and WhatsApp coordination with real Odisha dispatchers for airport taxi transfers and Odisha tour packages.</span>
+                  <span><strong>24/7 Human WhatsApp Desk:</strong> Direct phone and WhatsApp coordination with real Odisha dispatchers for airport taxi transfers and outstation cab rides.</span>
                 </li>
               </ul>
             </div>

@@ -175,12 +175,9 @@ export const Navbar: React.FC = () => {
                   isServicesOpen ||
                   pathname.startsWith("/services") ||
                   pathname.startsWith("/book-cab") ||
-                  pathname.startsWith("/book-tour") ||
                   pathname.startsWith("/cab-service-in-") ||
                   pathname.startsWith("/taxi-service-in-") ||
-                  pathname.startsWith("/book-online-taxi-in-") ||
-                  pathname.includes("tour-package") ||
-                  pathname.includes("tour-packages")
+                  pathname.startsWith("/book-online-taxi-in-")
                     ? "text-[#FEC401] bg-white/10 font-bold shadow-xs"
                     : "text-[#FAF9F5]/90 hover:text-[#FEC401] hover:bg-white/10"
                 }`}

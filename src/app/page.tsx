@@ -6,11 +6,11 @@ import { WhyCabjatraSection } from "@/components/home/WhyCabjatraSection";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Odisha Tour Package by Cab | Cabjatra",
+    absolute: "Cab Service in Odisha | Pre-Booked AC Cabs | Cabjatra",
   },
   description:
-    "Explore Odisha with Cabjatra’s flexible cab tour packages. Discover temples, beaches, heritage sites, and scenic destinations with comfortable travel and local expertise.",
-  keywords: ["Odisha Tour Package by Cab"],
+    "Book reliable pre-booked AC cabs across Bhubaneswar, Puri, Kataka, and Odisha with zero driver cancellations, verified chauffeurs, and clear fares.",
+  keywords: ["Cab Service in Odisha", "Bhubaneswar Cab Service"],
   alternates: {
     canonical: "https://www.cabjatra.com/",
   },
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 import { PopularJourneysSection } from "@/components/home/PopularJourneysSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { VehicleFleetSection } from "@/components/home/VehicleFleetSection";
-import { OdishaDestinationsSection } from "@/components/home/OdishaDestinationsSection";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { TrustSafetySection } from "@/components/home/TrustSafetySection";
 import { FaqSection } from "@/components/home/FaqSection";
@@ -50,9 +49,6 @@ export default function HomePage() {
 
       {/* SECTION 6 — TRUST, SAFETY & LEGAL COMPLIANCE PROTOCOLS */}
       <TrustSafetySection />
-
-      {/* SECTION 8 — EXPLORE TIMELESS ODISHA (TOUR PACKAGES & TRAVELOGUE) */}
-      <OdishaDestinationsSection />
 
       {/* SECTION 9 — COMMON BOOKING INQUIRIES & OPERATIONS DESK */}
       <FaqSection />

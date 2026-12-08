@@ -82,30 +82,8 @@ const VERTICALS: MobilityVertical[] = [
     whatsappText: "Hi CabJatra Desk, I need an outstation highway cab in Odisha.",
   },
   {
-    id: "tours",
-    num: "03",
-    title: "Odisha Curated Circuits",
-    shortTag: "Heritage & Nature",
-    tagline: "Sacred Golden Triangle & Chilika dolphin trails with standby luggage custody",
-    description:
-      "Experience timeless Odisha—from Puri Jagannath Dham and Konark Sun Temple to the serene dolphin lagoons of Chilika Satapada. Your dedicated driver remains on standby at every temple gate, safeguarding your family luggage during darshans.",
-    image:
-      "/images/Odisha Curated Circuits copy.webp",
-    icon: Palmtree,
-    badge: "Curated Heritage Trails",
-    perks: [
-      { label: "Darshan Custody", desc: "Driver safeguards luggage at shrines" },
-      { label: "Flexible Photo Halts", desc: "Unlimited scenic stops on Marine Drive" },
-      { label: "Local Route Guidance", desc: "Drivers versed in temple darshan protocols" },
-    ],
-    ctaText: "Explore Tour Circuits",
-    ctaLink: "/book-tour",
-    learnMoreLink: "/services/odisha-tours",
-    whatsappText: "Hi CabJatra Tour Desk, I want custom quotes for Odisha curated tour circuits.",
-  },
-  {
     id: "hourly",
-    num: "04",
+    num: "03",
     title: "Hourly Cab & Driver Standby",
     shortTag: "4, 8 & 12 Hr Flexible",
     tagline: "Dedicated executive vehicle and professional driver on call across the city",
@@ -127,7 +105,7 @@ const VERTICALS: MobilityVertical[] = [
   },
   {
     id: "corporate",
-    num: "05",
+    num: "04",
     title: "Corporate Fleet & Conclaves",
     shortTag: "Enterprise SLA",
     tagline: "Standardized business travel logistics with centralized GST billing and invoices",
@@ -149,7 +127,7 @@ const VERTICALS: MobilityVertical[] = [
   },
   {
     id: "local",
-    num: "06",
+    num: "05",
     title: "Scheduled Urban City Rides",
     shortTag: "Zero Cancellations",
     tagline: "Pre-allocated point-to-point urban rides with guaranteed early-morning arrival",
