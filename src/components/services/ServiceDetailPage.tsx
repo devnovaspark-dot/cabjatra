@@ -364,7 +364,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                 "100% Commercial Yellow-Plate",
                 "Zero Surge Tariffs",
                 "Chilled Dual AC Guaranteed",
-                "Live Flight Radar Sync"
+                "Live Flight Status Sync"
               ]).map((pill, pIdx) => (
                 <div key={pIdx} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-white shadow-xs">
                   {pIdx === 0 ? <ShieldCheck className="w-4 h-4 text-[#FEC401]" /> :
@@ -1508,10 +1508,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
 {/* ========================================================================= */ }
 {/* SECTION 9: HIGH-IMPACT LUXURY BOTTOM BOOKING PAVILION                     */ }
 {/* ========================================================================= */ }
-<section className="py-16 sm:py-20 bg-gradient-to-br from-[#000B3B] via-[#001162] to-[#000B3B] text-white relative overflow-hidden">
-  <div className="absolute top-0 right-1/3 w-96 h-96 bg-[#FEC401]/10 rounded-full blur-3xl pointer-events-none" />
+<section className="py-10 sm:py-14 bg-[#FAF9F5]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="rounded-3xl py-12 sm:py-16 px-6 sm:px-10 bg-gradient-to-br from-[#000B3B] via-[#001162] to-[#000B3B] text-white relative overflow-hidden border border-[#FEC401]/30 shadow-2xl">
+      <div className="absolute top-0 right-1/3 w-96 h-96 bg-[#FEC401]/10 rounded-full blur-3xl pointer-events-none" />
 
-  <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div className="relative z-10 max-w-3xl mx-auto text-center space-y-4">
     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10.5px] font-bold text-[#FEC401]">
       <ShieldCheck className="w-3.5 h-3.5" />
       <span>{readyToConfirmBadge || "Dedicated Dispatch Desk Active 24/7"}</span>
@@ -1549,6 +1551,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
       <span>🛡️ 100% Commercial Fleet</span>
       <span>⚡ Zero Surge Pricing Guarantee</span>
       <span>💳 Transparent Fixed Tariffs</span>
+    </div>
+      </div>
     </div>
   </div>
 </section>
