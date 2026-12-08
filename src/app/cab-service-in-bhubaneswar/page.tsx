@@ -24,7 +24,7 @@ export default function CabServiceInBhubaneswarPage() {
       heroHeadline="Cab Service in Bhubaneswar"
       heroSubtitle="Airport drops at BBI, daily office rides to Infocity, and weekend trips to Puri and Konark. Every car has AC, every driver is verified, and you never pay surge charges."
       tagline="Every car has AC, every driver is verified, and you never pay surge charges"
-      badge="Bhubaneswar City & Airport Cabs"
+      badge="Bhubaneswar City & Airport Cabs · 4.9/5 rating · 12,400+ rides"
       heroImage="/images/banner copy 2.webp"
       heroPills={[
         "Yellow-board commercial cars",
@@ -40,7 +40,81 @@ export default function CabServiceInBhubaneswarPage() {
         "No last-minute cancellation",
         "Clear rates",
       ]}
-      overview="Experience seamless, hassle-free cab booking across the Temple City. Whether landing at Biju Patnaik International Airport (BBI), commuting to Infocity and Patia tech parks, or heading out on an intercity pilgrimage to Puri, CABJATRA delivers 100% yellow-board commercial AC vehicles, verified local drivers, and zero surge pricing."
+      fleetBadge="Our Cars"
+      fleetTitle="Choose the Right Cab for Your Trip"
+      fleetSubtitle="Every car is a yellow-board commercial taxi with working AC, and we keep it clean for every trip. Pick the size that suits your family and your luggage."
+      sedanOverride={{
+        topTag: "Executive Sedan",
+        priceTag: "Fixed Fare",
+        statusTag: "Ready for Quick Booking",
+        acTag: "AC Front and Back",
+        models: "Maruti Swift Dzire, Toyota Etios",
+        desc: "A smooth ride on the highway, soft seats and a good-sized boot. Right for BBI airport drops and the Bhubaneswar, Puri and Konark circuit.",
+        seats: "4 seats",
+        bags: "3 bags",
+        acStat: "AC front & back",
+        bullets: [
+          "Extra legroom in the back seat, cleaned before every ride",
+          "Boot space for 3 big suitcases",
+          "No extra charge at peak hours",
+        ],
+        ctaText: "Book Prime Sedan",
+      }}
+      suvOverride={{
+        ribbon: "Most booked for family tours and temple trips",
+        topTag: "Family Class",
+        priceTag: "Fixed Fare",
+        statusTag: "Car Confirmed",
+        acTag: "Separate AC for Back Rows",
+        models: "Toyota Innova Crysta, Maruti Ertiga",
+        desc: "Comfortable captain seats, a smooth ride and its own AC for the back rows. A good choice when you're travelling with elderly parents or going to Puri with the whole family.",
+        seats: "7 seats",
+        bags: "4 to 5 bags",
+        acStat: "Rear AC",
+        bullets: [
+          "Captain seats with armrests",
+          "High ground clearance for beach and village roads",
+          "Room for suitcases and Mahaprasad boxes",
+        ],
+        ctaText: "Book Innova Crysta",
+      }}
+      tempoOverride={{
+        topTag: "Group Travel",
+        priceTag: "Custom Quote",
+        statusTag: "For Pilgrim Groups and Weddings",
+        acTag: "Full Cabin AC",
+        models: "Force Urbania, 12 to 17 seats",
+        desc: "A high roof so you can stand inside, push-back seats and wide windows. Built for long family tours, pilgrim groups and wedding parties.",
+        seats: "12 to 17 seats",
+        bags: "10+ bags",
+        acStat: "Roof AC",
+        bullets: [
+          "Push-back seats with reading lights",
+          "Big luggage space at the back for group bags",
+          "Driver used to long highway and pilgrimage routes",
+        ],
+        ctaText: "Get a Group Quote",
+      }}
+      qualityAssuranceCards={[
+        {
+          title: "Yellow-board plates",
+          desc: "Every car has a commercial permit and passenger insurance.",
+        },
+        {
+          title: "0% cancellation",
+          desc: "Your driver and car are fixed before the trip.",
+        },
+        {
+          title: "AC on every trip",
+          desc: "Cool from pickup to drop.",
+        },
+        {
+          title: "Pay per kilometre",
+          desc: "One clear per-km rate. No surge on top.",
+        },
+      ]}
+      overview="Airport drops at BBI, daily office rides to Infocity, and weekend trips to Puri and Konark. Every car has AC, every driver is verified, and you never pay surge charges."
+      routesBadge="Popular Routes"
       routesSectionTitle="Popular Routes and Approximate Fares"
       routesSectionSubtitle="Here are rough fares for the routes people book most. Book ahead and get instant confirmation. We don't raise prices at busy hours, which keeps this an affordable taxi service in Bhubaneswar for daily rides and weekend trips."
       routeFares={[
@@ -73,6 +147,7 @@ export default function CabServiceInBhubaneswarPage() {
           suvEstimate: "₹1,400 - ₹1,650",
         },
       ]}
+      whyChooseBadge="Why Cabjatra"
       whyChooseTitle="Why Book with Us?"
       whyChooseSubtitle="Most people looking for the best cab service in Bhubaneswar want two simple things. A driver who actually turns up, and a fare that doesn't change at the last minute. That's what Cabjatra gives you, with verified drivers and clean AC cars."
       whyUsPoints={[
@@ -98,7 +173,7 @@ export default function CabServiceInBhubaneswarPage() {
           badge: "No surge charges",
         },
       ]}
-      cabjatraBadge="100% Commercial Cars"
+      cabjatraBadge="100% Commercial Cars · Our Recommended Standard"
       cabjatraTitle="Cabjatra Cab Service"
       cabjatraSubtitle="A real dispatch team handles every booking, 24 hours a day."
       cabjatraCtaText="Book with Assured Dispatch"
@@ -158,6 +233,7 @@ export default function CabServiceInBhubaneswarPage() {
         },
       ]}
       genericFooterNote="At busy times, more rides get cancelled and you can't be sure what car will turn up."
+      howItWorksBadge="Easy Booking"
       howItWorksTitle="How It Works"
       howItWorksSubtitle="Booking takes a couple of minutes, and we make sure your car reaches on time."
       customSteps={[
@@ -191,7 +267,7 @@ export default function CabServiceInBhubaneswarPage() {
         "Extra waiting time for temple darshan and beach visits",
         "Pickup from your hotel, resort or ashram in Bhubaneswar",
       ]}
-      inclusionsFooter="Clear per-km charges • Clean AC cabin"
+      inclusionsFooter="Clear per-km charges · Clean AC cabin"
       exclusionsBadge="Pay As You Use"
       exclusionsTitle="Paid Separately, As Per Receipt"
       exclusionsSubtitle="You pay only what's actually spent, with a receipt, for things like parking and entry."
@@ -201,7 +277,12 @@ export default function CabServiceInBhubaneswarPage() {
         "Guide fees and temple donations",
       ]}
       exclusionsFooter="Pay by UPI or cash"
+      reviewsBadge="Rider Reviews"
+      reviewsSubtitle="Office-goers, pilgrim families and tourists share how their trips went."
+      reviewsBottomSummary="4.9★ rating for pre-booked cabs and tours"
+      reviewsBottomSubtext="Yellow-board cars · No surge fares · Verified drivers"
       bookingCategoryKey="bhubaneswar"
+      faqBadge="Affordable Taxi Service Bhubaneswar"
       faqSectionTitle="Frequently Asked Questions About Cab Service in Bhubaneswar"
       serviceFaq={[
         {
@@ -233,9 +314,18 @@ export default function CabServiceInBhubaneswarPage() {
           a: "Puri, Konark, Cuttack, Chilika and Satapada are our most booked trips. For any other place in Odisha, send us your route on WhatsApp and we'll share a quote.",
         },
       ]}
+      whatsappHelpText="Have a question about early morning pickups, stops on the way or luggage space?"
+      whatsappButtonText="Chat on WhatsApp"
       readyToConfirmTitle="Ready to Book Your Cab Service in Bhubaneswar?"
       readyToConfirmSubtitle="Send us your route and travel date. Our team will fix a clean yellow-board car for you and share your driver's details on WhatsApp straight away."
       readyToConfirmBadge="Booking Desk Open 24/7"
+      readyToConfirmCtaText="Book Your Cab Now"
+      readyToConfirmCallPrefix="Call Us:"
+      readyToConfirmFooterPills={[
+        "100% commercial cars",
+        "No surge pricing",
+        "Fixed, clear fares",
+      ]}
     />
   );
 }

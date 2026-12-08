@@ -106,6 +106,62 @@ interface ServiceDetailProps {
   readyToConfirmSubtitle?: string;
   readyToConfirmBadge?: string;
   qualityAssuranceCards?: { title: string; desc: string }[];
+  fleetBadge?: string;
+  fleetTitle?: string;
+  fleetSubtitle?: string;
+  sedanOverride?: {
+    topTag?: string;
+    priceTag?: string;
+    statusTag?: string;
+    acTag?: string;
+    models?: string;
+    desc?: string;
+    seats?: string;
+    bags?: string;
+    acStat?: string;
+    bullets?: string[];
+    ctaText?: string;
+  };
+  suvOverride?: {
+    ribbon?: string;
+    topTag?: string;
+    priceTag?: string;
+    statusTag?: string;
+    acTag?: string;
+    models?: string;
+    desc?: string;
+    seats?: string;
+    bags?: string;
+    acStat?: string;
+    bullets?: string[];
+    ctaText?: string;
+  };
+  tempoOverride?: {
+    topTag?: string;
+    priceTag?: string;
+    statusTag?: string;
+    acTag?: string;
+    models?: string;
+    desc?: string;
+    seats?: string;
+    bags?: string;
+    acStat?: string;
+    bullets?: string[];
+    ctaText?: string;
+  };
+  routesBadge?: string;
+  whyChooseBadge?: string;
+  howItWorksBadge?: string;
+  reviewsBadge?: string;
+  reviewsSubtitle?: string;
+  reviewsBottomSummary?: string;
+  reviewsBottomSubtext?: string;
+  faqBadge?: string;
+  whatsappHelpText?: string;
+  whatsappButtonText?: string;
+  readyToConfirmCtaText?: string;
+  readyToConfirmCallPrefix?: string;
+  readyToConfirmFooterPills?: string[];
 }
 
 export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
@@ -160,6 +216,25 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
   readyToConfirmSubtitle,
   readyToConfirmBadge,
   qualityAssuranceCards,
+  fleetBadge,
+  fleetTitle,
+  fleetSubtitle,
+  sedanOverride,
+  suvOverride,
+  tempoOverride,
+  routesBadge,
+  whyChooseBadge,
+  howItWorksBadge,
+  reviewsBadge,
+  reviewsSubtitle,
+  reviewsBottomSummary,
+  reviewsBottomSubtext,
+  faqBadge,
+  whatsappHelpText,
+  whatsappButtonText,
+  readyToConfirmCtaText,
+  readyToConfirmCallPrefix,
+  readyToConfirmFooterPills,
 }) => {
   // Router & Horizontal booking form card state
   const router = useRouter();
@@ -440,13 +515,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
             <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#EEF2F6] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1]">
               <Car className="w-3.5 h-3.5 text-[#FEC401]" />
-              <span>Commercial Fleet Showcase</span>
+              <span>{fleetBadge || "Commercial Fleet Showcase"}</span>
             </div>
             <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
-              Choose the Right Cab for Your Journey
+              {fleetTitle || "Choose the Right Cab for Your Journey"}
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] mt-1.5 sm:mt-2">
-              All vehicles are 100% commercial yellow-board registered, fully AC equipped, and maintained to pristine passenger hygiene standards.
+              {fleetSubtitle || "All vehicles are 100% commercial yellow-board registered, fully AC equipped, and maintained to pristine passenger hygiene standards."}
             </p>
           </div>
 
@@ -468,15 +543,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
 
                   <div className="absolute top-2.5 sm:top-3.5 left-2.5 sm:left-3.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-bold text-white shadow-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-                    <span>Executive Sedan</span>
+                    <span>{sedanOverride?.topTag || "Executive Sedan"}</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
-                    Fixed Tariff
+                    {sedanOverride?.priceTag || "Fixed Tariff"}
                   </div>
 
                   <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
-                    <span>Instant Dispatch Ready</span>
+                    <span>{sedanOverride?.statusTag || "Instant Dispatch Ready"}</span>
                   </div>
                 </div>
 
@@ -488,15 +563,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                         Prime Sedan
                       </h3>
                       <span className="text-[9.5px] sm:text-[10px] font-bold text-[#16A34A] bg-[#DCFCE7] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-[#BBF7D0]">
-                        Dual-Zone AC
+                        {sedanOverride?.acTag || "Dual-Zone AC"}
                       </span>
                     </div>
                     <p className="text-xs font-bold text-[#02146B] flex items-center gap-1.5">
                       <Car className="w-3.5 h-3.5 text-[#D97706]" />
-                      <span>Maruti Swift Dzire, Toyota Etios</span>
+                      <span>{sedanOverride?.models || "Maruti Swift Dzire, Toyota Etios"}</span>
                     </p>
                     <p className="text-xs text-[#64748B] leading-relaxed pt-0.5">
-                      Smooth highway stability, plush upholstery, and generous boot space for BBI airport transfers and Golden Triangle travel.
+                      {sedanOverride?.desc || "Smooth highway stability, plush upholstery, and generous boot space for BBI airport transfers and Golden Triangle travel."}
                     </p>
                   </div>
 
@@ -504,17 +579,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   <div className="grid grid-cols-3 gap-1.5 sm:gap-2 py-1">
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D97706] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">4 Seats</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{sedanOverride?.seats || "4 Seats"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Passenger Cap</span>
                     </div>
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0284C7] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">3 Bags</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{sedanOverride?.bags || "3 Bags"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Boot Bay</span>
                     </div>
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <AirVent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#16A34A] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">Chilled AC</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{sedanOverride?.acStat || "Chilled AC"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Dual Zone</span>
                     </div>
                   </div>
@@ -525,19 +600,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Extra rear legroom &amp; clean sanitized seating</span>
+                      <span>{sedanOverride?.bullets?.[0] || "Extra rear legroom & clean sanitized seating"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Dedicated boot space for 3 large travel bags</span>
+                      <span>{sedanOverride?.bullets?.[1] || "Dedicated boot space for 3 large travel bags"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Zero peak hour surge multiplier guarantee</span>
+                      <span>{sedanOverride?.bullets?.[2] || "Zero peak hour surge multiplier guarantee"}</span>
                     </div>
                   </div>
                 </div>
@@ -548,7 +623,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   href={`/book-cab?service=${bookingCategoryKey}&vehicle=sedan`}
                   className="w-full py-2.5 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] text-white text-xs font-bold hover:brightness-110 flex items-center justify-center gap-2 shadow-sm transition-all group-hover:shadow-md border border-white/10"
                 >
-                  <span>Book Prime Sedan</span>
+                  <span>{sedanOverride?.ctaText || "Book Prime Sedan"}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#FEC401] group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -559,7 +634,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
               {/* Crown Top Ribbon */}
               <div className="bg-gradient-to-r from-[#FEC401] via-[#E5AD00] to-[#FEC401] text-[#000B3B] text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-center py-1.5 sm:py-2 shadow-xs flex items-center justify-center gap-1.5">
                 <Star className="w-3.5 h-3.5 fill-[#000B3B]" />
-                <span>#1 Most Booked &bull; Family Tours &amp; Pilgrimages</span>
+                <span>{suvOverride?.ribbon || "#1 Most Booked • Family Tours & Pilgrimages"}</span>
               </div>
 
               <div>
@@ -575,15 +650,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30 pointer-events-none" />
 
                   <div className="absolute top-2.5 sm:top-3.5 left-2.5 sm:left-3.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#FEC401]/50 text-[10px] sm:text-[11px] font-bold text-[#FEC401] shadow-xs flex items-center gap-1.5">
-                    <span>Premium Family Class</span>
+                    <span>{suvOverride?.topTag || "Premium Family Class"}</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
-                    Fixed Tariff
+                    {sedanOverride?.priceTag || "Fixed Tariff"}
                   </div>
 
                   <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
-                    <span>Guaranteed Allocation</span>
+                    <span>{suvOverride?.statusTag || "Guaranteed Allocation"}</span>
                   </div>
                 </div>
 
@@ -595,15 +670,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                         Innova Crysta / SUV
                       </h3>
                       <span className="text-[9.5px] sm:text-[10px] font-bold text-[#16A34A] bg-[#DCFCE7] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-[#BBF7D0]">
-                        Independent Rear AC
+                        {suvOverride?.acTag || "Independent Rear AC"}
                       </span>
                     </div>
                     <p className="text-xs font-bold text-[#02146B] flex items-center gap-1.5">
                       <Car className="w-3.5 h-3.5 text-[#D97706]" />
-                      <span>Toyota Innova Crysta, Maruti Ertiga</span>
+                      <span>{suvOverride?.models || "Toyota Innova Crysta, Maruti Ertiga"}</span>
                     </p>
                     <p className="text-xs text-[#64748B] leading-relaxed pt-0.5">
-                      Plush captain chairs, superior suspension, and dual AC blowers for senior citizens and family pilgrimages to Puri Dham.
+                      {suvOverride?.desc || "Plush captain chairs, superior suspension, and dual AC blowers for senior citizens and family pilgrimages to Puri Dham."}
                     </p>
                   </div>
 
@@ -611,17 +686,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   <div className="grid grid-cols-3 gap-1.5 sm:gap-2 py-1">
                     <div className="bg-[#FFFBEB] border border-[#FEF08A] rounded-xl p-2 sm:p-2.5 text-center">
                       <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D97706] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">7 Seats</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{suvOverride?.seats || "7 Seats"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Passenger Cap</span>
                     </div>
                     <div className="bg-[#FFFBEB] border border-[#FEF08A] rounded-xl p-2 sm:p-2.5 text-center">
                       <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0284C7] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">4–5 Bags</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{suvOverride?.bags || "4–5 Bags"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Luggage Bay</span>
                     </div>
                     <div className="bg-[#FFFBEB] border border-[#FEF08A] rounded-xl p-2 sm:p-2.5 text-center">
                       <AirVent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#16A34A] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">Dual Blowers</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{suvOverride?.acStat || "Dual Blowers"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Chilled AC</span>
                     </div>
                   </div>
@@ -632,19 +707,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Captain leatherette seats with armrests for comfort</span>
+                      <span>{suvOverride?.bullets?.[0] || "Captain leatherette seats with armrests for comfort"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>High ground clearance for coastal &amp; temple terrain</span>
+                      <span>{suvOverride?.bullets?.[1] || "High ground clearance for coastal & temple terrain"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Expansive luggage bay for Mahaprasad &amp; suitcases</span>
+                      <span>{suvOverride?.bullets?.[2] || "Expansive luggage bay for Mahaprasad & suitcases"}</span>
                     </div>
                   </div>
                 </div>
@@ -655,7 +730,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   href={`/book-cab?service=${bookingCategoryKey}&vehicle=large-car`}
                   className="w-full py-3 sm:py-4 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#E5AD00] to-[#FEC401] hover:brightness-105 active:translate-y-0.5 text-[#000B3B] text-xs font-black flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(254,196,1,0.42)] transition-all group-hover:shadow-xl"
                 >
-                  <span>Book Innova Crysta</span>
+                  <span>{suvOverride?.ctaText || "Book Innova Crysta"}</span>
                   <ArrowRight className="w-4 h-4 text-[#000B3B] group-hover:translate-x-1.5 transition-transform" />
                 </Link>
               </div>
@@ -677,15 +752,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
 
                   <div className="absolute top-2.5 sm:top-3.5 left-2.5 sm:left-3.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-bold text-white shadow-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-                    <span>Group Coach Class</span>
+                    <span>{tempoOverride?.topTag || "Group Coach Class"}</span>
                   </div>
                   <div className="absolute top-2.5 sm:top-3.5 right-2.5 sm:right-3.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FEC401] to-[#E5AD00] text-[11px] sm:text-xs font-black text-[#000B3B] shadow-md">
-                    Custom Quote
+                    {tempoOverride?.priceTag || "Custom Quote"}
                   </div>
 
                   <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-[10.5px] font-semibold text-[#4ADE80] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
-                    <span>Pilgrimage &amp; Wedding Ready</span>
+                    <span>{tempoOverride?.statusTag || "Pilgrimage & Wedding Ready"}</span>
                   </div>
                 </div>
 
@@ -697,15 +772,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                         Tempo Traveller / Urbania
                       </h3>
                       <span className="text-[9.5px] sm:text-[10px] font-bold text-[#16A34A] bg-[#DCFCE7] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-[#BBF7D0]">
-                        Full Cabin AC
+                        {tempoOverride?.acTag || "Full Cabin AC"}
                       </span>
                     </div>
                     <p className="text-xs font-bold text-[#02146B] flex items-center gap-1.5">
                       <Car className="w-3.5 h-3.5 text-[#D97706]" />
-                      <span>Force Urbania, 12 to 17 Seater Luxury AC</span>
+                      <span>{tempoOverride?.models || "Force Urbania, 12 to 17 Seater Luxury AC"}</span>
                     </p>
                     <p className="text-xs text-[#64748B] leading-relaxed pt-0.5">
-                      High-roof standing aisle, reclining push-back seating, and panoramic windows for extended family tours and wedding parties.
+                      {tempoOverride?.desc || "High-roof standing aisle, reclining push-back seating, and panoramic windows for extended family tours and wedding parties."}
                     </p>
                   </div>
 
@@ -713,17 +788,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   <div className="grid grid-cols-3 gap-1.5 sm:gap-2 py-1">
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D97706] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">12–17 Seats</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{tempoOverride?.seats || "12–17 Seats"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Passenger Cap</span>
                     </div>
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0284C7] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">10+ Bags</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{tempoOverride?.bags || "10+ Bags"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Luggage Bay</span>
                     </div>
                     <div className="bg-[#FAF9F5] border border-[#E2E8F0] rounded-xl p-2 sm:p-2.5 text-center">
                       <AirVent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#16A34A] mx-auto mb-1" />
-                      <span className="text-xs font-black text-[#0F172A] block">Roof AC</span>
+                      <span className="text-xs font-black text-[#0F172A] block">{tempoOverride?.acStat || "Roof AC"}</span>
                       <span className="text-[9.5px] sm:text-[10px] text-[#64748B] font-medium">Full Cabin</span>
                     </div>
                   </div>
@@ -734,19 +809,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Push-back ergonomic seats &amp; individual reading lamps</span>
+                      <span>{tempoOverride?.bullets?.[0] || "Push-back ergonomic seats & individual reading lamps"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Massive dedicated rear luggage bay for group cargo</span>
+                      <span>{tempoOverride?.bullets?.[1] || "Massive dedicated rear luggage bay for group cargo"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
-                      <span>Experienced long-route highway pilgrimage captain</span>
+                      <span>{tempoOverride?.bullets?.[2] || "Experienced long-route highway pilgrimage captain"}</span>
                     </div>
                   </div>
                 </div>
@@ -757,7 +832,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
                   href={`/book-cab?service=${bookingCategoryKey}&vehicle=mini-bus`}
                   className="w-full py-2.5 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#000B3B] text-white text-xs font-bold hover:brightness-110 flex items-center justify-center gap-2 shadow-sm transition-all group-hover:shadow-md border border-white/10"
                 >
-                  <span>Enquire Group Cab</span>
+                  <span>{tempoOverride?.ctaText || "Enquire Group Cab"}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#FEC401] group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -829,7 +904,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1]">
                   <Compass className="w-3.5 h-3.5 text-[#FEC401]" />
-                  <span>Popular Corridors</span>
+                  <span>{routesBadge || "Popular Corridors"}</span>
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
                   {routesSectionTitle || "Curated Transit Corridors & Indicative Tariffs"}
@@ -945,7 +1020,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1]">
-              <span>Service Value Proposition</span>
+              <span>{whyChooseBadge || "Service Value Proposition"}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
               {whyChooseTitle || `Why Travelers Choose Our ${title}`}
@@ -1152,7 +1227,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-white px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1] shadow-xs">
               <Clock className="w-3.5 h-3.5 text-[#FEC401]" />
-              <span>Simple Booking Journey</span>
+              <span>{howItWorksBadge || "Simple Booking Journey"}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
               {howItWorksTitle || "How it works:"}
@@ -1308,13 +1383,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
     <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
       <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-white px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1] shadow-xs">
         <ThumbsUp className="w-3.5 h-3.5 text-[#FEC401]" />
-        <span>Verified Rider Experiences</span>
+        <span>{reviewsBadge || "Verified Rider Experiences"}</span>
       </div>
       <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
         What Our Travelers Say
       </h2>
       <p className="text-xs sm:text-sm text-[#64748B] mt-1.5 sm:mt-2">
-        Read how fellow business executives, pilgrim families, and tourists experienced our commercial cab dispatch.
+        {reviewsSubtitle || "Read how fellow business executives, pilgrim families, and tourists experienced our commercial cab dispatch."}
       </p>
     </div>
 
@@ -1401,10 +1476,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         </div>
         <div>
           <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
-            Verified Pre-Booked Cab & Tour Feedback
+            {reviewsBottomSummary || "Verified Pre-Booked Cab & Tour Feedback"}
           </p>
           <p className="text-[11px] text-[#64748B]">
-            100% Yellow-Board Commercial Fleet • Zero Surge Fare Assurance • Verified Drivers
+            {reviewsBottomSubtext || "100% Yellow-Board Commercial Fleet • Zero Surge Fare Assurance • Verified Drivers"}
           </p>
         </div>
       </div>
@@ -1429,7 +1504,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         <div className="text-center mb-6 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#CBD5E1]">
             <HelpCircle className="w-3.5 h-3.5 text-[#FEC401]" />
-            <span>Frequently Asked Questions</span>
+            <span>{faqBadge || "Frequently Asked Questions"}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold font-display text-[#0F172A] tracking-tight">
             {faqSectionTitle || `Frequently Asked Questions Regarding ${title}`}
@@ -1488,7 +1563,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
           <div className="flex items-center gap-2.5">
             <MessageSquare className="w-5 h-5 text-[#16A34A] shrink-0" />
             <span className="text-xs font-semibold text-[#166534]">
-              Have a specific question about early morning timings, route stops, or luggage space?
+              {whatsappHelpText || "Have a specific question about early morning timings, route stops, or luggage space?"}
             </span>
           </div>
           <a
@@ -1497,7 +1572,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-xl bg-[#16A34A] text-white text-xs font-bold hover:bg-[#15803D] transition shadow-xs shrink-0"
           >
-            Chat on WhatsApp Desk
+            {whatsappButtonText || "Chat on WhatsApp Desk"}
           </a>
         </div>
       </div>
@@ -1533,7 +1608,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         className="px-7 py-3.5 rounded-full bg-gradient-to-b from-[#FEC401] to-[#E5AD00] text-[#000B3B] font-extrabold text-xs inline-flex items-center gap-2 border-t border-white/40 shadow-skeuo-gold hover:brightness-105 active:translate-y-0.5 transition-all"
       >
         <Car className="w-4 h-4 text-[#000B3B]" />
-        <span>Reserve Your Cab Now</span>
+        <span>{readyToConfirmCtaText || "Reserve Your Cab Now"}</span>
         <ArrowRight className="w-4 h-4 text-[#000B3B]" />
       </Link>
 
@@ -1542,15 +1617,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailProps> = ({
         className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs inline-flex items-center gap-2 border border-white/20 transition shadow-soft"
       >
         <Phone className="w-4 h-4 text-[#FEC401]" />
-        <span>Call Helpline ({COMPANY_CONFIG.contact.phoneDisplay})</span>
+        <span>{readyToConfirmCallPrefix || "Call Helpline"} ({COMPANY_CONFIG.contact.phoneDisplay})</span>
       </a>
     </div>
 
     {/* Bottom Security Footer */}
     <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-[11px] text-white/70 border-t border-white/10">
-      <span>🛡️ 100% Commercial Fleet</span>
-      <span>⚡ Zero Surge Pricing Guarantee</span>
-      <span>💳 Transparent Fixed Tariffs</span>
+      {(readyToConfirmFooterPills || ["🛡️ 100% Commercial Fleet", "⚡ Zero Surge Pricing Guarantee", "💳 Transparent Fixed Tariffs"]).map((pill, i) => (<span key={i}>{pill}</span>))}
     </div>
       </div>
     </div>
