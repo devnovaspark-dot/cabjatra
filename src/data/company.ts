@@ -18,8 +18,8 @@ export const COMPANY_CONFIG = {
   
   // Requirement 4: Contact Credentials (Configurable placeholders)
   contact: {
-    phoneDisplay: "+91 70080 XXXXX",
-    phoneRaw: "+917008000000",
+    phoneDisplay: "+91 76568 44532",
+    phoneRaw: "+917656844532",
     supportEmail: "support@cabjatra.com",
     bookingEmail: "bookings@cabjatra.com",
     legalEmail: "compliance@cabjatra.com",
@@ -30,8 +30,8 @@ export const COMPANY_CONFIG = {
       "Kataka (Badambadi & OMP Square)",
     ],
     operatingHours: "24 Hours Customer Assistance (Bookings: 06:00 AM – 11:00 PM)",
-    whatsAppHelpNumber: "+91 70080 00000",
-    whatsAppLink: "https://wa.me/917008000000?text=Hello%20CABJATRA%2C%20I%20would%20like%20to%20enquire%20about%20a%20cab%20booking.",
+    whatsAppHelpNumber: "+91 76568 44532",
+    whatsAppLink: "https://wa.me/917656844532?text=Hello%20CABJATRA%2C%20I%20would%20like%20to%20enquire%20about%20a%20cab%20booking.",
   },
 
   socials: {
