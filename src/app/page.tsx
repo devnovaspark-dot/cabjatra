@@ -20,7 +20,6 @@ import { VehicleFleetSection } from "@/components/home/VehicleFleetSection";
 import { OdishaDestinationsSection } from "@/components/home/OdishaDestinationsSection";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { TrustSafetySection } from "@/components/home/TrustSafetySection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -47,9 +46,6 @@ export default function HomePage() {
 
       {/* SECTION 6 — TRUST, SAFETY & LEGAL COMPLIANCE PROTOCOLS */}
       <TrustSafetySection />
-
-      {/* SECTION 7 — REAL TRAVELER DISPATCHES & PILGRIMAGE REVIEWS */}
-      <TestimonialsSection />
 
       {/* SECTION 8 — EXPLORE TIMELESS ODISHA (TOUR PACKAGES & TRAVELOGUE) */}
       <OdishaDestinationsSection />
