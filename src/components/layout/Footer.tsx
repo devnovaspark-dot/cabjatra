@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   Mail,
-  MapPin,
   Clock,
   ShieldCheck,
   MessageSquare,
@@ -202,11 +201,6 @@ export const Footer: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#FEC401] shrink-0 mt-0.5" />
-                <span className="leading-relaxed text-[11px]">{COMPANY_CONFIG.contact.registeredAddress}</span>
-              </div>
-
               <div className="flex items-center gap-2 text-[11px] text-[#A7F3D0]">
                 <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>24/7 Dispatch &bull; STA Odisha Compliant</span>
@@ -234,7 +228,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-1.5 text-center sm:text-right">
             <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
             <span>
-              &copy; 2026 <strong className="text-white">{COMPANY_CONFIG.legalBusinessName}</strong>. All rights reserved.
+              &copy; 2027 <strong className="text-white">NSDM Private Limited</strong>. All rights reserved.
             </span>
           </div>
         </div>
