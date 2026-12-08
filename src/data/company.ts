@@ -35,10 +35,10 @@ export const COMPANY_CONFIG = {
   },
 
   socials: {
-    facebook: "https://facebook.com/cabjatra",
-    instagram: "https://instagram.com/cabjatra",
-    twitter: "https://x.com/cabjatra",
-    linkedin: "https://linkedin.com/company/cabjatra",
+    facebook: "https://www.facebook.com/profile.php?id=61597359895220",
+    instagram: "https://www.instagram.com/cabjatra/",
+    youtube: "https://youtube.com/@cabjatra?si=pTHZLsIqOkGkMWap",
+    linkedin: "https://www.linkedin.com/company/cab-jatra/",
   },
 
   // Operating Cities in Odisha

@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { QuickBookingWidget } from "@/components/home/QuickBookingWidget";
+import { WhyCabjatraSection } from "@/components/home/WhyCabjatraSection";
 
 export const metadata: Metadata = {
   title: {
@@ -31,6 +32,9 @@ export default function HomePage() {
       <section className="relative z-30 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-5 sm:-mt-6 mb-4 sm:mb-6">
         <QuickBookingWidget />
       </section>
+
+      {/* SECTION 1.5 — WHY CABJATRA (SOLVING RIDE-APP PROBLEMS) */}
+      <WhyCabjatraSection />
 
       {/* SECTION 2 — CHOOSE YOUR VEHICLE (VERIFIED COMMERCIAL FLEET SHOWROOM) */}
       <VehicleFleetSection />
