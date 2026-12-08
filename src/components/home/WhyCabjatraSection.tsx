@@ -10,176 +10,117 @@ import {
   Snowflake,
   UserCheck,
   ArrowRight,
-  RefreshCw,
   CheckCircle2,
 } from "lucide-react";
 
 const WHY_POINTS = [
   {
-    num: "01",
-    title: "No Last-Minute Driver Cancellation",
-    desc: "Drivers never cancel at the last minute. If a rare cancellation ever happens, CabJatra arranges an alternative cab within your timeframe.",
-    tag: "0% Cancel",
+    title: "No Last-Minute Cancellation by Driver",
+    desc: "In case cancellation is done, CabJatra will provide an alternative cab or taxi in your travel timeframe.",
     icon: ShieldCheck,
-    iconBg: "bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-emerald-500/25",
-    tagStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    hoverBorder: "hover:border-emerald-300",
   },
   {
-    num: "02",
-    title: "Driver Waits As Per Your Booking",
-    desc: "Our cab and driver wait patiently at your pickup point without rushing you—completely hassle-free.",
-    tag: "Patient Wait",
+    title: "Driver Will Wait As Per Your Booking",
+    desc: "Our cab and driver will wait patiently in case they have to wait for your pickup. No hassle.",
     icon: Clock,
-    iconBg: "bg-gradient-to-br from-amber-400 to-amber-600 text-[#000B3B] shadow-amber-500/25",
-    tagStyle: "bg-amber-50 text-amber-800 border-amber-200",
-    hoverBorder: "hover:border-amber-300",
   },
   {
-    num: "03",
-    title: "No Limited Time Pressure for Pickup",
-    desc: "No strict countdown timers or driver walk-offs. Your pickup stays coordinated around your actual schedule.",
-    tag: "No Time Limit",
+    title: "No Limited Time for Pickup",
+    desc: "No rush or strict pickup countdown—our driver waits patiently as per your booking.",
     icon: CalendarCheck2,
-    iconBg: "bg-gradient-to-br from-sky-500 to-blue-700 text-white shadow-sky-500/25",
-    tagStyle: "bg-sky-50 text-sky-800 border-sky-200",
-    hoverBorder: "hover:border-sky-300",
   },
   {
-    num: "04",
-    title: "100% Working AC — No Excuses",
-    desc: "We always turn on the air conditioning whenever required, front and back seats, with zero excuses.",
-    tag: "AC Always On",
+    title: "100% Working AC",
+    desc: "We always turn on AC when required, no excuse.",
     icon: Snowflake,
-    iconBg: "bg-gradient-to-br from-cyan-500 to-teal-700 text-white shadow-cyan-500/25",
-    tagStyle: "bg-cyan-50 text-cyan-800 border-cyan-200",
-    hoverBorder: "hover:border-cyan-300",
   },
   {
-    num: "05",
-    title: "Neat, Clean Cab & Professional Drivers",
-    desc: "Sanitized, well-maintained yellow-board cars driven by polite, trained, and background-verified chauffeurs.",
-    tag: "Clean & Pro",
+    title: "Neat & Clean Cab with Professional Driver",
+    desc: "Neat and clean cab with courteous, professional drivers on every ride.",
     icon: UserCheck,
-    iconBg: "bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401] shadow-[#02146B]/25",
-    tagStyle: "bg-[#F1F5F9] text-[#02146B] border-[#CBD5E1]",
-    hoverBorder: "hover:border-[#02146B]/40",
   },
 ];
 
 export const WhyCabjatraSection: React.FC = () => {
   return (
     <section className="py-7 sm:py-9 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
-      {/* Subtle Ambient Background Glow */}
-      <div className="absolute -top-24 right-0 w-96 h-96 bg-[#FEC401]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7 space-y-1.5">
+          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#02146B] bg-white px-3.5 py-1 rounded-full border border-[#CBD5E1] shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#FEC401]" />
+            <span>Why CabJatra</span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
+            How CabJatra Solves the Ola &amp; Uber Problem
+          </h2>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* LEFT COLUMN (7 cols): Heading + 5 Sleek Compact Micro-Cards */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-3.5">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#02146B] bg-white px-3 py-1 rounded-full border border-[#CBD5E1] shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
-                <span>Why CabJatra &bull; Better Than Ride-Hailing Apps</span>
-              </div>
-              <h2 className="text-2xl sm:text-[30px] font-extrabold text-[#0F172A] font-display tracking-tight leading-tight">
-                How CabJatra Solves the Ride-App Problem
-              </h2>
-            </div>
-
-            {/* 5 Compact Elevated Micro-Cards */}
-            <div className="space-y-2.5">
-              {WHY_POINTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.num}
-                    className={`rounded-2xl p-3 sm:px-4 sm:py-3 bg-white border border-[#E2E8F0] shadow-[0_2px_12px_rgba(2,20,107,0.04)] hover:shadow-[0_10px_24px_rgba(2,20,107,0.09)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-3 group ${item.hoverBorder}`}
-                  >
-                    <div className="flex items-start gap-3.5 min-w-0">
-                      <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
-                      >
-                        <Icon className="w-5 h-5" strokeWidth={2.2} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-black text-[#94A3B8] tracking-wider">
-                            {item.num}
-                          </span>
-                          <h3 className="text-xs sm:text-sm font-extrabold text-[#0F172A] font-display leading-snug">
-                            {item.title}
-                          </h3>
-                        </div>
-                        <p className="text-[11px] sm:text-xs text-[#475569] leading-snug mt-0.5">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span
-                      className={`hidden sm:inline-flex shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full border ${item.tagStyle}`}
-                    >
-                      {item.tag}
-                    </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* LEFT COLUMN (6 cols): 5 Clean, Ultra-Readable Cards */}
+          <div className="lg:col-span-6 space-y-2.5">
+            {WHY_POINTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl px-4 py-3 bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(2,20,107,0.04)] hover:shadow-[0_10px_24px_rgba(2,20,107,0.09)] hover:border-[#FEC401] hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3.5 group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401] flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                    <Icon className="w-5 h-5" strokeWidth={2.2} />
                   </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN (5 cols): Unobstructed Photo + Integrated Navy Guarantee Card */}
-          <div className="lg:col-span-5 flex">
-            <div className="w-full rounded-3xl overflow-hidden shadow-[0_20px_45px_rgba(2,20,107,0.16)] border-2 border-[#FEC401]/35 bg-[#000B3B] flex flex-col justify-between">
-              {/* Top Unobstructed Image */}
-              <div className="relative h-56 sm:h-[265px] w-full overflow-hidden shrink-0">
-                <Image
-                  src="/images/Seasoned Highway Drivers.webp"
-                  alt="CabJatra verified driver and clean AC commercial cab"
-                  fill
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/60 via-transparent to-black/25 pointer-events-none" />
-
-                <div className="relative z-10 p-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000B3B]/85 backdrop-blur-md border border-[#FEC401]/50 text-[#FEC401] text-[10.5px] font-bold shadow-sm">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                    <span>Zero App-Cab Hassles</span>
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white text-[10px] font-semibold">
-                    100% Commercial AC
-                  </span>
-                </div>
-              </div>
-
-              {/* Integrated Bottom Navy Guarantee Panel */}
-              <div className="p-4 sm:p-5 bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#00082E] text-white space-y-3.5 flex-1 flex flex-col justify-between border-t border-[#FEC401]/25">
-                <div className="p-3.5 rounded-2xl bg-white/[0.07] border border-white/15 flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#000B3B] flex items-center justify-center shrink-0 shadow-md">
-                    <RefreshCw className="w-5 h-5" strokeWidth={2.3} />
-                  </div>
-                  <div>
-                    <h3 className="text-xs sm:text-sm font-extrabold text-[#FEC401] font-display">
-                      Alternative Cab Backup Guarantee
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-extrabold text-[#0F172A] font-display leading-snug">
+                      {item.title}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-[#E2E8F0]/90 leading-relaxed mt-0.5">
-                      In case any cancellation ever happens, CabJatra arranges an alternative cab or taxi within your travel timeframe so your plan never stops.
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-snug mt-0.5">
+                      {item.desc}
                     </p>
                   </div>
                 </div>
+              );
+            })}
+          </div>
 
-                <div className="pt-2.5 border-t border-white/15 flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-semibold text-[#A7F3D0]">
-                    Pre-Booked &bull; Zero Surge
+          {/* RIGHT COLUMN (6 cols): Wide Landscape Frame so Driver & Both Passengers Fit Uncropped */}
+          <div className="lg:col-span-6">
+            <div className="w-full rounded-3xl overflow-hidden shadow-[0_20px_45px_rgba(2,20,107,0.15)] border border-[#02146B]/20 bg-[#000B3B]">
+              {/* Wide 16:10 Landscape Image Container */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src="/images/Seasoned Highway Drivers.webp"
+                  alt="CabJatra verified driver and passengers inside a clean AC commercial cab"
+                  fill
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/40 via-transparent to-black/15 pointer-events-none" />
+
+                <div className="relative z-10 p-4 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000B3B]/85 backdrop-blur-md border border-[#FEC401]/50 text-[#FEC401] text-[11px] font-bold shadow-sm">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
+                    <span>Pre-Booked Guarantee</span>
                   </span>
-                  <Link
-                    href="/book-cab"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-extrabold text-xs inline-flex items-center gap-1.5 shadow-[0_4px_14px_rgba(254,196,1,0.35)] hover:brightness-105 transition shrink-0"
-                  >
-                    <span>Book a Guaranteed Cab</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
+              </div>
+
+              {/* Sleek Integrated Navy Action Bar */}
+              <div className="px-5 py-4 bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#00082E] text-white border-t border-[#FEC401]/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="flex items-center gap-3 text-xs font-semibold text-[#E2E8F0]">
+                  <span className="inline-flex items-center gap-1.5 text-[#A7F3D0]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
+                    <span>100% Commercial AC</span>
+                  </span>
+                  <span className="text-white/30">&bull;</span>
+                  <span>Zero Surge</span>
+                </div>
+
+                <Link
+                  href="/book-cab"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-extrabold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(254,196,1,0.35)] hover:brightness-105 transition shrink-0"
+                >
+                  <span>Book a Guaranteed Cab</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
           </div>
