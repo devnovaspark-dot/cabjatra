@@ -336,37 +336,36 @@ export const ServicesSection: React.FC = () => {
           </div>
 
           {/* RIGHT COLUMN: The Living Cinematic Panoramic Stage (60% width) */}
-          <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[540px] shadow-2xl border-2 border-[#02146B]/20 flex flex-col justify-between">
-            {/* Panoramic Photographic Backdrop with smooth transition */}
-            <div className="absolute inset-0">
+          <div className="lg:col-span-7 relative rounded-3xl overflow-hidden bg-[#021819] shadow-2xl border-2 border-[#02146B]/20 flex flex-col justify-between">
+            {/* Dedicated Top Photographic Stage (Full visibility, not hidden behind text) */}
+            <div className="relative h-56 sm:h-72 w-full overflow-hidden shrink-0">
               <Image
                 key={active.id}
                 src={active.image}
                 alt={active.title}
                 fill
                 priority
-                className="object-cover object-center brightness-[0.88] contrast-[1.08] transition-all duration-700 animate-in fade-in zoom-in-105"
+                className="object-cover object-center transition-all duration-700 animate-in fade-in"
               />
-              {/* Deep Cinematic Contrast Gradients */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#011415] via-[#021A1B]/75 via-50% to-[#021A1B]/35" />
-              <div className="absolute inset-0 bg-radial-[at_top_right] from-transparent via-transparent to-black/40 pointer-events-none" />
+              {/* Subtle Edge Contrast Gradients */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#021819] via-transparent to-black/30 pointer-events-none" />
+
+              {/* TOP BAR: Floating Guarantee Badges */}
+              <div className="relative z-10 p-3.5 sm:p-5 flex items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[#FEC401] text-xs font-bold shadow-md">
+                  <ActiveIcon className="w-3.5 h-3.5" />
+                  <span>{active.badge}</span>
+                </div>
+
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs font-medium shadow-md">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+                  <span>100% Commercial Fleet</span>
+                </div>
+              </div>
             </div>
 
-            {/* TOP BAR: Floating Guarantee Badges */}
-            <div className="relative z-10 p-3.5 sm:p-6 flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[#FEC401] text-xs font-bold shadow-md">
-                <ActiveIcon className="w-3.5 h-3.5" />
-                <span>{active.badge}</span>
-              </div>
-
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-medium shadow-md">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                <span>100% Commercial Fleet</span>
-              </div>
-            </div>
-
-            {/* BOTTOM CONSOLE: Integrated Frosted Luxury Control Panel */}
-            <div className="relative z-10 p-4 sm:p-7 bg-[#021819]/85 backdrop-blur-md border-t border-white/15 text-white space-y-3 sm:space-y-4">
+            {/* BOTTOM CONSOLE: Integrated Luxury Control Panel */}
+            <div className="relative z-10 p-4 sm:p-7 bg-[#021819] text-white space-y-3 sm:space-y-4 flex-1 flex flex-col justify-between">
               <div>
                 <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#FEC401] block">
                   {active.tagline}
