@@ -20,29 +20,29 @@ export default function CabServiceInBhubaneswarPage() {
   return (
     <ServiceDetailPage
       title="Cab Service in Bhubaneswar"
-      subtitle="Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges."
-      heroHeadline="Cab service in Bhubaneswar"
-      heroSubtitle="Seamless BBI Airport drops, daily Infocity office rides, and weekend intercity temple tours with verified drivers and Zero surge charges."
-      tagline="Odisha's certified commercial cab service with guaranteed on-time dispatch"
-      badge="Bhubaneswar City & Airport Hub"
+      subtitle="Airport drops at BBI, daily office rides to Infocity, and weekend trips to Puri and Konark. Every car has AC, every driver is verified, and you never pay surge charges."
+      heroHeadline="Cab Service in Bhubaneswar"
+      heroSubtitle="Airport drops at BBI, daily office rides to Infocity, and weekend trips to Puri and Konark. Every car has AC, every driver is verified, and you never pay surge charges."
+      tagline="Every car has AC, every driver is verified, and you never pay surge charges"
+      badge="Bhubaneswar City & Airport Cabs"
       heroImage="/images/banner copy 2.webp"
       heroPills={[
-        "100% Yellow Plate",
+        "Yellow-board commercial cars",
         "No surge charges",
-        "Double Zone Air Conditioning",
-        "Live flight tracking",
+        "AC for front and back seats",
+        "Flight tracking for airport pickups",
       ]}
-      ctaBookButtonText="Book your Cab today!"
-      secondaryCtaText="WhatsApp support available 24 hours a day"
+      ctaBookButtonText="Book Your Cab Today"
+      secondaryCtaText="Chat on WhatsApp, 24 hours a day"
       heroAssurances={[
-        "Pre-Assigned Chauffeur",
-        "Fixed Vehicle Allocation",
-        "Zero Last-Minute Cancellation",
-        "Transparent Rate",
+        "Driver fixed in advance",
+        "Car fixed in advance",
+        "No last-minute cancellation",
+        "Clear rates",
       ]}
-      overview="Experience seamless, hassle-free cab booking across the Temple City. Whether landing at Biju Patnaik International Airport (BBI), commuting to Infocity and Patia tech parks, or heading out on an intercity pilgrimage to Puri, CABJATRA delivers 100% yellow-board commercial AC vehicles, background-cleared local drivers, and zero surge pricing."
-      routesSectionTitle="Preferred Routes and Approximate Pricing"
-      routesSectionSubtitle="Clear indicative prices for regularly travelled routes. You can pre-book your car and receive Instant Confirmation. Furthermore, there is no uplift pricing."
+      overview="Experience seamless, hassle-free cab booking across the Temple City. Whether landing at Biju Patnaik International Airport (BBI), commuting to Infocity and Patia tech parks, or heading out on an intercity pilgrimage to Puri, CABJATRA delivers 100% yellow-board commercial AC vehicles, verified local drivers, and zero surge pricing."
+      routesSectionTitle="Popular Routes and Approximate Fares"
+      routesSectionSubtitle="Here are rough fares for the routes people book most. Book ahead and get instant confirmation. We don't raise prices at busy hours, which keeps this an affordable taxi service in Bhubaneswar for daily rides and weekend trips."
       routeFares={[
         {
           route: "BBI Airport ⇄ Master Canteen / Old Town",
@@ -74,71 +74,71 @@ export default function CabServiceInBhubaneswarPage() {
         },
       ]}
       whyChooseTitle="Why Book with Us?"
-      whyChooseSubtitle="Avoid last-minute app cancellations and last-minute uplifts. CABJATRA arrives on time and includes approved drivers and clean, well-air-conditioned cars – with no hidden uplift costs."
+      whyChooseSubtitle="Most people looking for the best cab service in Bhubaneswar want two simple things. A driver who actually turns up, and a fare that doesn't change at the last minute. That's what Cabjatra gives you, with verified drivers and clean AC cars."
       whyUsPoints={[
         {
-          title: "Live Flight Tracking BBI",
-          desc: "If you are delayed in the air, your driver is able to adapt on the ground. We monitor Bhubaneswar flights in real time and will stand by at no extra charge.",
+          title: "Flight Tracking at BBI",
+          desc: "Flight running late? Your driver will know. We follow flights landing at Bhubaneswar airport, and the driver waits for you at no extra charge. That makes us a dependable Bhubaneswar airport taxi for late-night and early-morning flights.",
           image: "/images/Live Flight Tracking.webp",
-          tag: "Live Flight Tracking BBI",
-          badge: "BBI Radar Tracking",
+          tag: "Live flight tracking",
+          badge: "Live flight tracking",
         },
         {
-          title: "No Cancelling",
-          desc: "Drivers do not cancel at the last minute, and therefore you are not left waiting outside. All CABJATRA bookings are individually allocated and are supported by our assured car allocation system.",
+          title: "No Last-Minute Cancelling",
+          desc: "Our drivers don't cancel at the last minute, so you're never left standing outside with your bags. Every booking gets its own car and driver, fixed in advance.",
           image: "/images/No Cancelling.webp",
-          tag: "No Cancelling",
-          badge: "0% Cancellation",
+          tag: "0% cancellation",
+          badge: "0% cancellation",
         },
         {
-          title: "Clear Kilometre Charges",
-          desc: "There are no uplifts. Assured car allocation secures your car. Charges are then clearly calculated and paid for on arrival back at your destination.",
+          title: "Clear Per-Kilometre Charges",
+          desc: "There's no surge and no sudden price jump. Your car is fixed when you book, and you pay a clear per-km rate at the end of the trip.",
           image: "/images/Clear Kilometre Charges.webp",
-          tag: "Clear Kilometre Charges",
-          badge: "Zero Surge Charges",
+          tag: "No surge charges",
+          badge: "No surge charges",
         },
       ]}
-      cabjatraBadge="100% Commercial Fleet"
-      cabjatraTitle="CABJATRA Driver Service"
-      cabjatraSubtitle="Our assured car service is supported by our round-the-clock dispatch control centre."
+      cabjatraBadge="100% Commercial Cars"
+      cabjatraTitle="Cabjatra Cab Service"
+      cabjatraSubtitle="A real dispatch team handles every booking, 24 hours a day."
       cabjatraCtaText="Book with Assured Dispatch"
       cabjatraPoints={[
         {
           factor: "DRIVER CANCELLATION RATE",
-          text: "0% (pre-Allocated)",
+          text: "0% (pre-allocated)",
         },
         {
           factor: "PEAK & MIDNIGHT SURGE",
-          text: "No uplift (Clear Kilometre Charges)",
+          text: "No surge (clear per-km charges)",
         },
         {
           factor: "FLEET REGISTRATION",
-          text: "100% Commercial Yellow Board Cars",
+          text: "100% Commercial Yellow-Board Cars",
         },
         {
           factor: "AIR CONDITIONING",
-          text: "100% Air-Conditioned Cars",
+          text: "AC for front and back seats",
         },
         {
           factor: "ADVANCE BOOKING CERTAINTY",
-          text: "Assured Car Allocation (Instant Confirmation)",
+          text: "Driver and car fixed in advance",
         },
         {
           factor: "SUPPORT & DISPATCH DESK",
           text: "24/7 Human Support (Phone and WhatsApp)",
         },
       ]}
-      genericBadge="FLUCTUATING GIG BOOKING APPS"
-      genericTitle="General Ride-hailing App Users"
-      genericSubtitle="Whilst drivers are trustworthy, there are often high cancellation rates and variable uplifts."
+      genericBadge="App-Based Booking"
+      genericTitle="Regular Ride-Hailing Apps"
+      genericSubtitle="Many app drivers are good. But cancellations and price jumps are common, especially at busy times."
       genericPoints={[
         {
           factor: "DRIVER CANCELLATION RATE",
-          text: "Regular (between 30-40% at peak times)",
+          text: "Regular (30–40% at peak times)",
         },
         {
           factor: "PEAK & MIDNIGHT SURGE",
-          text: "Up to 2.5x sudden uplifts",
+          text: "Up to 2.5x sudden price jumps",
         },
         {
           factor: "FLEET REGISTRATION",
@@ -146,80 +146,96 @@ export default function CabServiceInBhubaneswarPage() {
         },
         {
           factor: "AIR CONDITIONING",
-          text: "Regular driver non-attendance and further negotiation required",
+          text: "Inconsistent AC & offline negotiation",
         },
         {
           factor: "ADVANCE BOOKING CERTAINTY",
-          text: "Uncertain (driver searched for 15 mins prior)",
+          text: "Uncertain (driver searched 15 mins prior)",
         },
         {
           factor: "SUPPORT & DISPATCH DESK",
-          text: "Chatbot ‘ghosting’ occurs",
+          text: "Automated chatbot support only",
         },
       ]}
-      genericFooterNote="High cancellation levels and uncertain private cars at busy times."
+      genericFooterNote="At busy times, more rides get cancelled and you can't be sure what car will turn up."
       howItWorksTitle="How It Works"
-      howItWorksSubtitle="We provide a fully open and seamless service. We also guarantee on-time collection for you."
+      howItWorksSubtitle="Booking takes a couple of minutes, and we make sure your car reaches on time."
       customSteps={[
         {
           num: "001",
-          title: "Select Route & Vehicle",
-          desc: "Input your pick-up location, date and preferred car type (Sedan, SUV or Tempo).",
-          badge: "On-time door-to-door pickup and delivery",
+          title: "Choose Your Route and Car",
+          desc: "Enter your pickup point, date and the car you want: sedan, SUV or Tempo Traveller.",
+          badge: "Pickup and drop at your door",
         },
         {
           num: "002",
-          title: "Instant Booking Confirmation",
-          desc: "Our booking staff confirm your booking and then assign your private hire car. An electronic booking voucher is then sent to you via WhatsApp.",
-          badge: "Driver pre-allocated 2 hours previously",
+          title: "Get Instant Confirmation",
+          desc: "Our booking team confirms your trip and fixes your car and driver. Your booking details come to you on WhatsApp.",
+          badge: "Driver assigned 2 hours before pickup",
         },
         {
           num: "003",
-          title: "Experience assured and air-conditioned service",
-          desc: "Your confirmed driver will be waiting 15 minutes before your appointed pick-up time and will have the air-con already switched on. Payment can be made either by UPI or in cash on return.",
-          badge: "Complete clarity is provided",
+          title: "Ride in a Clean AC Car",
+          desc: "Your driver reaches 15 minutes early, with the AC already on. Pay by UPI or cash when the trip ends.",
+          badge: "No confusion about charges",
         },
       ]}
-      charterClarityTitle="Charter Openness"
-      charterClaritySubtitle="We remove any unexpected costs and off-line negotiations prior to your travel."
-      inclusionsBadge="100% Coverage"
-      inclusionsTitle="Full Inclusion"
-      inclusionsSubtitle="Zero hidden additions on your basic quote"
+      charterClarityTitle="What Your Fare Covers"
+      charterClaritySubtitle="No surprise costs and no bargaining with the driver. You'll know what's covered before you start."
+      inclusionsBadge="Fully Covered"
+      inclusionsTitle="Included in Your Fare"
+      inclusionsSubtitle="Nothing gets added on top of your quote."
       inclusions={[
-        "Private commercial air-conditioned car (Dzire, Etios or Innova Crysta SUV)",
-        "Capable driver, with detailed knowledge of Puri Dham temple guidelines.",
-        "Additional waiting time for both temple darshan and beach sightseeing.",
-        "Collection from hotel, resort or ashram within Bhubaneswar.",
+        "Private AC commercial car (Dzire, Etios or Innova Crysta)",
+        "A driver who knows the Puri temple rules, timings and parking",
+        "Extra waiting time for temple darshan and beach visits",
+        "Pickup from your hotel, resort or ashram in Bhubaneswar",
       ]}
-      inclusionsFooter="Clear Kilometre Charges • Specialised Air-Conditioned Cabin"
-      exclusionsBadge="PAY ON USAGE"
-      exclusionsTitle="Open Non-charges (Receipts)"
-      exclusionsSubtitle="Calculated and paid for using tangible receipts for tax and/or parking."
+      inclusionsFooter="Clear per-km charges • Clean AC cabin"
+      exclusionsBadge="Pay As You Use"
+      exclusionsTitle="Paid Separately, As Per Receipt"
+      exclusionsSubtitle="You pay only what's actually spent, with a receipt, for things like parking and entry."
       exclusions={[
-        "Puri Municipality temple car park fee (actual payment at gate)",
-        "OTDC Chilika/Satapada boat fare",
-        "Individual guide and/or temple donations",
+        "Puri temple car parking fee (paid at the gate)",
+        "OTDC boat ride at Chilika or Satapada",
+        "Guide fees and temple donations",
       ]}
-      exclusionsFooter="UPI or cash"
+      exclusionsFooter="Pay by UPI or cash"
       bookingCategoryKey="bhubaneswar"
-      faqSectionTitle="Frequently Asked Questions Regarding Cab Service in Bhubaneswar"
+      faqSectionTitle="Frequently Asked Questions About Cab Service in Bhubaneswar"
       serviceFaq={[
         {
-          q: "When should I book an airport BBI car?",
-          a: "Whilst ideally you should book 2-4 hours in advance, if necessary, you can contact our Bhubaneswar Operations Desk (WhatsApp) for rapid access to a car.",
+          q: "When should I book a cab for Bhubaneswar Airport (BBI)?",
+          a: "Book at least 2 to 4 hours before your flight lands or before you need to leave for the airport. For very early or late-night flights, book a day before. We track your flight, so if it's late, your driver waits at no extra cost.",
         },
         {
-          q: "Can I book a Bhubaneswar car for temple sightseeing?",
-          a: "Yes. We provide 4 Hr/40km and 8 Hr/80km packages for touring the Lingaraj Temple, Rajarani, Mukteshwar, Dhauli Peace Pagoda and Khandagiri Caves.",
+          q: "Can I book a car in Bhubaneswar for temple sightseeing?",
+          a: "Yes. Book a car for a few hours to visit Lingaraj, Mukteswar and other temples in the city, or take it for a full day to Puri and Konark. Our drivers know the temple timings and where to park.",
         },
         {
-          q: "How do I make payments?",
-          a: "UPI or cash. Booking can easily be carried out on our website, where payment can be made by UPI, GPay, PhonePe and Card. Cash or UPI can also be used for payment on collection. There are no uplift fees.",
+          q: "How do I pay?",
+          a: "You can pay by UPI or cash when the trip ends. We take a small advance only after your car and driver are confirmed.",
+        },
+        {
+          q: "Do you offer car rental in Bhubaneswar by the hour or for a full day?",
+          a: "Yes. Choose an hourly package, like 8 hours and 80 km, or hire the car for the whole day. The car and driver stay with you for all your stops.",
+        },
+        {
+          q: "Is your taxi service in Bhubaneswar available at night?",
+          a: "Yes, our booking desk works 24 hours. Call or WhatsApp us for a late-night airport pickup or an early-morning railway station drop.",
+        },
+        {
+          q: "Are tolls included in the fare?",
+          a: "Yes, tolls are included for the routes listed on this page. Puri temple parking, boat rides and guide fees are paid separately, at actual cost.",
+        },
+        {
+          q: "Which places outside Bhubaneswar do you cover?",
+          a: "Puri, Konark, Cuttack, Chilika and Satapada are our most booked trips. For any other place in Odisha, send us your route on WhatsApp and we'll share a quote.",
         },
       ]}
-      readyToConfirmTitle="Ready to Confirm Your Cab Service in Bhubaneswar?"
-      readyToConfirmSubtitle="Submit your travel route and date. Our dispatch team allocates a certified commercial yellow-board car and sends your verified driver voucher with instant confirmation."
-      readyToConfirmBadge="Dedicated Dispatch Desk Active 24/7"
+      readyToConfirmTitle="Ready to Book Your Cab Service in Bhubaneswar?"
+      readyToConfirmSubtitle="Send us your route and travel date. Our team will fix a clean yellow-board car for you and share your driver's details on WhatsApp straight away."
+      readyToConfirmBadge="Booking Desk Open 24/7"
     />
   );
 }
