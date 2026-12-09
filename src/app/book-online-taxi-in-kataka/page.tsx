@@ -17,11 +17,11 @@ export default function BookOnlineTaxiInKatakaPage() {
   return (
     <ServiceDetailPage
       title="Book Online Taxi in Kataka"
-      heroHeadline="Book Online Taxi in Cuttack (Kataka)"
+      heroHeadline="Book Online Taxi in Kataka (Cuttack)"
       heroSubtitle="Rides to the High Court, trips to SCB Medical, and quick runs to Bhubaneswar on NH-16. Online cab booking in Cuttack takes two minutes, and your car and driver are fixed before you step out."
       subtitle="Rides to the High Court, trips to SCB Medical, and quick runs to Bhubaneswar on NH-16. Online cab booking in Cuttack takes two minutes, and your car and driver are fixed before you step out."
       tagline="Online cab booking in Cuttack takes two minutes, and your car and driver are fixed before you step out"
-      badge="Cuttack (Kataka), the Silver City · 4.9/5 rating · 12,400+ rides"
+      badge="Kataka (Cuttack), the Silver City · 4.9/5 rating · 12,400+ rides"
       heroImage="/images/banner (1).webp"
       heroPills={[
         "Yellow-board commercial cars",
