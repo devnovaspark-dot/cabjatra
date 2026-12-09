@@ -6,10 +6,10 @@ import { WhyCabjatraSection } from "@/components/home/WhyCabjatraSection";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Cab Service in Odisha | Pre-Booked AC Cabs | Cabjatra",
+    absolute: "Cab Service in Bhubaneswar | Cabjatra",
   },
   description:
-    "Book reliable pre-booked AC cabs across Bhubaneswar, Puri, Kataka, and Odisha with zero driver cancellations, verified chauffeurs, and clear fares.",
+    "Book reliable cab service in Bhubaneswar with CABJATRA. Enjoy convenient airport transfers, local rides, outstation trips and Odisha tour packages.",
   keywords: ["Cab Service in Odisha", "Bhubaneswar Cab Service"],
   alternates: {
     canonical: "https://www.cabjatra.com/",

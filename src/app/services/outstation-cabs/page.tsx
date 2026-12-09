@@ -2,9 +2,11 @@ import React from "react";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata = {
-  title: "Outstation Cabs Odisha — CABJATRA Intercity Cab Service",
+  title: {
+    absolute: "Outstation Cab Service in Odisha | Cabjatra",
+  },
   description:
-    "Reliable one-way and round-trip outstation cabs from Bhubaneswar, Puri, and Kataka. Experienced highway drivers, clean AC cars, and transparent fixed-fare billing.",
+    "Travel across Odisha with Cabjatra’s outstation cab service. Book a comfortable ride for your next journey and enjoy convenient, reliable travel.",
 };
 
 export default function OutstationCabsPage() {

@@ -2,9 +2,11 @@ import React from "react";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata = {
-  title: "Local City Cabs — CABJATRA Bhubaneswar & Kataka",
+  title: {
+    absolute: "Local Cab Service in Bhubaneswar | Cabjatra",
+  },
   description:
-    "Pre-book dependable point-to-point city rides in Bhubaneswar and Kataka. Zero driver cancellations, clean cars, and timely pickups for daily family and office commutes.",
+    "Need a cab in Bhubaneswar? Choose Cabjatra for convenient local rides, dependable service, and a simple way to get around the city.",
 };
 
 export default function LocalCityRidesPage() {

@@ -2,9 +2,11 @@ import React from "react";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata = {
-  title: "BBI Airport Transfers — CABJATRA Bhubaneswar",
+  title: {
+    absolute: "Airport Cab Service in Bhubaneswar | Cabjatra",
+  },
   description:
-    "Punctual, stress-free pickups and drops to and from Biju Patnaik International Airport (BBI). Flight tracking, zero wait anxiety, and transparent fixed tariffs.",
+    "Need an airport cab in Bhubaneswar? Choose CabJatra for dependable pickups, comfortable journeys, and convenient rides across the city.",
 };
 
 export default function AirportTransfersPage() {

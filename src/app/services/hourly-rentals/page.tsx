@@ -2,9 +2,11 @@ import React from "react";
 import { ServiceDetailPage } from "@/components/services/ServiceDetailPage";
 
 export const metadata = {
-  title: "Hourly & Day Car Rentals — CABJATRA Odisha",
+  title: {
+    absolute: "Hourly Cab Rental in Bhubaneswar | Cabjatra",
+  },
   description:
-    "Hire a private car and driver by the hour in Bhubaneswar and Kataka. 4-hour, 8-hour, and 12-hour packages for business meetings, shopping, and temple tours.",
+    "Explore Bhubaneswar at your own pace with Cabjatra’s hourly cab rentals. Book a convenient ride for local travel, appointments, shopping, and more.",
 };
 
 export default function HourlyRentalsPage() {
