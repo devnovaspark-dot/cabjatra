@@ -20,26 +20,103 @@ export default function CabServiceInPuriPage() {
   return (
     <ServiceDetailPage
       title="Cab Service in Puri"
-      subtitle="Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides"
-      heroHeadline="Cab service in Puri"
-      heroSubtitle="Your sacred Puri Yatra, driven with care, featuring reliable temple trips, VIP parking access, and Marine Drive rides"
-      tagline="Pilgrimage-ready commercial fleet with courteous drivers who know every temple bypass"
-      badge="Puri Dham & Coastal Circuit"
+      subtitle="Darshan at Jagannath Temple, a drive along Marine Drive to Konark, or a day out at Chilika. Your driver knows the temple roads and parking, so you spend your time at the temple, not stuck in traffic."
+      heroHeadline="Cab Service in Puri"
+      heroSubtitle="Darshan at Jagannath Temple, a drive along Marine Drive to Konark, or a day out at Chilika. Your driver knows the temple roads and parking, so you spend your time at the temple, not stuck in traffic."
+      tagline="Your driver knows the temple roads and parking, so you spend your time at the temple, not stuck in traffic"
+      badge="Puri Dham & Coastal Trips · 4.9/5 rating · 12,400+ rides"
       heroImage="/images/banner copy 4.webp"
       heroPills={[
-        "100% Commercial Yellow-Plate",
-        "Zero-Surge Policy",
-        "Dual-Zone Chilled AC",
-        "Real-Time Flight Sync",
+        "Yellow-board commercial cars",
+        "No surge charges",
+        "AC for front and back seats",
+        "Flight tracking for airport pickups",
       ]}
+      ctaBookButtonText="Reserve Your Cab Now"
+      secondaryCtaText="WhatsApp Us, 24/7"
       heroAssurances={[
-        "At Your Doorstep, Never Late, Never Missed.",
-        "Zero Last-Minute Cancellations",
-        "No sudden drop-offs or excuses.",
-        "Clear, Upfront Pricing",
+        "Driver fixed in advance",
+        "Car fixed in advance",
+        "No last-minute cancellation",
+        "Clear rates",
       ]}
-      overview="Visit the holy abode of Mahaprabhu Jagannath with complete peace of mind. CABJATRA provides dedicated commercial AC cabs in Puri for temple darshan, hotel check-ins along the Golden Beach, Marine Drive coastal tours to Konark, and return transfers to Bhubaneswar Airport. Our drivers hold designated temple corridor permits and treat senior family members with the utmost respect."
-      routesSectionSubtitle="Clear fare prices for regular service. Book your cab ahead of time, and never have to worry about any surge fees!"
+      fleetBadge="Our Cars"
+      fleetTitle="Choose the Right Cab for Your Trip"
+      fleetSubtitle="Every car is a yellow-board commercial taxi with working AC, kept clean for every trip. Pick the size that suits your family and your luggage."
+      sedanOverride={{
+        topTag: "Executive Sedan",
+        priceTag: "Fixed Fare",
+        statusTag: "Ready for Quick Booking",
+        acTag: "AC Front and Back",
+        models: "Maruti Swift Dzire, Toyota Etios",
+        desc: "Soft seats, a smooth ride and a good-sized boot. Right for couples and small families doing temple darshan or a beach evening.",
+        seats: "4 seats",
+        bags: "3 bags",
+        acStat: "AC front & back",
+        bullets: [
+          "Extra legroom in the back seat, cleaned before every ride",
+          "Boot space for 3 big suitcases",
+          "No extra charge at peak hours",
+        ],
+        ctaText: "Book Prime Sedan",
+      }}
+      suvOverride={{
+        ribbon: "Most booked for family tours and temple trips",
+        topTag: "Family Class",
+        priceTag: "Fixed Fare",
+        statusTag: "Car Confirmed",
+        acTag: "Separate AC for Back Rows",
+        models: "Toyota Innova Crysta, Maruti Ertiga",
+        desc: "Captain seats, a comfortable ride and its own AC for the back rows. A good pick when elderly parents are with you, or the whole family is visiting Puri.",
+        seats: "7 seats",
+        bags: "4 to 5 bags",
+        acStat: "Rear AC",
+        bullets: [
+          "Captain seats with armrests",
+          "High ground clearance for beach and village roads",
+          "Room for suitcases and Mahaprasad boxes",
+        ],
+        ctaText: "Book Innova Crysta",
+      }}
+      tempoOverride={{
+        topTag: "Group Travel",
+        priceTag: "Custom Quote",
+        statusTag: "For Pilgrim Groups and Weddings",
+        acTag: "Full Cabin AC",
+        models: "Force Urbania, 12 to 17 seats",
+        desc: "A high roof so you can stand inside, push-back seats and wide windows. Made for pilgrim groups, big family tours and wedding parties.",
+        seats: "12 to 17 seats",
+        bags: "10+ bags",
+        acStat: "Roof AC",
+        bullets: [
+          "Push-back seats with reading lights",
+          "Big luggage space at the back for group bags",
+          "Driver used to long highway and pilgrimage routes",
+        ],
+        ctaText: "Get a Group Quote",
+      }}
+      qualityAssuranceCards={[
+        {
+          title: "Yellow-board plates",
+          desc: "Every car has a commercial permit and passenger insurance.",
+        },
+        {
+          title: "0% cancellation",
+          desc: "Your driver and car are fixed before the trip.",
+        },
+        {
+          title: "AC on every trip",
+          desc: "Cool from pickup to drop.",
+        },
+        {
+          title: "Pay per kilometre",
+          desc: "One clear per-km rate. No surge on top.",
+        },
+      ]}
+      overview="Darshan at Jagannath Temple, a drive along Marine Drive to Konark, or a day out at Chilika. Your driver knows the temple roads and parking, so you spend your time at the temple, not stuck in traffic."
+      routesBadge="Popular Routes"
+      routesSectionTitle="Popular Routes and Approximate Fares"
+      routesSectionSubtitle="Rough fares for the trips people book most from Puri. Our taxi service in Puri has no surge pricing, so the fare you see is close to what you'll pay, even during Rath Yatra rush. Book ahead and get your confirmation straight away."
       routeFares={[
         {
           route: "Puri Hotels ⇄ Lord Jagannath Temple & Golden Beach",
@@ -70,150 +147,180 @@ export default function CabServiceInPuriPage() {
           suvEstimate: "₹2,600 - ₹3,050",
         },
       ]}
-      whyChooseTitle="Why Travellers Choose Our Cab Service in Puri"
-      whyChooseSubtitle="End last-minute cancellations and surge pricing. CABJATRA offers a cab for every pace on your journey to Puri, with a fully verified crew and a clean vehicle."
+      whyChooseBadge="Why Cabjatra"
+      whyChooseTitle="Why Pilgrims Call Us the Best Cab Service in Puri"
+      whyChooseSubtitle="In Puri, a good cab comes down to small things. The driver should know where to drop you near the temple, wait while you finish darshan, and not rush your parents. That's how we work."
       whyUsPoints={[
         {
-          title: "Temple Corridor & Parking Mastery",
-          desc: "Our drivers do not park in police-designated zones near Singhadwara and the Grand Road (Bada Danda), avoiding pilgrim gridlock so your family can walk minimal distances.",
+          title: "Drop Close to the Temple",
+          desc: "Traffic near Grand Road gets heavy, and private cars can't go right up to Singhadwara. Our drivers know the nearest drop points and parking lots, so you walk less and find your car easily after darshan.",
           image: "/images/parking mastery.webp",
-          tag: "Temple Corridor Pass",
-          badge: "Minimal Walking",
+          tag: "Temple route know-how",
+          badge: "Temple route know-how",
         },
         {
-          title: "Senior Citizen & Pilgrim Friendly",
-          desc: "Spacious vehicles with easy boarding, enough boot space for sacred Mahaprasad earthen pots and luggage, and patient drivers who wait calmly during extended temple rituals.",
+          title: "Easy for Elders and Pilgrims",
+          desc: "Captain seats, rear AC and a driver who helps with bags. We go at your pace, with stops for tea, washrooms or a short rest.",
           image: "/images/senior citizen.webp",
-          tag: "Senior Comfort Cabs",
-          badge: "Mahaprasad Care",
+          tag: "Senior-friendly rides",
+          badge: "Senior-friendly rides",
         },
         {
-          title: "Bespoke Marine Drive Coastal Halts",
-          desc: "Love leisurely ocean drives from Puri to Konark through unhurried halts at Ramachandi Beach, Chandrabhaga Beach zero metered stress.",
+          title: "Stop Wherever You Like on Marine Drive",
+          desc: "Want to stop at Chandrabhaga Beach or Ramachandi Temple on the way to Konark? Just tell your driver. Waiting time is part of the round-trip fare.",
           image: "/images/marine drive.webp",
-          tag: "Marine Drive Highway",
-          badge: "Flexible Halts",
+          tag: "Flexible stops",
+          badge: "Flexible stops",
         },
       ]}
+      cabjatraBadge="Odisha Commercial Fleet · Our Recommended Standard"
+      cabjatraTitle="Cabjatra Cab Service"
+      cabjatraSubtitle="If you're looking for the best taxi service in Puri, here's how we compare. A real booking desk handles every trip, 24 hours a day."
+      cabjatraCtaText="Book a Confirmed Cab"
       cabjatraPoints={[
         {
-          factor: "0% Cancellations",
-          text: "Your chauffeur is allotted in advance, so your ride never gets cancelled at the last minute.",
+          factor: "Driver cancellation",
+          text: "0%, because the driver is fixed before your trip",
         },
         {
-          factor: "No Surge Pricing",
-          text: "Pay a clear, fixed per-kilometre rate even during peak hours or late at night.",
+          factor: "Peak and late-night fares",
+          text: "No surge, same per-km rate at any hour",
         },
         {
-          factor: "100% Commercial Fleet",
-          text: "Travel safely in verified, yellow-board commercial vehicles driven by professionals.",
+          factor: "Type of car",
+          text: "100% yellow-board commercial cars",
         },
         {
-          factor: "Guaranteed Chilled AC",
-          text: "Enjoy a cool, comfortable cabin with the AC running on every single trip.",
+          factor: "AC",
+          text: "AC on for the whole trip",
         },
         {
-          factor: "Instant Confirmation",
-          text: "Book ahead with peace of mind; your cab is locked in the moment you reserve.",
+          factor: "Booking",
+          text: "Car confirmed instantly",
         },
         {
-          factor: "24/7 Human Support",
-          text: "Reach our dedicated team anytime via phone or WhatsApp, day or night.",
+          factor: "Help",
+          text: "Real people on phone and WhatsApp, 24/7",
         },
       ]}
-      genericSubtitle="Reliable platform drivers with frequent cancellations and dynamic surge charges."
+      genericBadge="App-Based Booking"
+      genericTitle="Regular Ride-Hailing Apps"
+      genericSubtitle="Many app drivers are good. But in a busy pilgrim town, cancellations and sudden price jumps are common."
       genericPoints={[
         {
-          factor: "DRIVER CANCELLATION RATE",
-          text: "Frequent (30%–40% peak cancellations)",
+          factor: "Driver cancellation",
+          text: "Common at peak hours",
         },
         {
-          factor: "PEAK & MIDNIGHT SURG",
-          text: "1.5x to 2.5x Sudden Surge Multipliers",
+          factor: "Peak and late-night fares",
+          text: "Fares can jump suddenly",
         },
         {
-          factor: "FLEET REGISTRATION",
-          text: "Mixed / Unregulated Private Plates",
+          factor: "Type of car",
+          text: "Car quality changes from ride to ride",
         },
         {
-          factor: "AIR CONDITIONING GUARANTEE",
-          text: "Frequent Driver Refusals / Extra Haggling",
+          factor: "AC",
+          text: "Sometimes refused, or the driver asks extra for it",
         },
         {
-          factor: "ADVANCE BOOKING CERTAINTY",
-          text: "Uncertain (Searches driver 15 mins before)",
+          factor: "Booking",
+          text: "Hard to be sure of a car for an early start",
         },
         {
-          factor: "SUPPORT & DISPATCH DESK",
-          text: "Automated Chatbot Run-arounds",
+          factor: "Help",
+          text: "Mostly chatbots, hard to reach a person",
         },
       ]}
-      genericFooterNote="High cancellation rates & unverified private vehicles during peak hours."
-      howItWorksTitle="How it works:"
-      howItWorksSubtitle="We offer complete transparency and hassle-free service and ensure 100% on-time pick-up for you."
+      genericFooterNote="At busy times, more rides get cancelled and you can't be sure what car will turn up."
+      howItWorksBadge="Easy Booking"
+      howItWorksTitle="How It Works"
+      howItWorksSubtitle="Booking takes three short steps, and your car is outside your hotel on time."
       customSteps={[
         {
           num: "001",
-          title: "Select Route & Vehicle",
-          desc: "Enter the location and the date of pick-up, together with your choice of Sedan, SUV or Tempo car type.",
-          badge: "On-time, door-to-door pick-up",
+          title: "Choose Your Route and Car",
+          desc: "Enter your pickup point, where you want to go, the date, and the car you want: sedan, SUV or Tempo Traveller.",
+          badge: "Booking details sent on WhatsApp",
         },
         {
           num: "002",
-          title: "Real-Time Booking Confirmation",
-          desc: "Our booking team immediately confirms your booking. They then also allocate your private hire car and issue a WhatsApp booking voucher.",
-          badge: "Driver allocated 2 hours beforehand",
+          title: "Get Instant Confirmation",
+          desc: "Our booking desk confirms your trip right away and assigns a commercial car to you. Your driver is fixed 2 hours before pickup.",
+          badge: "Driver assigned 2 hours before pickup",
         },
         {
           num: "003",
-          title: "Enjoy assured, cool onboard conditions",
-          desc: "Your confirmed driver will be waiting 15 mins before your scheduled pick-up time with air-con already switched on. Payment can be made either by UPI or in cash upon drop-off.",
-          badge: "Complete clarity is provided.",
+          title: "Ride in a Cool AC Car",
+          desc: "Your driver reaches 15 minutes early with the AC already running. Pay by UPI or cash at drop-off.",
+          badge: "On-time pickup at your door",
         },
       ]}
-      charterClaritySubtitle="We eliminate billing surprises and offline haggling before your journey even begins."
-      inclusionsSubtitle="Zero hidden embellishments on your basic quote"
+      charterClarityTitle="What Your Fare Covers"
+      charterClaritySubtitle="No surprise costs and no bargaining with the driver. You'll know what's covered before the trip starts."
+      inclusionsBadge="Fully Covered"
+      inclusionsTitle="Included in Your Fare"
+      inclusionsSubtitle="Nothing gets added on top of your quote."
       inclusions={[
-        "Private commercial AC Sedan (Dzire/Etios) or SUV (Innova Crysta)",
-        "Experienced driver with thorough knowledge of Puri Dham temple regulations",
-        "Waiting buffer during temple darshan and beach exploration",
-        "Doorstep pickup from any hotel, resort, or ashram in Puri",
+        "Private AC commercial car (Dzire, Etios or Innova Crysta)",
+        "An experienced driver who knows Puri's temple routes",
+        "Waiting time while you do darshan or spend time at the beach",
+        "Doorstep pickup from your hotel, dharamshala or home in Puri",
       ]}
-      inclusionsFooter="Transparent Kilometre Metering • Dedicated Climate-Controlled Cottage"
-      exclusionsSubtitle="Settled directly with physical tax or parking slips"
+      inclusionsFooter="Clear per-km charges · Clean AC cabin"
+      exclusionsBadge="Pay As You Use"
+      exclusionsTitle="Paid Separately, As Per Receipt"
+      exclusionsSubtitle="You pay only what's actually spent, with a receipt for each charge."
       exclusions={[
-        "Puri Municipality temple parking toll passes (paid actuals at barrier)",
-        "OTDC boat ticket charges at Chilika / Satapada",
-        "Personal guide or temple pandit offerings",
+        "Temple area parking fee (paid at the gate)",
+        "OTDC boat tickets at Chilika",
+        "Guide fees, pandit dakshina and temple offerings",
       ]}
-      exclusionsFooter="UPI or cash at drop-off time"
+      exclusionsFooter="Pay by UPI or cash"
+      reviewsBadge="Rider Reviews"
+      reviewsSubtitle="Pilgrim families, tourists and business travellers share how their Puri trips went."
+      reviewsBottomSummary="4.9★ rating for pre-booked cabs and tours"
+      reviewsBottomSubtext="Yellow-board cars · No surge fares · Verified drivers"
       bookingCategoryKey="puri"
-      faqSectionTitle="Frequently Asked Questions Regarding Cab Service in Puri"
+      faqSectionTitle="Questions About Our Cab Service in Puri"
       serviceFaq={[
         {
-          q: "Can the cab drop us directly near the Jagannath Temple gate?",
-          a: "Due to local administration guidelines, private and commercial vehicles are parked at designated official parking grounds near Bada Danda or Old Jail Road. Our drivers guide you to the closest accessible point and assist elderly travellers.",
+          q: "Can the cab drop us near the Jagannath Temple gate?",
+          a: "Your driver will drop you as close as cars are allowed, usually a short walk from Singhadwara. On busy days and during festivals, police may stop cars further away, and your driver will tell you the nearest point.",
         },
         {
-          q: "Can we book a round trip to Konark Sun Temple with waiting included?",
-          a: "Yes! Our Puri to Konark package includes driving along the scenic Marine Drive, standby waiting at the Sun Temple and Chandrabhaga Beach, and return drop to your hotel.",
+          q: "Can I book a round trip to Konark with waiting time?",
+          a: "Yes. The Puri to Konark return trip covers about 75 km and includes 4 to 6 hours with waiting. You can stop at Chandrabhaga Beach or Ramachandi Temple on the way.",
         },
         {
-          q: "Is AC active throughout the journey?",
-          a: "100% yes. All CABJATRA commercial vehicles have verified, functional dual-zone air conditioning with zero haggling.",
+          q: "Is the AC on for the whole trip?",
+          a: "Yes. The AC stays on from pickup to drop, including while the car waits for you outside the temple.",
         },
         {
-          q: "Will my cab cancel or charge extra during peak hours?",
-          a: "Never. You get a pre-assigned driver with 0% cancellations and fixed, zero-surge pricing—even during busy temple rushes.",
+          q: "Will I be charged extra or face a cancellation at peak time?",
+          a: "No. Your car and driver are fixed in advance, and we don't use surge pricing. The fare you're quoted is the fare for that route.",
+        },
+        {
+          q: "Do you offer car rental in Puri by the hour?",
+          a: "Yes. Pick a 4-hour, 8-hour or 12-hour package. The car and driver stay with you for all your stops, from the temple and the beach to shopping at Swargadwar.",
         },
         {
           q: "How do I book and pay?",
-          a: "Reserve online for instant WhatsApp confirmation, and pay via UPI or cash once you reach your drop-off.",
+          a: "Book on the website or on WhatsApp. We confirm your trip and send the driver's details. You pay a small advance after confirmation and the rest by UPI or cash at drop-off.",
         },
       ]}
-      readyToConfirmTitle="Ready to Confirm Your Cab Service in Puri?"
-      readyToConfirmSubtitle="Submit your travel route and date. Our dispatch team allocates a certified commercial yellow-board car and sends your verified driver voucher with instant confirmation."
-      readyToConfirmBadge="Dedicated Dispatch Desk Active 24/7"
+      whatsappHelpText="Have a question about early morning darshan, stops on the way or luggage space?"
+      whatsappButtonText="Chat on WhatsApp"
+      readyToConfirmBadge="Booking Desk Open 24/7"
+      readyToConfirmTitle="Ready to Book Your Cab Service in Puri?"
+      readyToConfirmSubtitle="Send us your route and travel date. We'll fix a clean yellow-board car for you and share your driver's details on WhatsApp right away."
+      readyToConfirmCtaText="Reserve Your Cab Now"
+      readyToConfirmCallPrefix="Call Us:"
+      readyToConfirmFooterPills={[
+        "100% commercial cars",
+        "No surge pricing",
+        "Fixed, clear fares",
+      ]}
     />
   );
 }
