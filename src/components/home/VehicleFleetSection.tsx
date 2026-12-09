@@ -119,7 +119,7 @@ export const VehicleFleetSection: React.FC = () => {
                       Availability
                     </span>
                     <span className="text-xs font-extrabold text-[#001162]">
-                      24/7 Ready
+                      Ready
                     </span>
                   </div>
 
