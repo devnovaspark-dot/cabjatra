@@ -404,7 +404,7 @@ export default function HowItWorksPage() {
     },
     {
       q: "What happens if my flight arrives late at Bhubaneswar (BBI) Airport?",
-      a: "Our dispatch desk continuously tracks your flight number via live radar. If your flight is delayed or rescheduled, your driver adjusts arrival time automatically at zero extra waiting charge.",
+      a: "Our dispatch desk continuously tracks your flight number in real time. If your flight is delayed or rescheduled, your driver adjusts arrival time automatically at zero extra waiting charge.",
     },
     {
       q: "When and how do I receive my driver's details?",

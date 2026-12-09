@@ -69,7 +69,7 @@ export default function AboutPage() {
       time: "Step 03 • Boarding",
       desc: "Punctual terminal greeting at BBI Airport or doorstep pickup. Courteous luggage assistance with zero surge pricing and zero waiting surcharges.",
       icon: HeartHandshake,
-      tag: "Flight Radar Sync",
+      tag: "Live Flight Sync",
       label: "Doorstep Luggage Assist",
     },
     {
@@ -635,7 +635,7 @@ export default function AboutPage() {
                     <div className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs">
                       <div className="flex items-center gap-1.5 text-[#000B3B] text-xs font-bold">
                         <Radio className="w-3.5 h-3.5 text-[#0284C7]" />
-                        <span>Operations Desk Radar</span>
+                        <span>24/7 Operations Desk</span>
                       </div>
                       <span className="text-[10px] text-[#64748B] block mt-0.5">24/7 Human Dispatch Coordination</span>
                     </div>
@@ -965,7 +965,7 @@ export default function AboutPage() {
                   </span>
                 </div>
                 <h4 className="font-bold text-base text-[#000B3B] font-display group-hover:text-[#B45309] transition-colors">
-                  Live Dispatch Operations Radar
+                  Live Dispatch Operations Desk
                 </h4>
                 <div className="inline-block px-2.5 py-1 rounded-lg bg-[#FAF9F5] border border-[#E2E8F0] text-[10px] font-bold text-[#000B3B]">
                   BBI Airport &amp; Highway Sync

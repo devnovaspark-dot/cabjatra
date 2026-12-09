@@ -192,137 +192,177 @@ export const Navbar: React.FC = () => {
                 />
               </button>
 
-              {/* Services Mega-Dropdown (Left Sidebar + Right 2-Col Symmetrical Grid + Rich Graphics + Bottom CTA Bar) */}
+              {/* Services Mega-Dropdown (Brand Photo Card + Categorized 2-Column Menu + Bottom Action Bar) */}
               {isServicesOpen && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 lg:-translate-x-[38%] top-full mt-2.5 w-[min(860px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
+                  className="absolute left-1/2 -translate-x-1/2 lg:-translate-x-[38%] top-full mt-2.5 w-[min(840px,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white shadow-[0_24px_56px_rgba(0,11,59,0.22),0_0_0_1px_rgba(0,11,59,0.08)] p-4 sm:p-5 animate-in fade-in slide-in-from-top-1.5 duration-150 z-50 text-[#0F172A] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5 before:content-['']"
                   role="menu"
                 >
                   {/* Upward Pointer Caret Arrow */}
                   <div className="hidden sm:block absolute -top-1.5 left-1/2 lg:left-[38%] -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-[#E2E8F0] rotate-45 z-20 pointer-events-none" />
 
                   <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
-                    {/* Left Category Sidebar */}
-                    <div className="w-full sm:w-[228px] shrink-0 flex flex-col sm:border-r border-[#E2E8F0] sm:pr-4 pb-3 sm:pb-0 border-b sm:border-b-0 gap-2.5">
-                      <div className="w-full py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-between gap-2 bg-[#001162] text-white shadow-sm">
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-white/15 text-[#FEC401]">
-                            <Car className="w-4 h-4" />
-                          </span>
-                          <span className="truncate">Book a Cab</span>
-                        </span>
-                        <ChevronDown className="w-4 h-4 shrink-0 -rotate-90 text-[#FEC401]" />
-                      </div>
-
-                      {/* Sidebar Real Photo Preview Card */}
-                      <div className="hidden sm:block relative rounded-xl overflow-hidden flex-1 min-h-[168px] border border-[#E2E8F0] shadow-xs group">
+                    {/* Left Brand Preview Card (Full Height, No Redundant Tab) */}
+                    <div className="hidden sm:flex w-[216px] shrink-0 flex-col">
+                      <div className="relative rounded-xl overflow-hidden flex-1 min-h-[250px] border border-[#E2E8F0] shadow-xs group">
                         <Image
                           src="/images/Menu Sidebar Photo Card.webp"
                           alt="CabJatra Commercial AC Sedan Fleet"
                           fill
-                          sizes="225px"
+                          sizes="220px"
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/95 via-[#000B3B]/40 to-transparent" />
-                        <div className="absolute bottom-2.5 left-3 right-3 text-white space-y-0.5">
-                          <span className="inline-block text-[9.5px] font-extrabold uppercase tracking-wider text-[#FEC401]">
-                            Zero Surge Tariff
-                          </span>
-                          <p className="text-xs font-bold leading-snug text-white">
-                            Verified Commercial Fleet • 24/7 Ops
-                          </p>
-                        </div>
                       </div>
                     </div>
 
-                    {/* Right Content: Clean Symmetrical 2-Column Icon Link Grid */}
-                    <div className="flex-1 min-w-0 sm:h-[280px] flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] px-2 mb-2 block">
-                          Cab Services Across Odisha
+                    {/* Right Content: Categorized 2-Column Balanced Grid (4 By City + 4 By Ride Type) */}
+                    <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                      {/* Column A: By City */}
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#64748B] px-2.5 pb-1 block border-b border-[#F1F5F9]">
+                          Cab Service By City
                         </span>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {[
-                              {
-                                href: "/cab-service-in-bhubaneswar",
-                                label: "Cab Service in Bhubaneswar",
-                                sub: "BBI Airport & City Rides",
-                                icon: Building2,
-                                iconClass: "bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE]",
-                              },
-                              {
-                                href: "/cab-service-in-puri",
-                                label: "Cab Service in Puri",
-                                sub: "Temple & Marine Drive",
-                                icon: Landmark,
-                                iconClass: "bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]",
-                              },
-                              {
-                                href: "/book-online-taxi-in-kataka",
-                                label: "Book Online Taxi in Kataka",
-                                sub: "High Court & NH-16 Express",
-                                icon: Train,
-                                iconClass: "bg-[#EEF2FF] text-[#4338CA] border-[#E0E7FF]",
-                              },
-                              {
-                                href: "/services/airport-transfers",
-                                label: "Airport Transfers (BBI)",
-                                sub: "Live Flight Tracked",
-                                icon: Plane,
-                                iconClass: "bg-[#E0F2FE] text-[#0369A1] border-[#BAE6FD]",
-                              },
-                              {
-                                href: "/services/outstation-cabs",
-                                label: "Outstation Cabs",
-                                sub: "One-Way & Round-Trip",
-                                icon: Compass,
-                                iconClass: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
-                              },
-                              {
-                                href: "/services/hourly-rentals",
-                                label: "Hourly Cab Rentals",
-                                sub: "4h • 8h • 12h Standby",
-                                icon: Clock,
-                                iconClass: "bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]",
-                              },
-                              {
-                                href: "/services/local-city-rides",
-                                label: "Local City Rides",
-                                sub: "Zero Driver Cancellations",
-                                icon: Navigation,
-                                iconClass: "bg-[#F3E8FF] text-[#7E22CE] border-[#E9D5FF]",
-                              },
-                            ].map((item) => {
-                              const Icon = item.icon;
-                              return (
-                                <Link
-                                  key={item.href}
-                                  href={item.href}
-                                  onClick={() => setIsServicesOpen(false)}
-                                  className="group flex items-center justify-between gap-2.5 p-2 rounded-xl border border-transparent hover:border-[#FEC401]/60 hover:bg-[#FAF9F5] hover:shadow-2xs transition-all duration-150"
-                                  role="menuitem"
-                                >
-                                  <span className="flex items-center gap-3 min-w-0">
-                                    <span
-                                      className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${item.iconClass}`}
-                                    >
-                                      <Icon className="w-4 h-4" />
+                        <div className="space-y-1">
+                          {[
+                            {
+                              href: "/cab-service-in-bhubaneswar",
+                              label: "Cab Service in Bhubaneswar",
+                              sub: "BBI Airport & City Rides",
+                              icon: Building2,
+                              isHighlight: false,
+                            },
+                            {
+                              href: "/cab-service-in-puri",
+                              label: "Cab Service in Puri",
+                              sub: "Temple & Marine Drive",
+                              icon: Landmark,
+                              isHighlight: false,
+                            },
+                            {
+                              href: "/book-online-taxi-in-kataka",
+                              label: "Book Online Taxi in Kataka",
+                              sub: "High Court & NH-16 Express",
+                              icon: Train,
+                              isHighlight: false,
+                            },
+                            {
+                              href: "/book-cab",
+                              label: "Book Custom Route",
+                              sub: "Any Pickup & Drop in Odisha",
+                              icon: Car,
+                              isHighlight: true,
+                            },
+                          ].map((item) => {
+                            const Icon = item.icon;
+                            const isCurrent = pathname === item.href;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsServicesOpen(false)}
+                                className={`group flex items-center justify-between gap-2 p-2 rounded-xl border transition-all duration-150 ${
+                                  isCurrent
+                                    ? "bg-[#FAF9F5] border-[#FEC401]/70 shadow-2xs"
+                                    : "border-transparent hover:border-[#FEC401]/60 hover:bg-[#FAF9F5]"
+                                }`}
+                                role="menuitem"
+                              >
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                                      item.isHighlight || isCurrent
+                                        ? "bg-[#000B3B] text-[#FEC401] border-[#000B3B]"
+                                        : "bg-[#F8FAFC] text-[#02146B] border-[#E2E8F0] group-hover:bg-[#000B3B] group-hover:text-[#FEC401] group-hover:border-[#000B3B]"
+                                    }`}
+                                  >
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="block text-[12.5px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
+                                      {item.label}
                                     </span>
-                                    <span className="min-w-0">
-                                      <span className="block text-[12.5px] font-bold text-[#0F172A] group-hover:text-[#001162] whitespace-nowrap">
-                                        {item.label}
-                                      </span>
-                                      <span className="block text-[10.5px] text-[#64748B] whitespace-nowrap">
-                                        {item.sub}
-                                      </span>
+                                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                                      {item.sub}
                                     </span>
                                   </span>
-                                  <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                                </Link>
-                              );
-                            })}
-                          </div>
+                                </span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Column B: By Ride Type */}
+                      <div className="space-y-1.5 sm:border-l sm:border-[#F1F5F9] sm:pl-5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#64748B] px-2.5 pb-1 block border-b border-[#F1F5F9]">
+                          By Ride Type
+                        </span>
+                        <div className="space-y-1">
+                          {[
+                            {
+                              href: "/services/airport-transfers",
+                              label: "Airport Transfers (BBI)",
+                              sub: "Live Flight Tracked",
+                              icon: Plane,
+                            },
+                            {
+                              href: "/services/outstation-cabs",
+                              label: "Outstation Cabs",
+                              sub: "One-Way & Round-Trip",
+                              icon: Compass,
+                            },
+                            {
+                              href: "/services/hourly-rentals",
+                              label: "Hourly Cab Rentals",
+                              sub: "4h • 8h • 12h Standby",
+                              icon: Clock,
+                            },
+                            {
+                              href: "/services/local-city-rides",
+                              label: "Local City Rides",
+                              sub: "Zero Driver Cancellations",
+                              icon: Navigation,
+                            },
+                          ].map((item) => {
+                            const Icon = item.icon;
+                            const isCurrent = pathname === item.href;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsServicesOpen(false)}
+                                className={`group flex items-center justify-between gap-2 p-2 rounded-xl border transition-all duration-150 ${
+                                  isCurrent
+                                    ? "bg-[#FAF9F5] border-[#FEC401]/70 shadow-2xs"
+                                    : "border-transparent hover:border-[#FEC401]/60 hover:bg-[#FAF9F5]"
+                                }`}
+                                role="menuitem"
+                              >
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                                      isCurrent
+                                        ? "bg-[#000B3B] text-[#FEC401] border-[#000B3B]"
+                                        : "bg-[#F8FAFC] text-[#02146B] border-[#E2E8F0] group-hover:bg-[#000B3B] group-hover:text-[#FEC401] group-hover:border-[#000B3B]"
+                                    }`}
+                                  >
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="block text-[12.5px] font-bold text-[#0F172A] group-hover:text-[#001162] truncate">
+                                      {item.label}
+                                    </span>
+                                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                                      {item.sub}
+                                    </span>
+                                  </span>
+                                </span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[#001162] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                              </Link>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -336,14 +376,23 @@ export const Navbar: React.FC = () => {
                           Need an hourly cab, BBI airport transfer, or outstation ride?
                         </span>
                       </span>
-                      <Link
-                        href="/book-cab"
-                        onClick={() => setIsServicesOpen(false)}
-                        className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#FEC401] to-[#F59E0B] hover:brightness-105 text-[#001162] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition-all shadow-xs"
-                      >
-                        <span>Book a Cab</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <a
+                          href={`tel:${COMPANY_CONFIG.contact.phoneRaw}`}
+                          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-[#FEC401]" />
+                          <span>{COMPANY_CONFIG.contact.phoneDisplay}</span>
+                        </a>
+                        <Link
+                          href="/book-cab"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#FEC401] to-[#F59E0B] hover:brightness-105 text-[#001162] text-xs font-extrabold inline-flex items-center gap-1.5 transition-all shadow-xs"
+                        >
+                          <span>Book a Cab</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

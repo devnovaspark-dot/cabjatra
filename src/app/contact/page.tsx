@@ -55,7 +55,7 @@ export default function ContactPage() {
     },
     {
       q: "Can you arrange early morning or midnight airport pickups at BBI?",
-      a: "Yes, absolutely. We operate around the clock with live flight radar tracking. Even if your flight is delayed, your verified driver will be waiting at the arrival terminal with AC primed.",
+      a: "Yes, absolutely. We operate around the clock with live flight status tracking. Even if your flight is delayed, your verified driver will be waiting at the arrival terminal with AC primed.",
     },
     {
       q: "How do I confirm a booking on WhatsApp?",
@@ -405,7 +405,7 @@ export default function ContactPage() {
           <div className="hidden sm:block w-px h-4 bg-[#E0E7E0]" />
           <div className="flex items-center gap-2 text-[#02146B] font-bold">
             <Navigation className="w-4 h-4 text-[#10B981]" />
-            <span>Bhubaneswar 24/7 Radar Desk</span>
+            <span>Bhubaneswar 24/7 Dispatch Desk</span>
           </div>
           <div className="hidden sm:block w-px h-4 bg-[#E0E7E0]" />
           <div className="flex items-center gap-2 text-[#02146B] font-bold">

@@ -78,7 +78,7 @@ export default function AirportTransfersPage() {
       serviceFaq={[
         {
           q: "What if my flight arrives earlier or later than scheduled?",
-          a: "Please input your active Flight Number during booking. Our dispatch desk continuously tracks real-time radar arrivals at BBI and updates the driver's dispatch time accordingly.",
+          a: "Please input your active Flight Number during booking. Our dispatch desk continuously tracks real-time flight arrivals at BBI and updates the driver's dispatch time accordingly.",
         },
         {
           q: "Where does the driver meet me at BBI Airport?",
