@@ -4,125 +4,258 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
+  ArrowRight,
   ShieldCheck,
   Clock,
   CalendarCheck2,
   Snowflake,
   UserCheck,
-  ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 
-const WHY_POINTS = [
+const PROMISES = [
   {
-    title: "No Last-Minute Cancellation by Driver",
-    desc: "In case cancellation is done, CabJatra will provide an alternative cab or taxi in your travel timeframe.",
+    num: "01",
+    tag: "0% Cancellation",
+    title: "NO LAST-MINUTE CANCELLATIONS",
+    desc: "If a rare cancellation occurs, Cabjatra arranges an alternative cab or taxi within the travel timeframe.",
+    highlight: "Alternative cab arranged within your timeframe",
+    image: "/images/Outstation highway corridors copy.webp",
     icon: ShieldCheck,
+    darkTheme: false,
   },
   {
-    title: "Driver Will Wait As Per Your Booking",
-    desc: "Our cab and driver will wait patiently in case they have to wait for your pickup. No hassle.",
+    num: "02",
+    tag: "Zero Rush",
+    title: "PATIENT DRIVER WAITING",
+    desc: "Our cab and driver wait patiently according to your booking and pickup requirements.",
+    highlight: "Dedicated standby without rushing you",
+    image: "/images/Doorstep Luggage Assistance.webp",
     icon: Clock,
+    darkTheme: false,
   },
   {
-    title: "No Limited Time for Pickup",
-    desc: "No rush or strict pickup countdown—our driver waits patiently as per your booking.",
+    num: "03",
+    tag: "Your Schedule",
+    title: "FLEXIBLE PICKUP TIMING",
+    desc: "No unnecessary countdown pressure or rigid pickup cutoffs.",
+    highlight: "Coordinated smoothly around your schedule",
+    image: "/images/Hourly Cab & Driver Standby.webp",
     icon: CalendarCheck2,
+    darkTheme: false,
   },
   {
-    title: "100% Working AC",
-    desc: "We always turn on AC when required, no excuse.",
+    num: "04",
+    tag: "AC Always On",
+    title: "COMFORTABLE AC JOURNEYS",
+    desc: "We always turn on the AC whenever required.",
+    highlight: "Front & rear cabin cooling, zero excuses",
+    image: "/images/Seasoned Highway Drivers.webp",
     icon: Snowflake,
+    darkTheme: false,
   },
   {
-    title: "Neat & Clean Cab with Professional Driver",
-    desc: "Neat and clean cab with courteous, professional drivers on every ride.",
+    num: "05",
+    tag: "Verified Fleet",
+    title: "CLEAN CABS & PROFESSIONAL DRIVERS",
+    desc: "Neat and clean vehicles with courteous, professional drivers.",
+    highlight: "Sanitized interiors & background-verified chauffeurs",
+    image: "/images/banner copy 7.webp",
     icon: UserCheck,
+    darkTheme: true,
   },
 ];
 
 export const WhyCabjatraSection: React.FC = () => {
   return (
-    <section className="py-7 sm:py-9 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7 space-y-1.5">
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#02146B] bg-white px-3.5 py-1 rounded-full border border-[#CBD5E1] shadow-2xs">
+    <section
+      id="why-cabjatra"
+      aria-label="Why CabJatra"
+      className="bg-[#FAF9F5] text-[#0F172A] border-b border-[#E2E8F0] overflow-x-clip"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
+        {/* Centered Editorial Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7 space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#02146B] bg-white px-3.5 py-1 rounded-full border border-[#CBD5E1] shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#FEC401]" />
-            <span>Why CabJatra</span>
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
-            How CabJatra Solves the Ola &amp; Uber Problem
+            <span>WHY CABJATRA</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black font-display text-[#000B3B] tracking-tight leading-[1.08]">
+            A Better Journey Starts Before You Travel.
           </h2>
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Pre-booked yellow-board cabs. Reliable drivers. Comfortable journeys across Odisha.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* LEFT COLUMN (6 cols): 5 Clean, Ultra-Readable Cards */}
-          <div className="lg:col-span-6 space-y-2.5">
-            {WHY_POINTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl px-4 py-3 bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(2,20,107,0.04)] hover:shadow-[0_10px_24px_rgba(2,20,107,0.09)] hover:border-[#FEC401] hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3.5 group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401] flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-200">
-                    <Icon className="w-5 h-5" strokeWidth={2.2} />
+        {/* React Bits ScrollStack — Clean Stacked Cards */}
+        <ScrollStack
+          useWindowScroll
+          stackPosition={98}
+          itemDistance={40}
+          itemStackDistance={14}
+          itemScale={0.04}
+          baseScale={0.86}
+          dimAmount={0.14}
+          tiltAmount={1.6}
+          holdDistance={80}
+          smoothScroll={false}
+        >
+          {PROMISES.map((item) => {
+            const Icon = item.icon;
+            const isDark = item.darkTheme;
+            return (
+              <ScrollStackItem
+                key={item.num}
+                itemClassName={`!h-auto md:!h-[18rem] border ${
+                  isDark
+                    ? "!bg-[#000B3B] !text-white border-[#02146B]"
+                    : "border-[#E2E8F0]"
+                }`}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-12 h-full group">
+                  {/* Left: Clean Editorial Copy */}
+                  <div
+                    className={`md:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden ${
+                      isDark
+                        ? "bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#00082E]"
+                        : "bg-white"
+                    }`}
+                  >
+                    {/* Big Background Numeral Watermark */}
+                    <span
+                      aria-hidden="true"
+                      className={`hidden sm:block absolute right-6 bottom-2 text-[92px] leading-none font-black font-display pointer-events-none select-none ${
+                        isDark ? "text-white/[0.06]" : "text-[#02146B]/[0.045]"
+                      }`}
+                    >
+                      {item.num}
+                    </span>
+
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
+                            isDark
+                              ? "bg-[#FEC401] text-[#000B3B]"
+                              : "bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401]"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" strokeWidth={2.2} />
+                        </div>
+                        <span
+                          className={`text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+                            isDark
+                              ? "bg-white/10 text-[#FEC401] border-white/15"
+                              : "bg-[#FAF9F5] text-[#02146B] border-[#E2E8F0]"
+                          }`}
+                        >
+                          {item.tag}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`text-sm font-black font-display px-2.5 py-1 rounded-lg ${
+                          isDark
+                            ? "bg-white/10 text-[#FEC401] border border-[#FEC401]/35"
+                            : "bg-[#F1F5F9] text-[#02146B]"
+                        }`}
+                      >
+                        {item.num}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 space-y-1.5">
+                      <h3
+                        className={`text-base sm:text-xl font-black uppercase tracking-wide font-display leading-snug ${
+                          isDark ? "text-white" : "text-[#000B3B]"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
+                          isDark ? "text-[#E2E8F0]/90" : "text-[#475569]"
+                        }`}
+                      >
+                        {item.desc}
+                      </p>
+                    </div>
+
+                    {/* Clean Bottom Highlight */}
+                    <div
+                      className={`relative z-10 pt-2.5 border-t flex items-center gap-2 ${
+                        isDark ? "border-white/15" : "border-[#F1F5F9]"
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                      <span
+                        className={`text-xs font-semibold ${
+                          isDark ? "text-[#A7F3D0]" : "text-[#02146B]"
+                        }`}
+                      >
+                        {item.highlight}
+                      </span>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold text-[#0F172A] font-display leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#475569] leading-snug mt-0.5">
-                      {item.desc}
-                    </p>
+
+                  {/* Right: Crisp Framed Photo */}
+                  <div
+                    className={`md:col-span-5 p-2.5 sm:p-3 flex ${
+                      isDark ? "bg-[#00082E]" : "bg-white"
+                    }`}
+                  >
+                    <div className="relative h-44 md:h-full w-full rounded-2xl overflow-hidden bg-[#000B3B]">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 420px"
+                        className={`object-cover transition-transform duration-700 group-hover:scale-105 ${
+                          item.num === "04" ? "object-top" : "object-center"
+                        }`}
+                      />
+                    </div>
                   </div>
                 </div>
-              );
-            })}
+              </ScrollStackItem>
+            );
+          })}
+        </ScrollStack>
+      </div>
+
+      {/* FINAL BRAND PROMISE — ELEVATED NAVY CARD */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 pt-2">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#00082E] text-white border border-[#FEC401]/35 shadow-[0_20px_50px_rgba(0,11,59,0.2)] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          {/* Subtle Top-Right Gold Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-72 h-72 bg-[#FEC401]/12 rounded-full blur-3xl pointer-events-none"
+          />
+
+          <div className="relative z-10 max-w-xl space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#FEC401] bg-white/10 px-3 py-1 rounded-full border border-white/15">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
+              <span>100% Yellow-Board AC Fleet</span>
+            </div>
+
+            <h3 className="text-xl sm:text-3xl font-black font-display tracking-tight leading-tight text-white">
+              Your Ride. Your Time. Your Peace of Mind.
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E2E8F0]/85 leading-relaxed">
+              Travel across Odisha with a service designed around your comfort.
+            </p>
           </div>
 
-          {/* RIGHT COLUMN (6 cols): Wide Landscape Frame so Driver & Both Passengers Fit Uncropped */}
-          <div className="lg:col-span-6">
-            <div className="w-full rounded-3xl overflow-hidden shadow-[0_20px_45px_rgba(2,20,107,0.15)] border border-[#02146B]/20 bg-[#000B3B]">
-              {/* Wide 16:10 Landscape Image Container */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src="/images/Seasoned Highway Drivers.webp"
-                  alt="CabJatra verified driver and passengers inside a clean AC commercial cab"
-                  fill
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B]/40 via-transparent to-black/15 pointer-events-none" />
-
-                <div className="relative z-10 p-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000B3B]/85 backdrop-blur-md border border-[#FEC401]/50 text-[#FEC401] text-[11px] font-bold shadow-sm">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                    <span>Pre-Booked Guarantee</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Sleek Integrated Navy Action Bar */}
-              <div className="px-5 py-4 bg-gradient-to-r from-[#000B3B] via-[#02146B] to-[#00082E] text-white border-t border-[#FEC401]/25 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-xs font-semibold text-[#E2E8F0]">
-                  <span className="inline-flex items-center gap-1.5 text-[#A7F3D0]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                    <span>100% Commercial AC</span>
-                  </span>
-                  <span className="text-white/30">&bull;</span>
-                  <span>Zero Surge</span>
-                </div>
-
-                <Link
-                  href="/book-cab"
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-extrabold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(254,196,1,0.35)] hover:brightness-105 transition shrink-0"
-                >
-                  <span>Book a Guaranteed Cab</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+          <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <Link
+              href="/book-cab"
+              className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-b from-[#FDE047] to-[#FEC401] hover:brightness-105 text-[#000B3B] font-black text-xs sm:text-sm uppercase tracking-[0.16em] transition-all duration-200 shadow-[0_8px_24px_rgba(254,196,1,0.3)]"
+            >
+              <span>Plan Your Journey</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
       </div>

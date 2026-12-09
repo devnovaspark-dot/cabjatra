@@ -25,7 +25,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full max-w-full overflow-x-hidden bg-[#FAF9F5]">
+    <div className="flex flex-col w-full max-w-full overflow-x-clip bg-[#FAF9F5]">
       {/* SECTION 1 — HERO & TACTILE CONCIERGE BOOKING PASS */}
       <HeroSection />
       <section className="relative z-30 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-5 sm:-mt-6 mb-4 sm:mb-6">
