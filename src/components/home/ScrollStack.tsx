@@ -74,6 +74,8 @@ export interface ScrollStackProps {
   blurAmount?: number;
   tiltAmount?: number;
   rotationAmount?: number;
+  scatterAmount?: number;
+  fadeBuried?: boolean;
   holdDistance?: number;
   smoothScroll?: boolean;
   snap?: boolean;
@@ -91,6 +93,8 @@ interface StackSettings {
   blurAmount: number;
   tiltAmount: number;
   rotationAmount: number;
+  scatterAmount: number;
+  fadeBuried: boolean;
   holdDistance: number;
   smoothScroll: boolean;
   snap: boolean;
@@ -109,6 +113,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   blurAmount = 0,
   tiltAmount = 0,
   rotationAmount = 0,
+  scatterAmount = 0,
+  fadeBuried = false,
   holdDistance = 200,
   smoothScroll = true,
   snap = false,
@@ -133,6 +139,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       blurAmount,
       tiltAmount,
       rotationAmount,
+      scatterAmount,
+      fadeBuried,
       holdDistance,
       smoothScroll,
       snap,
@@ -243,22 +251,32 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         if (!card) return;
         const depth = depths[i];
         const lean = Math.min(depth, 1);
-        const scale = Math.max(
-          Math.min(settings.baseScale, 1),
-          1 - depth * settings.itemScale
-        );
-        const tilt = -lean * settings.tiltAmount;
-        const turn = lean * settings.rotationAmount * (i % 2 ? -1 : 1);
-        const blur = depth * settings.blurAmount;
+        const burst = settings.fadeBuried ? 1 - Math.pow(1 - lean, 1.8) : lean;
+        const scale = settings.fadeBuried
+          ? 1 + burst * 0.06
+          : Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
+        const tilt = -burst * settings.tiltAmount;
+        const turn = burst * settings.rotationAmount * (i % 2 ? -1 : 1);
+        const shiftX = burst * settings.scatterAmount * (i % 2 ? -1 : 1);
+        const shiftY = settings.fadeBuried ? -burst * 42 : 0;
+        const blur = (settings.fadeBuried ? burst : depth) * settings.blurAmount;
         const dim = 1 - Math.pow(1 - dimStep, depth);
+        const cardOpacity = settings.fadeBuried
+          ? Math.max(0, 1 - burst * 1.22)
+          : 1;
         const transform =
           depth < 0.0005
             ? ""
-            : `perspective(1200px) rotateX(${tilt.toFixed(
+            : `perspective(1200px) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(
+                1
+              )}px, 0) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(
                 2
-              )}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+              )}deg) scale(${scale.toFixed(4)})`;
         write(`transform${i}`, transform, (value) => {
           card.style.transform = value;
+        });
+        write(`opacity${i}`, cardOpacity.toFixed(3), (value) => {
+          card.style.opacity = value;
         });
         write(
           `filter${i}`,

@@ -89,16 +89,20 @@ export const WhyCabjatraSection: React.FC = () => {
           </p>
         </div>
 
-        {/* React Bits ScrollStack — Clean Stacked Cards */}
+        {/* React Bits ScrollStack — Material Scatter & Dissolve Animation */}
         <ScrollStack
           useWindowScroll
-          stackPosition={98}
-          itemDistance={40}
-          itemStackDistance={14}
-          itemScale={0.04}
-          baseScale={0.86}
-          dimAmount={0.14}
-          tiltAmount={1.6}
+          stackPosition={108}
+          itemDistance={56}
+          itemStackDistance={0}
+          itemScale={0.08}
+          baseScale={0.82}
+          dimAmount={0}
+          blurAmount={6}
+          tiltAmount={8}
+          rotationAmount={10}
+          scatterAmount={140}
+          fadeBuried
           holdDistance={80}
           smoothScroll={false}
         >
@@ -123,46 +127,36 @@ export const WhyCabjatraSection: React.FC = () => {
                         : "bg-white"
                     }`}
                   >
-                    {/* Big Background Numeral Watermark */}
+                    {/* Colorful Big Background Numeral */}
                     <span
                       aria-hidden="true"
-                      className={`hidden sm:block absolute right-6 bottom-2 text-[92px] leading-none font-black font-display pointer-events-none select-none ${
-                        isDark ? "text-white/[0.06]" : "text-[#02146B]/[0.045]"
+                      className={`hidden sm:block absolute right-6 bottom-5 text-[88px] leading-tight font-black font-display pointer-events-none select-none ${
+                        isDark
+                          ? "text-[#FEC401]/25"
+                          : "bg-gradient-to-br from-[#02146B]/30 via-[#2563EB]/25 to-[#FEC401]/65 bg-clip-text text-transparent"
                       }`}
                     >
                       {item.num}
                     </span>
 
-                    <div className="relative z-10 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
-                            isDark
-                              ? "bg-[#FEC401] text-[#000B3B]"
-                              : "bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401]"
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" strokeWidth={2.2} />
-                        </div>
-                        <span
-                          className={`text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                            isDark
-                              ? "bg-white/10 text-[#FEC401] border-white/15"
-                              : "bg-[#FAF9F5] text-[#02146B] border-[#E2E8F0]"
-                          }`}
-                        >
-                          {item.tag}
-                        </span>
-                      </div>
-
-                      <span
-                        className={`text-sm font-black font-display px-2.5 py-1 rounded-lg ${
+                    <div className="relative z-10 flex items-center gap-2.5">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
                           isDark
-                            ? "bg-white/10 text-[#FEC401] border border-[#FEC401]/35"
-                            : "bg-[#F1F5F9] text-[#02146B]"
+                            ? "bg-[#FEC401] text-[#000B3B]"
+                            : "bg-gradient-to-br from-[#02146B] to-[#000B3B] text-[#FEC401]"
                         }`}
                       >
-                        {item.num}
+                        <Icon className="w-5 h-5" strokeWidth={2.2} />
+                      </div>
+                      <span
+                        className={`text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+                          isDark
+                            ? "bg-white/10 text-[#FEC401] border-white/15"
+                            : "bg-[#FAF9F5] text-[#02146B] border-[#E2E8F0]"
+                        }`}
+                      >
+                        {item.tag}
                       </span>
                     </div>
 
@@ -184,11 +178,7 @@ export const WhyCabjatraSection: React.FC = () => {
                     </div>
 
                     {/* Clean Bottom Highlight */}
-                    <div
-                      className={`relative z-10 pt-2.5 border-t flex items-center gap-2 ${
-                        isDark ? "border-white/15" : "border-[#F1F5F9]"
-                      }`}
-                    >
+                    <div className="relative z-10 pt-2 flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
                       <span
                         className={`text-xs font-semibold ${
