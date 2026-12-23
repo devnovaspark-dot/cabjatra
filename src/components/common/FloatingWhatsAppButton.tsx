@@ -14,7 +14,9 @@ export const FloatingWhatsAppButton: React.FC = () => {
 
         {/* Direct WhatsApp Redirect Link */}
         <a
-          href="https://wa.me/917656844532?text=cab%20book"
+          href={`https://wa.me/917656844532?text=${encodeURIComponent(
+            "Hi CabJatra! I would like to book a cab."
+          )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#25D366] via-[#1EBE5D] to-[#128C7E] p-0.5 shadow-[0_12px_30px_rgba(37,211,102,0.45),0_4px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.6),0_6px_16px_rgba(0,0,0,0.4)] hover:scale-108 active:scale-95 transition-all duration-300 flex items-center justify-center group focus:outline-none cursor-pointer"
