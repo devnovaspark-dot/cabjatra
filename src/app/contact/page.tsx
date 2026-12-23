@@ -218,7 +218,7 @@ export default function ContactPage() {
               {/* Graphical Quick Action Chips (Pre-filled WhatsApp inquiries) */}
               <div className="flex flex-wrap gap-2 pt-1">
                 <a
-                  href={`https://wa.me/917008000000?text=${encodeURIComponent("Hi CabJatra, I need a cab for Bhubaneswar Airport (BBI) pickup.")}`}
+                  href={`https://wa.me/917656844532?text=${encodeURIComponent("Hi CabJatra, I need a cab for Bhubaneswar Airport (BBI) pickup.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-[#25D366]/25 border border-white/10 hover:border-[#25D366]/50 text-xs text-white/90 hover:text-white transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
@@ -228,7 +228,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/917008000000?text=${encodeURIComponent("Hi CabJatra, I want to book a cab for Puri Jagannath Dham.")}`}
+                  href={`https://wa.me/917656844532?text=${encodeURIComponent("Hi CabJatra, I want to book a cab for Puri Jagannath Dham.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-[#25D366]/25 border border-white/10 hover:border-[#25D366]/50 text-xs text-white/90 hover:text-white transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
@@ -238,7 +238,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/917008000000?text=${encodeURIComponent("Hi CabJatra, I need a quote for an outstation highway cab.")}`}
+                  href={`https://wa.me/917656844532?text=${encodeURIComponent("Hi CabJatra, I need a quote for an outstation highway cab.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-[#25D366]/25 border border-white/10 hover:border-[#25D366]/50 text-xs text-white/90 hover:text-white transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
@@ -248,7 +248,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/917008000000?text=${encodeURIComponent("Hi CabJatra, I want to book a Konark Sun Temple and Marine Drive tour.")}`}
+                  href={`https://wa.me/917656844532?text=${encodeURIComponent("Hi CabJatra, I want to book a Konark Sun Temple and Marine Drive tour.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-[#25D366]/25 border border-white/10 hover:border-[#25D366]/50 text-xs text-white/90 hover:text-white transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
