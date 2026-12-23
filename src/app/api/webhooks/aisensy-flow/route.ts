@@ -1,0 +1,241 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
+import { computeExpectedFare } from "@/lib/fare";
+
+function mapTripType(raw: unknown): "airport" | "local" | "outstation" | "hourly" {
+  const val = String(raw ?? "").toLowerCase();
+  if (val.includes("airport") || val.includes("railway") || val.includes("transfer")) {
+    return "airport";
+  }
+  if (val.includes("hourly")) return "hourly";
+  if (val.includes("local")) return "local";
+  return "outstation";
+}
+
+function mapVehicleCategory(raw: unknown): string {
+  const val = String(raw ?? "").toLowerCase();
+  if (val.includes("hatch")) return "Hatchback";
+  if (val.includes("innova") || val.includes("suv") || val.includes("large")) {
+    return "Innova Crysta / SUV";
+  }
+  if (val.includes("tempo") || val.includes("urbania") || val.includes("mini")) {
+    return "Tempo Traveller / Urbania";
+  }
+  return "Prime Sedan";
+}
+
+function parseFlexibleDate(raw: unknown): string | null {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+
+  // YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+
+  // DD/MM/YYYY or DD-MM-YYYY
+  const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (dmy) {
+    const day = dmy[1].padStart(2, "0");
+    const month = dmy[2].padStart(2, "0");
+    const year = dmy[3].length === 2 ? `20${dmy[3]}` : dmy[3];
+    const iso = `${year}-${month}-${day}`;
+    return Number.isNaN(new Date(`${iso}T00:00:00`).getTime()) ? null : iso;
+  }
+
+  // Natural date like "25 Dec 2026" or "25 Dec"
+  const withYear = /\b20\d{2}\b/.test(s) ? s : `${s} ${new Date().getFullYear()}`;
+  const parsed = new Date(withYear);
+  if (!Number.isNaN(parsed.getTime())) {
+    const yyyy = parsed.getFullYear();
+    const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+    const dd = String(parsed.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return null;
+}
+
+function parseFlexibleTime(raw: unknown): string | null {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+
+  // 12-hour e.g. "09:00 AM", "9:30 pm", "9 am"
+  const m12 = s.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+  if (m12) {
+    let h = parseInt(m12[1], 10);
+    const mins = m12[2] ?? "00";
+    const mer = m12[3].toLowerCase();
+    if (mer === "pm" && h < 12) h += 12;
+    if (mer === "am" && h === 12) h = 0;
+    return `${String(h).padStart(2, "0")}:${mins}:00`;
+  }
+
+  // 24-hour e.g. "14:30" or "09:00:00"
+  const m24 = s.match(/^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);
+  if (m24) {
+    return `${m24[1].padStart(2, "0")}:${m24[2]}:00`;
+  }
+  return null;
+}
+
+function parseCombinedCustomerDetails(
+  combinedRaw: unknown,
+  fallbackName: unknown,
+  fallbackPhone: unknown
+) {
+  let text = String(combinedRaw ?? "").trim();
+
+  // Extract email if present
+  const emailMatch = text.match(/[^\s,;]+@[^\s,;]+\.[^\s,;]+/);
+  const email = emailMatch ? emailMatch[0] : null;
+  if (email) text = text.replace(email, " ");
+
+  // Extract 10–12 digit Indian mobile number if typed inside text
+  const phoneMatch = text.match(/(?:\+?91[\s\-]?)?([6-9]\d{4}[\s\-]?\d{5})/);
+  const extractedDigits = phoneMatch
+    ? phoneMatch[1].replace(/\D/g, "")
+    : String(fallbackPhone ?? "").replace(/\D/g, "");
+  if (phoneMatch) text = text.replace(phoneMatch[0], " ");
+
+  const cleanedName = text
+    .replace(/[,;|\/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const customerName =
+    cleanedName || String(fallbackName ?? "").trim() || "WhatsApp Traveller";
+  const phone =
+    extractedDigits.length >= 10
+      ? `+91${extractedDigits.slice(-10)}`
+      : String(fallbackPhone ?? "").trim() || "+910000000000";
+
+  return { customerName, phone, email };
+}
+
+export async function POST(req: NextRequest) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Supabase is not configured on the server." },
+      { status: 503 }
+    );
+  }
+
+  // Optional webhook secret check if configured in .env.local / Vercel
+  const expectedSecret = process.env.AISENSY_WEBHOOK_SECRET;
+  if (expectedSecret) {
+    const provided =
+      req.headers.get("x-webhook-secret") ??
+      req.nextUrl.searchParams.get("secret");
+    if (provided !== expectedSecret) {
+      return NextResponse.json({ error: "Unauthorized webhook." }, { status: 401 });
+    }
+  }
+
+  try {
+    const body = await req.json();
+
+    const { customerName, phone, email } = parseCombinedCustomerDetails(
+      body.customerDetails ?? body.customerName ?? body.customer_name,
+      body.firstName ?? body.whatsapp_name,
+      body.phone ?? body.mobile ?? body.whatsapp_phone
+    );
+
+    const pickupCity = String(body.pickupCity ?? body.pickup_city ?? "").trim();
+    const pickupPoint = String(body.pickupPoint ?? body.pickup_point ?? "").trim();
+    const pickupLocation =
+      [pickupCity, pickupPoint && pickupPoint.toLowerCase() !== "skip" ? pickupPoint : ""]
+        .filter(Boolean)
+        .join(" — ") || "Bhubaneswar (WhatsApp)";
+
+    const dropLocation =
+      String(body.destination ?? body.drop_location ?? "").trim() ||
+      "To confirm on call";
+
+    const rawDate = String(body.pickupDate ?? body.pickup_date ?? "").trim();
+    const rawTime = String(body.pickupTime ?? body.pickup_time ?? "").trim();
+    const travelDate = parseFlexibleDate(rawDate);
+    const travelTime = parseFlexibleTime(rawTime);
+
+    const passengersNum = parseInt(String(body.passengers ?? "2").replace(/\D/g, ""), 10);
+    const passengers = !Number.isNaN(passengersNum) && passengersNum > 0 ? passengersNum : 2;
+
+    const tripType = mapTripType(body.tripType ?? body.trip_type);
+    const vehicleCategory = mapVehicleCategory(
+      body.vehicleCategory ?? body.vehicle_category
+    );
+
+    const estimatedFare = computeExpectedFare({
+      tripType,
+      vehicleCategory,
+      pickup: pickupLocation,
+      drop: dropLocation,
+    });
+
+    const extraNotes: string[] = ["Booked via AiSensy WhatsApp Flow"];
+    if (rawDate && !travelDate) extraNotes.push(`Requested Date: ${rawDate}`);
+    if (rawTime && !travelTime) extraNotes.push(`Requested Time: ${rawTime}`);
+    if (pickupPoint) extraNotes.push(`Pickup Point: ${pickupPoint}`);
+
+    const supabase = getSupabaseAdmin();
+    const { count } = await supabase
+      .from("bookings")
+      .select("id", { count: "exact", head: true })
+      .not("reference_code", "is", null);
+
+    const referenceCode = `CJ-${1001 + (count ?? 0)}`;
+    const nowIso = new Date().toISOString();
+
+    const { data: booking, error } = await supabase
+      .from("bookings")
+      .insert({
+        draft_id: crypto.randomUUID(),
+        reference_code: referenceCode,
+        customer_name: customerName,
+        phone,
+        email,
+        pickup_location: pickupLocation,
+        drop_location: dropLocation,
+        travel_date: travelDate,
+        travel_time: travelTime,
+        trip_type: tripType,
+        vehicle_category: vehicleCategory,
+        passengers,
+        notes: extraNotes.join(" · "),
+        estimated_fare: estimatedFare,
+        booking_status: "BOOKING_RECEIVED",
+        form_status: "SUBMITTED",
+        partner_status: "NOT_ASSIGNED",
+        cab_status: "NOT_ALLOCATED",
+        is_submitted: true,
+        is_abandoned: false,
+        follow_up_status: "CONVERTED",
+        source_page: "whatsapp_aisensy",
+        submitted_at: nowIso,
+        last_activity_at: nowIso,
+      })
+      .select("id, reference_code, booking_status")
+      .single();
+
+    if (error) throw error;
+
+    await supabase.from("booking_events").insert({
+      booking_id: booking.id,
+      previous_status: null,
+      new_status: "BOOKING_RECEIVED",
+      action: `Booking received from WhatsApp (${referenceCode})`,
+      actor_role: "customer",
+    });
+
+    return NextResponse.json(
+      {
+        success: true,
+        reference_code: booking.reference_code,
+        booking_id: booking.id,
+      },
+      { status: 201 }
+    );
+  } catch (err: any) {
+    return NextResponse.json(
+      { error: err?.message ?? "Failed to create WhatsApp booking." },
+      { status: 500 }
+    );
+  }
+}

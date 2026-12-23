@@ -31,7 +31,7 @@ const PROMISES = [
     title: "PATIENT DRIVER WAITING",
     desc: "Our cab and driver wait patiently according to your booking and pickup requirements.",
     highlight: "Dedicated standby without rushing you",
-    image: "/images/Doorstep Luggage Assistance.webp",
+    image: "/images/patient-driver-waiting-new.jpg",
     icon: Clock,
     darkTheme: false,
   },

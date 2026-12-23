@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -104,6 +104,25 @@ function CabBookingContent() {
   const [consentError, setConsentError] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [bookingReference, setBookingReference] = useState("");
+  const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
+  const [draftId, setDraftId] = useState<string>("");
+  const latestDraftRef = useRef<Record<string, unknown> | null>(null);
+
+  useEffect(() => {
+    try {
+      const storageKey = "cabjatra_booking_draft_id";
+      const existing = localStorage.getItem(storageKey);
+      if (existing && existing.length >= 10) {
+        setDraftId(existing);
+      } else {
+        const fresh = crypto.randomUUID();
+        localStorage.setItem(storageKey, fresh);
+        setDraftId(fresh);
+      }
+    } catch {
+      setDraftId(crypto.randomUUID());
+    }
+  }, []);
 
   useEffect(() => {
     const srv = searchParams.get("service");
@@ -244,7 +263,104 @@ function CabBookingContent() {
     goToStep(2);
   };
 
-  const handleSubmitBooking = (e: React.FormEvent) => {
+  // Silent debounced autosave + sendBeacon exit flush for Incomplete Bookings (Step 01)
+  useEffect(() => {
+    if (!draftId || currentStep >= 4) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    const hasMeaningfulInput =
+      currentStep >= 2 ||
+      passengerName.trim().length > 0 ||
+      passengerPhone.replace(/\D/g, "").length >= 6 ||
+      pickupAddress.trim().length > 0;
+
+    if (!hasMeaningfulInput) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    const pickupFull = pickupAddress.trim()
+      ? `${pickupCity}, ${pickupAddress.trim()}`
+      : pickupCity;
+
+    const payload = {
+      draft_id: draftId,
+      customer_name: passengerName,
+      phone: passengerPhone,
+      email: passengerEmail,
+      pickup_location: pickupFull,
+      drop_location: dropLocation,
+      travel_date: pickupDate,
+      travel_time: pickupTime,
+      trip_type: serviceType,
+      vehicle_category: selectedVehicle.category,
+      passengers: passengerCount,
+      flight_number: flightNumber,
+      notes: specialRequests,
+      estimated_fare: calculateEstimatedFare().total,
+    };
+
+    latestDraftRef.current = payload;
+
+    const timer = setTimeout(() => {
+      fetch("/api/bookings/draft", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    }, 1500);
+
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    draftId,
+    currentStep,
+    passengerName,
+    passengerPhone,
+    passengerEmail,
+    pickupCity,
+    pickupAddress,
+    dropLocation,
+    pickupDate,
+    pickupTime,
+    serviceType,
+    selectedVehicle.category,
+    passengerCount,
+    flightNumber,
+    specialRequests,
+  ]);
+
+  // Guaranteed final save if user closes tab, switches apps, or locks phone
+  useEffect(() => {
+    const flushDraftWithBeacon = () => {
+      const payload = latestDraftRef.current;
+      if (!payload || typeof navigator === "undefined" || !navigator.sendBeacon) {
+        return;
+      }
+      const blob = new Blob([JSON.stringify(payload)], {
+        type: "application/json",
+      });
+      navigator.sendBeacon("/api/bookings/draft", blob);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        flushDraftWithBeacon();
+      }
+    };
+
+    window.addEventListener("pagehide", flushDraftWithBeacon);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("pagehide", flushDraftWithBeacon);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
+  const handleSubmitBooking = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
     if (!passengerName.trim() || passengerName.trim().length < 2) {
@@ -265,9 +381,54 @@ function CabBookingContent() {
     }
 
     setFormErrors({});
-    const randomSuffix = Math.floor(10000 + Math.random() * 90000);
-    setBookingReference(`CJ-${randomSuffix}`);
-    goToStep(4);
+    setIsSubmittingBooking(true);
+
+    const pickupFull = pickupAddress.trim()
+      ? `${pickupCity}, ${pickupAddress.trim()}`
+      : pickupCity;
+
+    try {
+      const res = await fetch("/api/bookings/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          draft_id: draftId || crypto.randomUUID(),
+          customer_name: passengerName.trim(),
+          phone: passengerPhone.trim(),
+          email: passengerEmail.trim(),
+          pickup_location: pickupFull,
+          drop_location: dropLocation,
+          travel_date: pickupDate,
+          travel_time: pickupTime,
+          trip_type: serviceType,
+          vehicle_category: selectedVehicle.category,
+          passengers: passengerCount,
+          flight_number: flightNumber.trim(),
+          notes: specialRequests.trim(),
+          estimated_fare: calculateEstimatedFare().total,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Could not submit booking. Please try again.");
+      }
+
+      const refCode = data.booking?.reference_code || `CJ-${Math.floor(10000 + Math.random() * 90000)}`;
+      latestDraftRef.current = null;
+      setBookingReference(refCode);
+      try {
+        localStorage.removeItem("cabjatra_booking_draft_id");
+      } catch {
+        // ignore
+      }
+      goToStep(4);
+    } catch (err: any) {
+      setFormErrors({
+        submit: err?.message || "Could not save booking. Please try again.",
+      });
+    } finally {
+      setIsSubmittingBooking(false);
+    }
   };
 
   const handleCopyRef = () => {
@@ -791,7 +952,6 @@ function CabBookingContent() {
             <div className="space-y-2">
               {displayedVehicles.map((v) => {
                 const isSelected = selectedVehicleId === v.id;
-                const est = calculateEstimatedFare(v.category).total;
                 return (
                   <button
                     key={v.id}
@@ -807,12 +967,7 @@ function CabBookingContent() {
                       <Image src={v.image} alt={v.name} fill className="object-contain p-1" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#0F172A] truncate">{v.name}</span>
-                        <span className="text-sm sm:text-base font-black text-[#000B3B] font-mono shrink-0">
-                          ₹{est.toLocaleString("en-IN")}
-                        </span>
-                      </div>
+                      <span className="text-sm font-bold text-[#0F172A] block truncate">{v.name}</span>
                       <p className="text-[11px] text-[#64748B] truncate">{v.models}</p>
                       <div className="flex items-center gap-3 mt-1 text-[10.5px] font-semibold text-[#475569]">
                         <span className="flex items-center gap-1">
@@ -843,7 +998,7 @@ function CabBookingContent() {
                 onClick={() => goToStep(3)}
                 className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
               >
-                <span>Continue • ₹{fares.total.toLocaleString("en-IN")}</span>
+                <span>Continue</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -880,11 +1035,11 @@ function CabBookingContent() {
                 </span>
               </div>
               <div className="shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/15 sm:pl-4 sm:text-right">
-                <span className="text-xl font-black text-[#FEC401] font-mono block leading-tight">
-                  ₹{fares.total.toLocaleString("en-IN")}
+                <span className="text-xs font-bold text-[#FEC401] block">
+                  Fare shared on WhatsApp
                 </span>
                 <span className="text-[10.5px] text-[#4ADE80] font-semibold block mt-0.5">
-                  Advance: ₹{fares.advance.toLocaleString("en-IN")} (after confirm)
+                  No payment now
                 </span>
               </div>
             </div>
@@ -1093,18 +1248,15 @@ function CabBookingContent() {
                       <span className="text-xs font-semibold text-[#0F172A] block">{selectedVehicle.name}</span>
                     </div>
                   </div>
-                  <div className="pl-3 space-y-1.5">
-                    <div>
-                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Estimated Tariff</span>
-                      <strong className="text-sm font-black text-[#0F172A] block">
-                        ₹{fares.total.toLocaleString("en-IN")}
+                  <div className="pl-3 space-y-1.5 flex flex-col justify-center">
+                    <div className="bg-[#F1F5F9] p-2.5 rounded-lg border border-[#C1DAD7]">
+                      <span className="text-[9px] font-bold text-[#02146B] block uppercase">Tariff &amp; Confirmation</span>
+                      <strong className="text-xs font-extrabold text-[#02146B] block mt-0.5">
+                        Shared on WhatsApp
                       </strong>
-                    </div>
-                    <div className="bg-[#F1F5F9] p-1.5 rounded-lg border border-[#C1DAD7]">
-                      <span className="text-[9px] font-bold text-[#02146B] block uppercase">Advance Deposit</span>
-                      <strong className="text-xs font-extrabold text-[#02146B]">
-                        ₹{fares.advance.toLocaleString("en-IN")}
-                      </strong>
+                      <span className="text-[10px] text-[#64748B] block mt-0.5">
+                        Advance only after driver confirmation
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -1214,16 +1366,12 @@ function CabBookingContent() {
                     </div>
                     <div className="border border-[#CBD5E1] rounded-xl p-2.5 bg-white space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-[#64748B]">Total Fixed Tariff:</span>
-                        <strong className="text-[#000B3B] font-mono">₹{fares.total.toLocaleString("en-IN")}</strong>
+                        <span className="text-[#64748B]">Tariff Quote:</span>
+                        <strong className="text-[#000B3B]">Confirmed on WhatsApp</strong>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#15803D]">Advance Deposit:</span>
-                        <strong className="text-[#15803D] font-mono">₹{fares.advance.toLocaleString("en-IN")}</strong>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-[#B45309]">90% Balance at Drop:</span>
-                        <strong className="text-[#B45309] font-mono">₹{fares.balance.toLocaleString("en-IN")}</strong>
+                        <strong className="text-[#15803D]">After driver allocation</strong>
                       </div>
                     </div>
                   </div>

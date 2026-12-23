@@ -1,0 +1,394 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
+import { isSuperAdmin, maskEmail, maskPhone } from "@/lib/adminRole";
+
+const ALLOWED_STATUSES = [
+  "INCOMPLETE_BOOKING",
+  "BOOKING_RECEIVED",
+  "PARTNER_ASSIGNED",
+  "CAB_ALLOCATED",
+  "DETAILS_PARTIALLY_SHARED",
+  "BOOKING_CONFIRMED",
+  "TRIP_COMPLETED",
+  "CANCELLED",
+] as const;
+
+export async function GET(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Supabase credentials are not configured in .env.local." },
+      { status: 503 }
+    );
+  }
+
+  const allowRaw = isSuperAdmin(req.headers.get("x-admin-role"));
+
+  try {
+    const { id } = await context.params;
+    const supabase = getSupabaseAdmin();
+
+    const [bookingRes, assignmentRes, eventsRes, partnersRes, fleetRes] =
+      await Promise.all([
+        supabase.from("bookings").select("*").eq("id", id).single(),
+        supabase
+          .from("booking_assignments")
+          .select(
+            "id, booking_id, partner_id, vehicle_id, driver_id, is_current, assigned_at, partners(id, partner_code, name, contact_person, phone, city), vehicles(id, vehicle_code, registration_number, model, category, seating_capacity, per_km_rate), drivers(id, driver_code, full_name, phone, license_number)"
+          )
+          .eq("booking_id", id)
+          .eq("is_current", true)
+          .maybeSingle(),
+        supabase
+          .from("booking_events")
+          .select("*")
+          .eq("booking_id", id)
+          .order("created_at", { ascending: true }),
+        supabase
+          .from("partners")
+          .select("id, partner_code, name, contact_person, phone, city, is_active")
+          .order("partner_code", { ascending: true }),
+        supabase.from("fleet_overview").select("*"),
+      ]);
+
+    if (bookingRes.error || !bookingRes.data) {
+      return NextResponse.json({ error: "Booking not found." }, { status: 404 });
+    }
+
+    const rawAssignment = assignmentRes.data ?? null;
+    const safeAssignment =
+      rawAssignment && !allowRaw
+        ? {
+            ...rawAssignment,
+            partners: rawAssignment.partners
+              ? {
+                  ...rawAssignment.partners,
+                  phone: maskPhone((rawAssignment.partners as any).phone),
+                }
+              : null,
+            drivers: rawAssignment.drivers
+              ? {
+                  ...rawAssignment.drivers,
+                  phone: maskPhone((rawAssignment.drivers as any).phone),
+                }
+              : null,
+          }
+        : rawAssignment;
+
+    const safePartners = (partnersRes.data ?? []).map((p: any) =>
+      allowRaw ? p : { ...p, phone: maskPhone(p.phone) }
+    );
+
+    const safeFleet = (fleetRes.data ?? []).map((f: any) =>
+      allowRaw
+        ? f
+        : {
+            ...f,
+            driver_phone: maskPhone(f.driver_phone),
+            partner_phone: maskPhone(f.partner_phone),
+          }
+    );
+
+    return NextResponse.json({
+      booking: {
+        ...bookingRes.data,
+        phone: allowRaw ? bookingRes.data.phone : maskPhone(bookingRes.data.phone),
+        email: allowRaw ? bookingRes.data.email : maskEmail(bookingRes.data.email),
+        assignment: safeAssignment,
+        events: eventsRes.data ?? [],
+      },
+      partners: safePartners,
+      fleet: safeFleet,
+    });
+  } catch (err: any) {
+    return NextResponse.json(
+      { error: err?.message ?? "Failed to load booking details." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: "Supabase credentials are not configured in .env.local." },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const { id } = await context.params;
+    const body = await req.json();
+    const supabase = getSupabaseAdmin();
+
+    const { data: current, error: fetchError } = await supabase
+      .from("bookings")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (fetchError || !current) {
+      return NextResponse.json({ error: "Booking not found." }, { status: 404 });
+    }
+
+    const updates: Record<string, any> = {
+      last_activity_at: new Date().toISOString(),
+    };
+    let actionLabel = "Booking updated";
+
+    const actorRoleHeader = req.headers.get("x-admin-role");
+    const actorRole = isSuperAdmin(actorRoleHeader)
+      ? "super_admin"
+      : "customer_service";
+
+    const editableStringFields = [
+      "customer_name",
+      "phone",
+      "email",
+      "pickup_location",
+      "drop_location",
+      "travel_date",
+      "travel_time",
+      "trip_type",
+      "vehicle_category",
+      "flight_number",
+    ] as const;
+
+    let editedDetails = false;
+    for (const field of editableStringFields) {
+      if (field in body) {
+        const val = body[field];
+        const strVal =
+          val === null || val === undefined ? "" : String(val).trim();
+        // Never overwrite real phone/email with a masked string containing '*'
+        if ((field === "phone" || field === "email") && strVal.includes("*")) {
+          continue;
+        }
+        // For Customer Service, leaving phone/email empty keeps the existing DB value
+        if (
+          (field === "phone" || field === "email") &&
+          actorRole === "customer_service" &&
+          strVal === "" &&
+          current[field]
+        ) {
+          continue;
+        }
+        updates[field] = strVal === "" ? null : strVal;
+        editedDetails = true;
+      }
+    }
+
+    if ("passengers" in body) {
+      const p = Number(body.passengers);
+      updates.passengers = !Number.isNaN(p) && p > 0 ? p : null;
+      editedDetails = true;
+    }
+
+    if (editedDetails) {
+      actionLabel = body.edit_summary
+        ? String(body.edit_summary)
+        : "Booking details updated";
+    }
+
+    // Optional notes update
+    if (typeof body.notes === "string") {
+      updates.notes = body.notes.trim() || null;
+      if (!editedDetails) actionLabel = "Customer / booking note updated";
+    }
+
+    // Optional append-only Support Team Note (preserves customer note in bookings.notes)
+    if (typeof body.support_note === "string" && body.support_note.trim()) {
+      actionLabel = `Support Note: ${body.support_note.trim()}`;
+    }
+
+    // Optional estimated/final fare update
+    if (body.estimated_fare !== undefined && body.estimated_fare !== "") {
+      const cleaned = Number(String(body.estimated_fare).replace(/[^\d.]/g, ""));
+      if (!Number.isNaN(cleaned) && cleaned > 0) {
+        updates.estimated_fare = cleaned;
+      }
+    }
+
+    // Handle direct status change
+    if (body.booking_status) {
+      if (!ALLOWED_STATUSES.includes(body.booking_status)) {
+        return NextResponse.json(
+          { error: `Invalid booking status: ${body.booking_status}` },
+          { status: 400 }
+        );
+      }
+      updates.booking_status = body.booking_status;
+      actionLabel = `Status changed to ${body.booking_status}`;
+
+      if (body.booking_status === "BOOKING_RECEIVED" && !current.is_submitted) {
+        updates.is_submitted = true;
+        updates.form_status = "SUBMITTED";
+        updates.follow_up_status = "CONVERTED";
+        updates.submitted_at = new Date().toISOString();
+        if (!current.reference_code) {
+          const { count } = await supabase
+            .from("bookings")
+            .select("id", { count: "exact", head: true })
+            .not("reference_code", "is", null);
+          updates.reference_code = `CJ-${1001 + (count ?? 0)}`;
+        }
+        actionLabel = "Incomplete booking converted to BOOKING_RECEIVED";
+      }
+
+      if (body.booking_status === "TRIP_COMPLETED") {
+        actionLabel = body.completion_note
+          ? `Trip marked completed — ${String(body.completion_note).trim()}`
+          : "Trip marked completed";
+      }
+    }
+
+    // Handle Partner Assignment (Step 03) & Cab Allocation (Step 04)
+    if (body.partner_id) {
+      await supabase
+        .from("booking_assignments")
+        .update({ is_current: false })
+        .eq("booking_id", id)
+        .eq("is_current", true);
+
+      const assignmentPayload: Record<string, any> = {
+        booking_id: id,
+        partner_id: body.partner_id,
+        is_current: true,
+        assigned_by: "Admin",
+      };
+
+      updates.partner_status = "ASSIGNED";
+      if (!body.booking_status) {
+        updates.booking_status = "PARTNER_ASSIGNED";
+      }
+
+      if (body.vehicle_code) {
+        const { data: veh } = await supabase
+          .from("vehicles")
+          .select("id, partner_id, default_driver_id, registration_number")
+          .eq("vehicle_code", body.vehicle_code)
+          .single();
+
+        if (veh) {
+          assignmentPayload.partner_id = veh.partner_id;
+          assignmentPayload.vehicle_id = veh.id;
+          assignmentPayload.driver_id = veh.default_driver_id;
+          updates.partner_status = "ACCEPTED";
+          updates.cab_status = "ALLOCATED";
+          updates.booking_status = "CAB_ALLOCATED";
+          actionLabel = `Cab ${veh.registration_number} (${body.vehicle_code}) allocated`;
+        }
+      } else {
+        actionLabel = "Partner assigned to booking";
+      }
+
+      const { error: assignErr } = await supabase
+        .from("booking_assignments")
+        .insert(assignmentPayload);
+
+      if (assignErr) throw assignErr;
+    }
+
+    // Handle manual confirmation of Cab & Driver (RC, Driver Name, Driver Phone) + AiSensy Ready flag
+    const confirmAiSensyReady = Boolean(body.confirm_aisensy_ready);
+    if (confirmAiSensyReady) {
+      const rcNum = String(body.rc_number ?? "").trim();
+      const drvName = String(body.driver_name ?? "").trim();
+      const drvPhone = String(body.driver_phone ?? "").trim();
+      const vehType = String(body.vehicle_category ?? updates.vehicle_category ?? current.vehicle_category ?? "").trim();
+
+      if (vehType) {
+        updates.vehicle_category = vehType;
+      }
+      if (!body.booking_status && current.booking_status !== "TRIP_COMPLETED") {
+        updates.cab_status = "ALLOCATED";
+        updates.booking_status = "CAB_ALLOCATED";
+      }
+
+      // If a current assignment exists and manual RC/driver fields were updated, sync them where possible
+      if (body.vehicle_code || body.partner_id) {
+        // already handled above in booking_assignments block
+      } else if (rcNum || drvName || (drvPhone && !drvPhone.includes("*"))) {
+        const { data: currAssign } = await supabase
+          .from("booking_assignments")
+          .select("id, vehicle_id, driver_id")
+          .eq("booking_id", id)
+          .eq("is_current", true)
+          .maybeSingle();
+
+        if (currAssign?.vehicle_id && rcNum) {
+          await supabase
+            .from("vehicles")
+            .update({ registration_number: rcNum })
+            .eq("id", currAssign.vehicle_id);
+        }
+        if (currAssign?.driver_id && (drvName || (drvPhone && !drvPhone.includes("*")))) {
+          const drvUpdates: Record<string, string> = {};
+          if (drvName) drvUpdates.full_name = drvName;
+          if (drvPhone && !drvPhone.includes("*")) drvUpdates.phone = drvPhone;
+          if (Object.keys(drvUpdates).length > 0) {
+            await supabase
+              .from("drivers")
+              .update(drvUpdates)
+              .eq("id", currAssign.driver_id);
+          }
+        }
+      }
+
+      const safeDrvPhone = drvPhone ? maskPhone(drvPhone) : "On file";
+      actionLabel = `Verified & ready to sync with AiSensy (${vehType || "Cab"}${rcNum ? ` · ${rcNum}` : ""}${drvName ? ` · Driver: ${drvName}` : ""}${drvPhone ? ` · ${safeDrvPhone}` : ""})`;
+    }
+
+    const { data: updated, error: updateErr } = await supabase
+      .from("bookings")
+      .update(updates)
+      .eq("id", id)
+      .select("*")
+      .single();
+
+    if (updateErr) {
+      if (String(updateErr.message).includes("bookings_booking_status_check")) {
+        return NextResponse.json(
+          {
+            error:
+              "Run the 7-step booking_status constraint SQL in Supabase SQL Editor to enable P. Data Shared, Booking Confirmed, and Completed.",
+          },
+          { status: 400 }
+        );
+      }
+      throw updateErr;
+    }
+
+    const { error: eventErr } = await supabase.from("booking_events").insert({
+      booking_id: id,
+      previous_status: current.booking_status,
+      new_status: updated.booking_status,
+      action: actionLabel,
+      actor_role: "admin",
+      metadata: { role: actorRole },
+    });
+
+    if (eventErr) {
+      throw eventErr;
+    }
+
+    return NextResponse.json({
+      booking: {
+        ...updated,
+        phone: actorRole === "super_admin" ? updated.phone : maskPhone(updated.phone),
+        email: actorRole === "super_admin" ? updated.email : maskEmail(updated.email),
+      },
+      aisensy_ready: confirmAiSensyReady,
+    });
+  } catch (err: any) {
+    return NextResponse.json(
+      { error: err?.message ?? "Failed to update booking." },
+      { status: 500 }
+    );
+  }
+}
