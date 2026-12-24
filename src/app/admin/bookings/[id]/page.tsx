@@ -148,7 +148,7 @@ const NEXT_STEP_GUIDE: Record<StepStatus, string> = {
     "Confirm the 10% advance and verify all details (Ready for AiSensy) to lock the booking.",
   BOOKING_CONFIRMED:
     "Monitor the trip on schedule and collect the 90% balance upon drop-off to complete.",
-  TRIP_COMPLETED: "All 7 workflow steps are complete. Booking is finished.",
+  TRIP_COMPLETED: "All workflow steps are complete. Booking is finished.",
   CANCELLED: "Booking is cancelled. Click any step above to reactivate if needed.",
 };
 
@@ -537,6 +537,15 @@ export default function BookingDetailPage() {
     [booking]
   );
 
+  const advancePaidEvent = useMemo(
+    () =>
+      booking?.events
+        .slice()
+        .reverse()
+        .find((e) => e.new_status === "BOOKING_CONFIRMED") ?? null,
+    [booking]
+  );
+
   const allocatedEvent = useMemo(
     () =>
       booking?.events
@@ -901,18 +910,18 @@ export default function BookingDetailPage() {
             {/* Dedicated Trip Duration & Live Counter Section */}
             <div className="bg-white rounded-2xl border border-slate-200/85 p-4 sm:p-5 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                {/* Segmented Precision Counter Panel (Form Received -> Cab Allocated) */}
+                {/* Segmented Precision Counter Panel (Booking Received -> 10% Advance Paid) */}
                 {(() => {
                   const isDraftOnly = booking.booking_status === "INCOMPLETE_BOOKING";
-                  const isAllocatedOrBeyond = currentIdx >= 2; // CAB_ALLOCATED or later
+                  const isAdvancePaidOrBeyond = currentIdx >= 4; // 10% Advance Paid or Completed
                   const timerStartIso = isDraftOnly
                     ? null
                     : receivedEvent?.created_at ??
                       booking.submitted_at ??
                       booking.created_at;
-                  const timerEndIso = isAllocatedOrBeyond
-                    ? allocatedEvent?.created_at ??
-                      booking.assignment?.assigned_at ??
+                  const timerEndIso = isAdvancePaidOrBeyond
+                    ? advancePaidEvent?.created_at ??
+                      completedEvent?.created_at ??
                       booking.last_activity_at
                     : null;
 
@@ -931,23 +940,23 @@ export default function BookingDetailPage() {
                     <div className="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-1">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                          {isAllocatedOrBeyond ? (
+                          {isAdvancePaidOrBeyond ? (
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           ) : !isCancelled && !isDraftOnly ? (
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                           ) : (
                             <Clock className="w-3.5 h-3.5 text-slate-400" />
                           )}
-                          Allocation Timer
+                          Booking Timer
                         </span>
                         <p className="text-[11px] text-slate-500">
                           {isCancelled
                             ? "Timer stopped"
                             : isDraftOnly
-                            ? "Starts once form is received"
-                            : isAllocatedOrBeyond
-                            ? "Received → Cab Allocated"
-                            : "Live · awaiting cab allocation"}
+                            ? "Starts once booking is received"
+                            : isAdvancePaidOrBeyond
+                            ? "Received → 10% Advance Paid"
+                            : "Live · awaiting 10% advance"}
                         </p>
                       </div>
 
