@@ -380,6 +380,7 @@ export default function BookingDetailPage() {
   const [customerVerifyStep, setCustomerVerifyStep] = useState(false);
   const [revealPhone, setRevealPhone] = useState(false);
   const [revealEmail, setRevealEmail] = useState(false);
+  const [revealDriverPhone, setRevealDriverPhone] = useState(false);
   const [isFinalVerifyOpen, setIsFinalVerifyOpen] = useState(false);
 
   // Form states
@@ -1872,24 +1873,43 @@ export default function BookingDetailPage() {
                           <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                             Driver Phone
                           </label>
-                          <input
-                            type={isSuperAdmin(adminRole) ? "tel" : "password"}
-                            value={confirmDriverPhone}
-                            onChange={(e) => setConfirmDriverPhone(e.target.value)}
-                            placeholder={
-                              !isSuperAdmin(adminRole) && booking.assignment?.drivers?.phone
-                                ? formatPhoneForRole(booking.assignment.drivers.phone, adminRole)
-                                : "Driver phone number"
-                            }
-                            autoComplete="new-password"
-                            name="cj_driver_phone_field"
-                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
-                          />
-                          {!isSuperAdmin(adminRole) && confirmDriverPhone && (
-                            <p className="text-[10.5px] text-slate-400 mt-1 tabular-nums">
-                              Masked: {formatPhoneForRole(confirmDriverPhone, adminRole)}
-                            </p>
-                          )}
+                          <div className="relative">
+                            <input
+                              type={isSuperAdmin(adminRole) || revealDriverPhone ? "tel" : "password"}
+                              value={confirmDriverPhone}
+                              onChange={(e) => setConfirmDriverPhone(e.target.value)}
+                              placeholder={
+                                !isSuperAdmin(adminRole) && !revealDriverPhone && booking.assignment?.drivers?.phone
+                                  ? formatPhoneForRole(booking.assignment.drivers.phone, adminRole)
+                                  : "Driver phone number"
+                              }
+                              autoComplete="new-password"
+                              name="cj_driver_phone_field"
+                              className={`w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] ${
+                                !isSuperAdmin(adminRole) ? "pr-9" : ""
+                              }`}
+                            />
+                            {!isSuperAdmin(adminRole) && (
+                              <button
+                                type="button"
+                                onClick={() => setRevealDriverPhone((prev) => !prev)}
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-[#000B3B] cursor-pointer transition-colors"
+                                aria-label={revealDriverPhone ? "Hide driver phone" : "Show driver phone"}
+                                title={revealDriverPhone ? "Hide" : "Show"}
+                              >
+                                {revealDriverPhone ? (
+                                  <EyeOff className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Eye className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            )}
+                          </div>
+                          <p className="text-[10.5px] text-slate-400 mt-1 tabular-nums min-h-[15px]">
+                            {!isSuperAdmin(adminRole) && !revealDriverPhone && confirmDriverPhone
+                              ? `Masked: ${formatPhoneForRole(confirmDriverPhone, adminRole)}`
+                              : ""}
+                          </p>
                         </div>
                       </div>
 
