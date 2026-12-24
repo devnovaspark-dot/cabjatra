@@ -14,6 +14,8 @@ import {
   Calendar,
   Car,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Copy,
   FileWarning,
@@ -236,6 +238,11 @@ export function AdminDashboard() {
   const [periodFilter, setPeriodFilter] = useState<"all" | "today" | "week" | "month" | "upcoming" | "custom">("all");
   const [customStartDate, setCustomStartDate] = useState("");
   const [customEndDate, setCustomEndDate] = useState("");
+  const [pickingEndDate, setPickingEndDate] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
   const [isCustomOpen, setIsCustomOpen] = useState(false);
   const customPopoverRef = useRef<HTMLDivElement | null>(null);
   const [tripTypeFilter, setTripTypeFilter] = useState("all");
@@ -989,161 +996,157 @@ export function AdminDashboard() {
                     })}
                   </div>
 
-                  {/* Floating Custom Date Range Popover (ZERO layout shift) */}
+                  {/* Floating Calendar-Only Popover (ZERO layout shift) */}
                   <AnimatePresence>
-                    {isCustomOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: 0.14, ease: "easeOut" }}
-                        className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 z-40 w-[300px] sm:w-[340px] bg-white rounded-2xl border border-slate-200/90 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.2)] overflow-hidden"
-                      >
-                        <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
-                          <div className="flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-lg bg-[#000B3B]/8 text-[#000B3B] flex items-center justify-center">
-                              <Calendar className="w-3.5 h-3.5" />
-                            </span>
-                            <span className="text-xs font-bold text-slate-900">Custom Date Range</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => setIsCustomOpen(false)}
-                            className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 cursor-pointer"
-                            aria-label="Close date picker"
+                    {isCustomOpen &&
+                      (() => {
+                        const year = calendarMonth.getFullYear();
+                        const month = calendarMonth.getMonth();
+                        const monthLabel = calendarMonth.toLocaleDateString("en-IN", {
+                          month: "long",
+                          year: "numeric",
+                        });
+                        // Monday-first grid
+                        const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
+                        const daysInMonth = new Date(year, month + 1, 0).getDate();
+                        const todayIso = new Date().toISOString().split("T")[0];
+
+                        const cells: (number | null)[] = [
+                          ...Array.from({ length: firstDow }, () => null),
+                          ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+                        ];
+
+                        const toIso = (day: number) =>
+                          `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+                        const handleDayClick = (iso: string) => {
+                          setPeriodFilter("custom");
+                          if (!pickingEndDate || !customStartDate) {
+                            setCustomStartDate(iso);
+                            setCustomEndDate(iso);
+                            setPickingEndDate(true);
+                          } else {
+                            if (iso < customStartDate) {
+                              setCustomEndDate(customStartDate);
+                              setCustomStartDate(iso);
+                            } else {
+                              setCustomEndDate(iso);
+                            }
+                            setPickingEndDate(false);
+                          }
+                        };
+
+                        return (
+                          <motion.div
+                            initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                            transition={{ duration: 0.14, ease: "easeOut" }}
+                            className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 z-40 w-[296px] bg-white rounded-2xl border border-slate-200/90 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.2)] overflow-hidden select-none"
                           >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
-                        <div className="p-4 space-y-3.5">
-                          {/* Quick 1-click presets */}
-                          <div>
-                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                              Quick Select
-                            </span>
-                            <div className="grid grid-cols-2 gap-1.5">
-                              {[
-                                {
-                                  label: "Yesterday",
-                                  apply: () => {
-                                    const d = new Date();
-                                    d.setDate(d.getDate() - 1);
-                                    const s = d.toISOString().split("T")[0];
-                                    setCustomStartDate(s);
-                                    setCustomEndDate(s);
-                                  },
-                                },
-                                {
-                                  label: "Last 7 Days",
-                                  apply: () => {
-                                    const end = new Date();
-                                    const start = new Date();
-                                    start.setDate(end.getDate() - 6);
-                                    setCustomStartDate(start.toISOString().split("T")[0]);
-                                    setCustomEndDate(end.toISOString().split("T")[0]);
-                                  },
-                                },
-                                {
-                                  label: "Last 30 Days",
-                                  apply: () => {
-                                    const end = new Date();
-                                    const start = new Date();
-                                    start.setDate(end.getDate() - 29);
-                                    setCustomStartDate(start.toISOString().split("T")[0]);
-                                    setCustomEndDate(end.toISOString().split("T")[0]);
-                                  },
-                                },
-                                {
-                                  label: "Next 7 Days",
-                                  apply: () => {
-                                    const start = new Date();
-                                    const end = new Date();
-                                    end.setDate(start.getDate() + 6);
-                                    setCustomStartDate(start.toISOString().split("T")[0]);
-                                    setCustomEndDate(end.toISOString().split("T")[0]);
-                                  },
-                                },
-                              ].map((preset) => (
-                                <button
-                                  key={preset.label}
-                                  type="button"
-                                  onClick={() => {
-                                    setPeriodFilter("custom");
-                                    preset.apply();
-                                  }}
-                                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-[#000B3B] hover:border-[#000B3B] hover:text-white text-[11.5px] font-semibold text-slate-700 transition-colors cursor-pointer text-left"
-                                >
-                                  {preset.label}
-                                </button>
-                              ))}
+                            {/* Month Header */}
+                            <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCalendarMonth(new Date(year, month - 1, 1))
+                                }
+                                className="w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                                aria-label="Previous month"
+                              >
+                                <ChevronLeft className="w-4 h-4" />
+                              </button>
+                              <span className="text-xs font-bold text-slate-900">
+                                {monthLabel}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCalendarMonth(new Date(year, month + 1, 1))
+                                }
+                                className="w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                                aria-label="Next month"
+                              >
+                                <ChevronRight className="w-4 h-4" />
+                              </button>
                             </div>
-                          </div>
 
-                          {/* From / To Inputs */}
-                          <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                            <div>
-                              <label className="block text-[10.5px] font-semibold text-slate-500 mb-1">
-                                From Date
-                              </label>
-                              <input
-                                type="date"
-                                value={customStartDate}
-                                max={customEndDate || undefined}
-                                onChange={(e) => {
-                                  setPeriodFilter("custom");
-                                  setCustomStartDate(e.target.value);
+                            {/* Calendar Grid */}
+                            <div className="p-3.5">
+                              <div className="grid grid-cols-7 mb-1.5 text-center">
+                                {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
+                                  <span
+                                    key={d}
+                                    className="text-[10.5px] font-bold text-slate-400 py-1"
+                                  >
+                                    {d}
+                                  </span>
+                                ))}
+                              </div>
+
+                              <div className="grid grid-cols-7 gap-y-1 text-center">
+                                {cells.map((day, idx) => {
+                                  if (day === null) {
+                                    return <div key={`empty-${idx}`} className="h-8" />;
+                                  }
+                                  const iso = toIso(day);
+                                  const isStart = customStartDate === iso;
+                                  const isEnd = customEndDate === iso;
+                                  const isSelectedEdge = isStart || isEnd;
+                                  const isInRange =
+                                    Boolean(customStartDate && customEndDate) &&
+                                    iso > customStartDate &&
+                                    iso < customEndDate;
+                                  const isToday = iso === todayIso;
+
+                                  return (
+                                    <button
+                                      key={iso}
+                                      type="button"
+                                      onClick={() => handleDayClick(iso)}
+                                      className={`h-8 w-full text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center ${
+                                        isSelectedEdge
+                                          ? "bg-[#000B3B] text-white font-bold rounded-lg shadow-2xs"
+                                          : isInRange
+                                          ? "bg-[#000B3B]/8 text-[#000B3B] font-semibold"
+                                          : isToday
+                                          ? "text-[#000B3B] font-bold ring-1 ring-[#000B3B]/30 rounded-lg hover:bg-slate-100"
+                                          : "text-slate-700 font-medium rounded-lg hover:bg-slate-100"
+                                      }`}
+                                    >
+                                      {day}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            {/* Compact Footer */}
+                            <div className="px-3.5 py-2.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCustomStartDate("");
+                                  setCustomEndDate("");
+                                  setPickingEndDate(false);
+                                  setPeriodFilter("all");
+                                  setIsCustomOpen(false);
                                 }}
-                                className="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#000B3B]"
-                              />
+                                className="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition-colors"
+                              >
+                                Clear
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setIsCustomOpen(false)}
+                                className="px-3.5 py-1 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-[11.5px] font-semibold cursor-pointer transition-colors"
+                              >
+                                Apply
+                              </button>
                             </div>
-                            <div>
-                              <label className="block text-[10.5px] font-semibold text-slate-500 mb-1">
-                                To Date
-                              </label>
-                              <input
-                                type="date"
-                                value={customEndDate}
-                                min={customStartDate || undefined}
-                                onChange={(e) => {
-                                  setPeriodFilter("custom");
-                                  setCustomEndDate(e.target.value);
-                                }}
-                                className="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#000B3B]"
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Popover Footer */}
-                        <div className="px-4 py-3 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-slate-500 tabular-nums">
-                            <strong className="text-slate-900">{periodFilteredBookings.length}</strong> matched
-                          </span>
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCustomStartDate("");
-                                setCustomEndDate("");
-                                setPeriodFilter("all");
-                                setIsCustomOpen(false);
-                              }}
-                              className="px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition-colors"
-                            >
-                              Reset
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setIsCustomOpen(false)}
-                              className="px-3.5 py-1.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-[11.5px] font-semibold cursor-pointer transition-colors"
-                            >
-                              Done
-                            </button>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
+                          </motion.div>
+                        );
+                      })()}
                   </AnimatePresence>
                 </div>
 
