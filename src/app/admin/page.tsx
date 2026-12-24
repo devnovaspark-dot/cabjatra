@@ -11,18 +11,38 @@ export default function AdminPage() {
   const [authorized, setAuthorized] = useState<boolean | null>(null);
 
   useEffect(() => {
-    try {
-      const token = localStorage.getItem(ADMIN_AUTH_KEY);
-      if (!token) {
+    let active = true;
+    fetch("/api/admin/auth/session", { cache: "no-store" })
+      .then(async (res) => {
+        if (!active) return;
+        if (!res.ok) {
+          try {
+            localStorage.removeItem(ADMIN_AUTH_KEY);
+          } catch {
+            // ignore
+          }
+          router.replace("/admin/login");
+          setAuthorized(false);
+          return;
+        }
+        const data = await res.json();
+        if (data?.session) {
+          try {
+            localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify(data.session));
+          } catch {
+            // ignore
+          }
+        }
+        setAuthorized(true);
+      })
+      .catch(() => {
+        if (!active) return;
         router.replace("/admin/login");
         setAuthorized(false);
-      } else {
-        setAuthorized(true);
-      }
-    } catch {
-      router.replace("/admin/login");
-      setAuthorized(false);
-    }
+      });
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   if (!authorized) {

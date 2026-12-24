@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { isSuperAdmin, maskEmail, maskPhone } from "@/lib/adminRole";
+import { getAdminSessionFromRequest } from "@/lib/server/adminSession";
 
 export async function GET(req: NextRequest) {
-  const roleHeader = req.headers.get("x-admin-role");
-  const allowRaw = isSuperAdmin(roleHeader);
+  const session = getAdminSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+  const allowRaw = isSuperAdmin(session.role);
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
       {
@@ -123,6 +127,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const session = getAdminSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
       { error: "Supabase credentials are not configured in .env.local." },

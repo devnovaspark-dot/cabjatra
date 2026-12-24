@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { isSuperAdmin, maskEmail, maskPhone } from "@/lib/adminRole";
+import { getAdminSessionFromRequest } from "@/lib/server/adminSession";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -20,6 +21,11 @@ export async function GET(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = getAdminSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
       { error: "Supabase credentials are not configured in .env.local." },
@@ -27,7 +33,7 @@ export async function GET(
     );
   }
 
-  const allowRaw = isSuperAdmin(req.headers.get("x-admin-role"));
+  const allowRaw = isSuperAdmin(session.role);
 
   try {
     const { id } = await context.params;
@@ -127,8 +133,12 @@ export async function GET(
         ...bookingRes.data,
         phone: allowRaw ? bookingRes.data.phone : maskPhone(bookingRes.data.phone),
         email: allowRaw ? bookingRes.data.email : maskEmail(bookingRes.data.email),
-        raw_phone: bookingRes.data.phone ?? null,
-        raw_email: bookingRes.data.email ?? null,
+        ...(allowRaw
+          ? {
+              raw_phone: bookingRes.data.phone ?? null,
+              raw_email: bookingRes.data.email ?? null,
+            }
+          : {}),
         adults: resolvedAdults,
         children: resolvedChildren,
         luggage: resolvedLuggage,
@@ -151,6 +161,11 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = getAdminSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
       { error: "Supabase credentials are not configured in .env.local." },
@@ -181,8 +196,7 @@ export async function PATCH(
     };
     let actionLabel = "Booking updated";
 
-    const actorRoleHeader = req.headers.get("x-admin-role");
-    const actorRole = isSuperAdmin(actorRoleHeader)
+    const actorRole = isSuperAdmin(session.role)
       ? "super_admin"
       : "customer_service";
 

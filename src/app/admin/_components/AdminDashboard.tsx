@@ -294,12 +294,18 @@ export function AdminDashboard() {
   const fetchData = useCallback(async (roleOverride?: AdminRole) => {
     setLoading(true);
     try {
-      const roleToSend =
-        roleOverride ?? getStoredAdminSession()?.role ?? "customer_service";
       const res = await fetch("/api/admin/bookings", {
         cache: "no-store",
-        headers: { "x-admin-role": roleToSend },
       });
+      if (res.status === 401) {
+        try {
+          localStorage.removeItem(ADMIN_AUTH_KEY);
+        } catch {
+          // ignore
+        }
+        router.replace("/admin/login");
+        return;
+      }
       const data = await res.json();
       setConnected(Boolean(data.connected));
       setConnectionError(data.error ?? data.message ?? null);
@@ -312,7 +318,7 @@ export function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const session = getStoredAdminSession();
@@ -500,10 +506,13 @@ export function AdminDashboard() {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-role": adminRole,
         },
         body: JSON.stringify(payload),
       });
+      if (res.status === 401) {
+        router.replace("/admin/login");
+        return;
+      }
       if (!res.ok) {
         const err = await res.json();
         throw new Error(err.error || "Update failed");
@@ -560,7 +569,12 @@ export function AdminDashboard() {
     }
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    try {
+      await fetch("/api/admin/auth/logout", { method: "POST" });
+    } catch {
+      // ignore network errors
+    }
     try {
       localStorage.removeItem(ADMIN_AUTH_KEY);
     } catch {

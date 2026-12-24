@@ -29,42 +29,57 @@ export default function AdminLoginPage() {
   const [phase, setPhase] = useState<LoginPhase>("idle");
 
   useEffect(() => {
-    try {
-      const existing = localStorage.getItem(ADMIN_AUTH_KEY);
-      if (existing) {
-        router.replace("/admin");
-      }
-    } catch {
-      // ignore storage errors
-    }
+    let active = true;
+    fetch("/api/admin/auth/session", { cache: "no-store" })
+      .then((res) => {
+        if (active && res.ok) {
+          router.replace("/admin");
+        }
+      })
+      .catch(() => {
+        // stay on login page
+      });
+    return () => {
+      active = false;
+    };
   }, [router]);
 
-  const completeLogin = (loginEmail: string) => {
+  const completeLogin = async (loginEmail: string, loginPassword: string) => {
     if (phase !== "idle") return;
     setPhase("verifying");
     setError("");
 
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/admin/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: loginEmail,
+          password: loginPassword,
+          role,
+          remember,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || "Invalid credentials.");
+        setPhase("idle");
+        return;
+      }
+
       try {
-        localStorage.setItem(
-          ADMIN_AUTH_KEY,
-          JSON.stringify({
-            email: loginEmail,
-            name: getRoleLabel(role),
-            role,
-            roleLabel: getRoleLabel(role),
-            loggedInAt: new Date().toISOString(),
-            remember,
-          })
-        );
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify(data.session));
       } catch {
         // ignore storage errors
       }
       setPhase("success");
       setTimeout(() => {
         router.push("/admin");
-      }, 650);
-    }, 420);
+      }, 550);
+    } catch {
+      setError("Could not reach authentication server.");
+      setPhase("idle");
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,7 +92,7 @@ export default function AdminLoginPage() {
       setError("Password must be at least 6 characters.");
       return;
     }
-    completeLogin(email.trim());
+    void completeLogin(email.trim(), password);
   };
 
   return (

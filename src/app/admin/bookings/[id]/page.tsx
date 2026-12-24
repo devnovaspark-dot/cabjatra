@@ -468,8 +468,11 @@ export default function BookingDetailPage() {
       try {
         const res = await fetch(`/api/admin/bookings/${bookingId}`, {
           cache: "no-store",
-          headers: { "x-admin-role": activeRole },
         });
+        if (res.status === 401) {
+          router.replace("/admin/login");
+          return;
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to load booking.");
         setBooking(data.booking);
@@ -515,10 +518,13 @@ export default function BookingDetailPage() {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-role": adminRole,
         },
         body: JSON.stringify(payload),
       });
+      if (res.status === 401) {
+        router.replace("/admin/login");
+        return;
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Update failed.");
       await loadBooking(adminRole);
