@@ -1697,7 +1697,7 @@ export default function BookingDetailPage() {
                       <span className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 text-[#000B3B] flex items-center justify-center shadow-2xs">
                         <Building2 className="w-3.5 h-3.5" />
                       </span>
-                      Fare, Cab &amp; Driver
+                      Fare, Cab &amp; Driver Details
                     </h2>
                     {booking.assignment?.vehicles && !isEditingAllocation ? (
                       <button
