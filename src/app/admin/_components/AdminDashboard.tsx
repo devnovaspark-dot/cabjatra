@@ -190,11 +190,11 @@ const STEP_META: Record<
     badgeBorder: "border-teal-200",
     dotColor: "bg-teal-600",
     nextStatus: "BOOKING_CONFIRMED",
-    nextLabel: "Confirm Booking",
+    nextLabel: "10% Advance Paid",
   },
   BOOKING_CONFIRMED: {
-    label: "Booking Confirmed",
-    tag: "Confirmed",
+    label: "10% Advance Paid",
+    tag: "10% Advance Paid",
     badgeBg: "bg-indigo-50",
     badgeText: "text-indigo-800",
     badgeBorder: "border-indigo-200",
@@ -1254,7 +1254,7 @@ export function AdminDashboard() {
                   { key: "PARTNER_ASSIGNED" as StepStatus, label: "Partner", sub: "Step 03", count: counts.partner, icon: Building2, style: "bg-purple-50 text-purple-600 border-purple-100" },
                   { key: "CAB_ALLOCATED" as StepStatus, label: "Cab Allocated", sub: "Step 04", count: counts.allocated, icon: Car, style: "bg-orange-50 text-orange-600 border-orange-100" },
                   { key: "DETAILS_PARTIALLY_SHARED" as StepStatus, label: "P. Data Shared", sub: "Step 05", count: counts.partial, icon: Share2, style: "bg-teal-50 text-teal-600 border-teal-100" },
-                  { key: "BOOKING_CONFIRMED" as StepStatus, label: "Confirmed", sub: "Step 06", count: counts.confirmed, icon: ShieldCheck, style: "bg-indigo-50 text-indigo-600 border-indigo-100" },
+                  { key: "BOOKING_CONFIRMED" as StepStatus, label: "10% Advance Paid", sub: "Step 06", count: counts.confirmed, icon: ShieldCheck, style: "bg-indigo-50 text-indigo-600 border-indigo-100" },
                   { key: "TRIP_COMPLETED" as StepStatus, label: "Completed", sub: "Step 07", count: counts.completed, icon: Check, style: "bg-emerald-50 text-emerald-600 border-emerald-100" },
                 ].map((kpi) => {
                   const Icon = kpi.icon;
@@ -1313,7 +1313,7 @@ export function AdminDashboard() {
                         <option value="PARTNER_ASSIGNED">3. Partner Assigned</option>
                         <option value="CAB_ALLOCATED">4. Cab Allocated</option>
                         <option value="DETAILS_PARTIALLY_SHARED">5. P. Data Shared</option>
-                        <option value="BOOKING_CONFIRMED">6. Booking Confirmed</option>
+                        <option value="BOOKING_CONFIRMED">6. 10% Advance Paid</option>
                         <option value="TRIP_COMPLETED">7. Completed</option>
                       </select>
                     )}

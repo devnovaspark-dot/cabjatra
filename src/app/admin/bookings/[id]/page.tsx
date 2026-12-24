@@ -127,12 +127,11 @@ interface DetailedBooking {
 }
 
 const ORDERED_STEPS: { key: StepStatus; label: string }[] = [
-  { key: "INCOMPLETE_BOOKING", label: "Incomplete" },
   { key: "BOOKING_RECEIVED", label: "Received" },
   { key: "PARTNER_ASSIGNED", label: "Partner Assigned" },
   { key: "CAB_ALLOCATED", label: "Cab Allocated" },
   { key: "DETAILS_PARTIALLY_SHARED", label: "P. Data Shared" },
-  { key: "BOOKING_CONFIRMED", label: "Booking Confirmed" },
+  { key: "BOOKING_CONFIRMED", label: "10% Advance Paid" },
   { key: "TRIP_COMPLETED", label: "Completed" },
 ];
 
@@ -211,7 +210,7 @@ const STATUS_STYLE: Record<
     dot: "bg-teal-600",
   },
   BOOKING_CONFIRMED: {
-    label: "Booking Confirmed",
+    label: "10% Advance Paid",
     badge: "bg-indigo-50 text-indigo-800 border-indigo-200",
     topBar: "bg-indigo-600",
     headerTint: "from-indigo-50/90 via-indigo-50/35 to-white",
@@ -246,9 +245,16 @@ function prettyEventAction(text: string): string {
     .replaceAll("PARTNER_ASSIGNED", "Partner Assigned")
     .replaceAll("CAB_ALLOCATED", "Cab Allocated")
     .replaceAll("DETAILS_PARTIALLY_SHARED", "P. Data Shared")
-    .replaceAll("BOOKING_CONFIRMED", "Booking Confirmed")
+    .replaceAll("BOOKING_CONFIRMED", "10% Advance Paid")
     .replaceAll("TRIP_COMPLETED", "Trip Completed")
     .replaceAll("CANCELLED", "Cancelled");
+}
+
+function formatSourceLabel(source?: string | null): string {
+  const raw = String(source ?? "").trim().toLowerCase();
+  if (raw.includes("whatsapp") || raw.includes("aisensy")) return "WhatsApp Booking";
+  if (raw === "/admin" || raw === "admin") return "Admin Console";
+  return "Website Booking";
 }
 
 function getPickupStartIso(
@@ -525,6 +531,12 @@ export default function BookingDetailPage() {
     [booking]
   );
 
+  const receivedEvent = useMemo(
+    () =>
+      booking?.events.find((e) => e.new_status === "BOOKING_RECEIVED") ?? null,
+    [booking]
+  );
+
   const allocatedEvent = useMemo(
     () =>
       booking?.events
@@ -559,7 +571,9 @@ export default function BookingDetailPage() {
   const isCancelled = booking?.booking_status === "CANCELLED";
   const isCompleted = booking?.booking_status === "TRIP_COMPLETED";
   const nextStep =
-    currentIdx >= 0 && currentIdx < ORDERED_STEPS.length - 1
+    booking?.booking_status === "INCOMPLETE_BOOKING"
+      ? ORDERED_STEPS[0]
+      : currentIdx >= 0 && currentIdx < ORDERED_STEPS.length - 1
       ? ORDERED_STEPS[currentIdx + 1]
       : null;
 
@@ -706,7 +720,7 @@ export default function BookingDetailPage() {
                 isCancelled || currentIdx < 0
                   ? 0
                   : Math.round((currentIdx / (ORDERED_STEPS.length - 1)) * 100);
-              const STEP_ICONS = [FileClock, Inbox, Building2, Car, Share2, ShieldCheck, CheckCircle2];
+              const STEP_ICONS = [Inbox, Building2, Car, Share2, ShieldCheck, CheckCircle2];
 
               return (
                 <div
@@ -797,13 +811,15 @@ export default function BookingDetailPage() {
                           }
                           className="bg-transparent text-xs font-bold text-[#000B3B] cursor-pointer focus:outline-none pr-1"
                         >
-                          <option value="INCOMPLETE_BOOKING">1. Incomplete</option>
-                          <option value="BOOKING_RECEIVED">2. Received</option>
-                          <option value="PARTNER_ASSIGNED">3. Partner Assigned</option>
-                          <option value="CAB_ALLOCATED">4. Cab Allocated</option>
-                          <option value="DETAILS_PARTIALLY_SHARED">5. P. Data Shared</option>
-                          <option value="BOOKING_CONFIRMED">6. Booking Confirmed</option>
-                          <option value="TRIP_COMPLETED">7. Trip Completed</option>
+                          {booking.booking_status === "INCOMPLETE_BOOKING" && (
+                            <option value="INCOMPLETE_BOOKING">Incomplete (Draft)</option>
+                          )}
+                          <option value="BOOKING_RECEIVED">1. Received</option>
+                          <option value="PARTNER_ASSIGNED">2. Partner Assigned</option>
+                          <option value="CAB_ALLOCATED">3. Cab Allocated</option>
+                          <option value="DETAILS_PARTIALLY_SHARED">4. P. Data Shared</option>
+                          <option value="BOOKING_CONFIRMED">5. 10% Advance Paid</option>
+                          <option value="TRIP_COMPLETED">6. Trip Completed</option>
                         </select>
                       </div>
                     </div>
@@ -820,15 +836,15 @@ export default function BookingDetailPage() {
                       </div>
                     )}
                     <div className={`relative ${isCancelled ? "opacity-55" : ""}`}>
-                      {/* Recessed grooved track rail — stops dead-center at first & last icons */}
-                      <div className="hidden sm:block absolute top-[19px] left-[7.14%] right-[7.14%] h-2 rounded-full bg-slate-200/90 shadow-[inset_0_2px_4px_rgba(15,23,42,0.18),0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
+                      {/* Recessed grooved track rail — stops dead-center at first & last icons (6 columns -> 8.33%) */}
+                      <div className="hidden sm:block absolute top-[19px] left-[8.33%] right-[8.33%] h-2 rounded-full bg-slate-200/90 shadow-[inset_0_2px_4px_rgba(15,23,42,0.18),0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_1px_2px_rgba(15,23,42,0.2)] ${stTheme.topBar}`}
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
 
-                      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-7 gap-3 sm:gap-1">
+                      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-1">
                         {ORDERED_STEPS.map((st, idx) => {
                           const StepIcon = STEP_ICONS[idx] ?? CheckCircle2;
                           const isCurrent = !isCancelled && currentIdx === idx;
@@ -885,20 +901,24 @@ export default function BookingDetailPage() {
             {/* Dedicated Trip Duration & Live Counter Section */}
             <div className="bg-white rounded-2xl border border-slate-200/85 p-4 sm:p-5 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                {/* Segmented Precision Counter Panel (starts at scheduled pickup time) */}
+                {/* Segmented Precision Counter Panel (Form Received -> Cab Allocated) */}
                 {(() => {
-                  const pickupStartIso = getPickupStartIso(
-                    booking.travel_date,
-                    booking.travel_time
-                  );
-                  const pickupStartMs = pickupStartIso
-                    ? new Date(pickupStartIso).getTime()
+                  const isDraftOnly = booking.booking_status === "INCOMPLETE_BOOKING";
+                  const isAllocatedOrBeyond = currentIdx >= 2; // CAB_ALLOCATED or later
+                  const timerStartIso = isDraftOnly
+                    ? null
+                    : receivedEvent?.created_at ??
+                      booking.submitted_at ??
+                      booking.created_at;
+                  const timerEndIso = isAllocatedOrBeyond
+                    ? allocatedEvent?.created_at ??
+                      booking.assignment?.assigned_at ??
+                      booking.last_activity_at
                     : null;
-                  const hasPickupStarted =
-                    pickupStartMs !== null && nowMs >= pickupStartMs;
+
                   const parts = getLiveCounterParts(
-                    pickupStartIso,
-                    completedEvent?.created_at ?? null,
+                    timerStartIso,
+                    timerEndIso,
                     nowMs
                   );
                   const units = [
@@ -911,25 +931,23 @@ export default function BookingDetailPage() {
                     <div className="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-1">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                          {isCompleted ? (
+                          {isAllocatedOrBeyond ? (
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          ) : !isCancelled && hasPickupStarted ? (
+                          ) : !isCancelled && !isDraftOnly ? (
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                           ) : (
                             <Clock className="w-3.5 h-3.5 text-slate-400" />
                           )}
-                          Trip Timer
+                          Allocation Timer
                         </span>
                         <p className="text-[11px] text-slate-500">
-                          {isCompleted
-                            ? "Final elapsed duration"
-                            : isCancelled
+                          {isCancelled
                             ? "Timer stopped"
-                            : !pickupStartIso
-                            ? "Set pickup date & time"
-                            : hasPickupStarted
-                            ? "Live since pickup time"
-                            : `Starts ${formatScheduleTime(booking.travel_time)}`}
+                            : isDraftOnly
+                            ? "Starts once form is received"
+                            : isAllocatedOrBeyond
+                            ? "Received → Cab Allocated"
+                            : "Live · awaiting cab allocation"}
                         </p>
                       </div>
 
@@ -960,7 +978,7 @@ export default function BookingDetailPage() {
                     {
                       label: "Created",
                       value: formatDateTime(booking.created_at),
-                      sub: booking.source_page || "/book-cab",
+                      sub: formatSourceLabel(booking.source_page),
                       icon: Clock,
                       iconStyle: "bg-slate-100 text-slate-600",
                     },
