@@ -996,34 +996,31 @@ export function AdminDashboard() {
                     })}
                   </div>
 
-                  {/* Floating Calendar-Only Popover (ZERO layout shift) */}
+                  {/* Floating 2-Interval Dual Calendar Popover (ZERO layout shift) */}
                   <AnimatePresence>
                     {isCustomOpen &&
                       (() => {
-                        const year = calendarMonth.getFullYear();
-                        const month = calendarMonth.getMonth();
-                        const monthLabel = calendarMonth.toLocaleDateString("en-IN", {
-                          month: "long",
-                          year: "numeric",
-                        });
-                        // Monday-first grid
-                        const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
-                        const daysInMonth = new Date(year, month + 1, 0).getDate();
+                        const baseYear = calendarMonth.getFullYear();
+                        const baseMonth = calendarMonth.getMonth();
                         const todayIso = new Date().toISOString().split("T")[0];
 
-                        const cells: (number | null)[] = [
-                          ...Array.from({ length: firstDow }, () => null),
-                          ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
-                        ];
-
-                        const toIso = (day: number) =>
-                          `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                        const formatPillDate = (raw: string, placeholder: string) => {
+                          if (!raw) return placeholder;
+                          const d = new Date(`${raw}T00:00:00`);
+                          return Number.isNaN(d.getTime())
+                            ? raw
+                            : d.toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              });
+                        };
 
                         const handleDayClick = (iso: string) => {
                           setPeriodFilter("custom");
                           if (!pickingEndDate || !customStartDate) {
                             setCustomStartDate(iso);
-                            setCustomEndDate(iso);
+                            setCustomEndDate("");
                             setPickingEndDate(true);
                           } else {
                             if (iso < customStartDate) {
@@ -1036,93 +1033,186 @@ export function AdminDashboard() {
                           }
                         };
 
+                        const buildMonthData = (offset: number) => {
+                          const d = new Date(baseYear, baseMonth + offset, 1);
+                          const yr = d.getFullYear();
+                          const mo = d.getMonth();
+                          const label = d.toLocaleDateString("en-IN", {
+                            month: "long",
+                            year: "numeric",
+                          });
+                          const firstDow = (new Date(yr, mo, 1).getDay() + 6) % 7;
+                          const daysInMo = new Date(yr, mo + 1, 0).getDate();
+                          const cells: (number | null)[] = [
+                            ...Array.from({ length: firstDow }, () => null),
+                            ...Array.from({ length: daysInMo }, (_, i) => i + 1),
+                          ];
+                          const toIso = (day: number) =>
+                            `${yr}-${String(mo + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                          return { label, cells, toIso };
+                        };
+
+                        const months = [buildMonthData(0), buildMonthData(1)];
+
                         return (
                           <motion.div
                             initial={{ opacity: 0, y: 6, scale: 0.98 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 4, scale: 0.98 }}
                             transition={{ duration: 0.14, ease: "easeOut" }}
-                            className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 z-40 w-[296px] bg-white rounded-2xl border border-slate-200/90 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.2)] overflow-hidden select-none"
+                            className="absolute top-full left-0 mt-2 z-40 w-[300px] sm:w-[560px] bg-white rounded-2xl border border-slate-200/90 shadow-[0_18px_44px_-12px_rgba(15,23,42,0.22)] overflow-hidden select-none"
                           >
-                            {/* Month Header */}
-                            <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                            {/* Top 2-Interval Bar (Start Date -> End Date) */}
+                            <div className="px-4 py-3 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setCalendarMonth(new Date(year, month - 1, 1))
-                                }
-                                className="w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
-                                aria-label="Previous month"
+                                onClick={() => setPickingEndDate(false)}
+                                className={`flex-1 text-left px-3 py-1.5 rounded-xl border text-xs transition-all cursor-pointer ${
+                                  !pickingEndDate
+                                    ? "bg-white border-[#000B3B] ring-2 ring-[#000B3B]/10"
+                                    : "bg-white/70 border-slate-200 hover:border-slate-300"
+                                }`}
                               >
-                                <ChevronLeft className="w-4 h-4" />
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                  Start Date
+                                </span>
+                                <span
+                                  className={`font-bold tabular-nums block mt-0.5 ${
+                                    customStartDate ? "text-[#000B3B]" : "text-slate-400"
+                                  }`}
+                                >
+                                  {formatPillDate(customStartDate, "Select start")}
+                                </span>
                               </button>
-                              <span className="text-xs font-bold text-slate-900">
-                                {monthLabel}
-                              </span>
+
+                              <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setCalendarMonth(new Date(year, month + 1, 1))
-                                }
-                                className="w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
-                                aria-label="Next month"
+                                onClick={() => {
+                                  if (customStartDate) setPickingEndDate(true);
+                                }}
+                                className={`flex-1 text-left px-3 py-1.5 rounded-xl border text-xs transition-all cursor-pointer ${
+                                  pickingEndDate
+                                    ? "bg-white border-[#000B3B] ring-2 ring-[#000B3B]/10"
+                                    : "bg-white/70 border-slate-200 hover:border-slate-300"
+                                }`}
                               >
-                                <ChevronRight className="w-4 h-4" />
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                  End Date
+                                </span>
+                                <span
+                                  className={`font-bold tabular-nums block mt-0.5 ${
+                                    customEndDate ? "text-[#000B3B]" : "text-slate-400"
+                                  }`}
+                                >
+                                  {formatPillDate(customEndDate, "Select end")}
+                                </span>
                               </button>
                             </div>
 
-                            {/* Calendar Grid */}
-                            <div className="p-3.5">
-                              <div className="grid grid-cols-7 mb-1.5 text-center">
-                                {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
-                                  <span
-                                    key={d}
-                                    className="text-[10.5px] font-bold text-slate-400 py-1"
-                                  >
-                                    {d}
-                                  </span>
-                                ))}
-                              </div>
+                            {/* Side-by-Side 2-Month Calendars */}
+                            <div className="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:divide-x divide-slate-100">
+                              {months.map((m, mIdx) => (
+                                <div key={m.label} className={mIdx === 1 ? "hidden sm:block sm:pl-4" : ""}>
+                                  <div className="flex items-center justify-between mb-2">
+                                    {mIdx === 0 ? (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCalendarMonth(new Date(baseYear, baseMonth - 1, 1))
+                                        }
+                                        className="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                                        aria-label="Previous month"
+                                      >
+                                        <ChevronLeft className="w-4 h-4" />
+                                      </button>
+                                    ) : (
+                                      <span className="w-7" />
+                                    )}
 
-                              <div className="grid grid-cols-7 gap-y-1 text-center">
-                                {cells.map((day, idx) => {
-                                  if (day === null) {
-                                    return <div key={`empty-${idx}`} className="h-8" />;
-                                  }
-                                  const iso = toIso(day);
-                                  const isStart = customStartDate === iso;
-                                  const isEnd = customEndDate === iso;
-                                  const isSelectedEdge = isStart || isEnd;
-                                  const isInRange =
-                                    Boolean(customStartDate && customEndDate) &&
-                                    iso > customStartDate &&
-                                    iso < customEndDate;
-                                  const isToday = iso === todayIso;
+                                    <span className="text-xs font-bold text-slate-900">
+                                      {m.label}
+                                    </span>
 
-                                  return (
-                                    <button
-                                      key={iso}
-                                      type="button"
-                                      onClick={() => handleDayClick(iso)}
-                                      className={`h-8 w-full text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center ${
-                                        isSelectedEdge
-                                          ? "bg-[#000B3B] text-white font-bold rounded-lg shadow-2xs"
-                                          : isInRange
-                                          ? "bg-[#000B3B]/8 text-[#000B3B] font-semibold"
-                                          : isToday
-                                          ? "text-[#000B3B] font-bold ring-1 ring-[#000B3B]/30 rounded-lg hover:bg-slate-100"
-                                          : "text-slate-700 font-medium rounded-lg hover:bg-slate-100"
-                                      }`}
-                                    >
-                                      {day}
-                                    </button>
-                                  );
-                                })}
-                              </div>
+                                    {mIdx === 1 ? (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCalendarMonth(new Date(baseYear, baseMonth + 1, 1))
+                                        }
+                                        className="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                                        aria-label="Next month"
+                                      >
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCalendarMonth(new Date(baseYear, baseMonth + 1, 1))
+                                        }
+                                        className="sm:hidden w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                                        aria-label="Next month"
+                                      >
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    )}
+                                    {mIdx === 0 && <span className="hidden sm:block w-7" />}
+                                  </div>
+
+                                  <div className="grid grid-cols-7 mb-1 text-center">
+                                    {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
+                                      <span
+                                        key={d}
+                                        className="text-[10.5px] font-bold text-slate-400 py-1"
+                                      >
+                                        {d}
+                                      </span>
+                                    ))}
+                                  </div>
+
+                                  <div className="grid grid-cols-7 gap-y-1 text-center">
+                                    {m.cells.map((day, idx) => {
+                                      if (day === null) {
+                                        return <div key={`empty-${idx}`} className="h-8" />;
+                                      }
+                                      const iso = m.toIso(day);
+                                      const isStart = customStartDate === iso;
+                                      const isEnd = customEndDate === iso;
+                                      const isSelectedEdge = isStart || isEnd;
+                                      const isInRange =
+                                        Boolean(customStartDate && customEndDate) &&
+                                        iso > customStartDate &&
+                                        iso < customEndDate;
+                                      const isToday = iso === todayIso;
+
+                                      return (
+                                        <button
+                                          key={iso}
+                                          type="button"
+                                          onClick={() => handleDayClick(iso)}
+                                          className={`h-8 w-full text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center ${
+                                            isSelectedEdge
+                                              ? "bg-[#000B3B] text-white font-bold rounded-lg shadow-2xs"
+                                              : isInRange
+                                              ? "bg-[#000B3B]/10 text-[#000B3B] font-semibold"
+                                              : isToday
+                                              ? "text-[#000B3B] font-bold ring-1 ring-[#000B3B]/30 rounded-lg hover:bg-slate-100"
+                                              : "text-slate-700 font-medium rounded-lg hover:bg-slate-100"
+                                          }`}
+                                        >
+                                          {day}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ))}
                             </div>
 
                             {/* Compact Footer */}
-                            <div className="px-3.5 py-2.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
+                            <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -1139,7 +1229,7 @@ export function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => setIsCustomOpen(false)}
-                                className="px-3.5 py-1 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-[11.5px] font-semibold cursor-pointer transition-colors"
+                                className="px-4 py-1.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-[11.5px] font-semibold cursor-pointer transition-colors"
                               >
                                 Apply
                               </button>
