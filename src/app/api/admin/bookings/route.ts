@@ -111,10 +111,11 @@ export async function GET(req: NextRequest) {
       fleet: safeFleet,
     });
   } catch (err: any) {
+    console.error("[admin/bookings GET]", err);
     return NextResponse.json(
       {
         connected: false,
-        error: err?.message ?? "Failed to fetch bookings from Supabase.",
+        error: "Failed to fetch bookings.",
       },
       { status: 500 }
     );
@@ -193,8 +194,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ booking }, { status: 201 });
   } catch (err: any) {
+    console.error("[admin/bookings POST]", err);
     return NextResponse.json(
-      { error: err?.message ?? "Failed to create booking." },
+      { error: "Failed to create booking." },
       { status: 500 }
     );
   }

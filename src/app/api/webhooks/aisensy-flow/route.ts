@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { computeExpectedFare } from "@/lib/fare";
@@ -118,13 +119,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Optional webhook secret check if configured in .env.local / Vercel
+  // Constant-time webhook secret check if configured in .env.local / Vercel
   const expectedSecret = process.env.AISENSY_WEBHOOK_SECRET;
   if (expectedSecret) {
     const provided =
       req.headers.get("x-webhook-secret") ??
-      req.nextUrl.searchParams.get("secret");
-    if (provided !== expectedSecret) {
+      req.nextUrl.searchParams.get("secret") ??
+      "";
+    const expectedBuf = Buffer.from(expectedSecret);
+    const providedBuf = Buffer.from(provided);
+    if (
+      expectedBuf.length !== providedBuf.length ||
+      !crypto.timingSafeEqual(expectedBuf, providedBuf)
+    ) {
       return NextResponse.json({ error: "Unauthorized webhook." }, { status: 401 });
     }
   }

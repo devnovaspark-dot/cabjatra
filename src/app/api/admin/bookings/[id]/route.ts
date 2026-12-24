@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { isSuperAdmin, maskEmail, maskPhone } from "@/lib/adminRole";
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const ALLOWED_STATUSES = [
   "INCOMPLETE_BOOKING",
   "BOOKING_RECEIVED",
@@ -28,6 +31,9 @@ export async function GET(
 
   try {
     const { id } = await context.params;
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json({ error: "Invalid booking ID." }, { status: 400 });
+    }
     const supabase = getSupabaseAdmin();
 
     const [bookingRes, assignmentRes, eventsRes, partnersRes, fleetRes] =
@@ -133,8 +139,9 @@ export async function GET(
       fleet: safeFleet,
     });
   } catch (err: any) {
+    console.error("[admin/bookings/[id] GET]", err);
     return NextResponse.json(
-      { error: err?.message ?? "Failed to load booking details." },
+      { error: "Failed to load booking details." },
       { status: 500 }
     );
   }
@@ -153,6 +160,9 @@ export async function PATCH(
 
   try {
     const { id } = await context.params;
+    if (!UUID_REGEX.test(id)) {
+      return NextResponse.json({ error: "Invalid booking ID." }, { status: 400 });
+    }
     const body = await req.json();
     const supabase = getSupabaseAdmin();
 
@@ -430,8 +440,9 @@ export async function PATCH(
       aisensy_ready: confirmAiSensyReady,
     });
   } catch (err: any) {
+    console.error("[admin/bookings/[id] PATCH]", err);
     return NextResponse.json(
-      { error: err?.message ?? "Failed to update booking." },
+      { error: "Failed to update booking." },
       { status: 500 }
     );
   }
