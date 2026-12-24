@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  Briefcase,
   Building2,
   Calendar,
   Car,
@@ -15,6 +16,8 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Eye,
+  EyeOff,
   FileClock,
   Flag,
   Inbox,
@@ -22,6 +25,7 @@ import {
   Mail,
   MapPin,
   MessageSquare,
+  Navigation,
   Pencil,
   Phone,
   Plane,
@@ -40,6 +44,7 @@ import { FleetRow } from "../../_components/FleetPanel";
 import { computeExpectedFare } from "@/lib/fare";
 import {
   AdminRole,
+  formatBookingCode,
   formatEmailForRole,
   formatPhoneForRole,
   getRoleLabel,
@@ -90,6 +95,11 @@ interface DetailedBooking {
   trip_type: string | null;
   vehicle_category: string | null;
   passengers: number | null;
+  adults?: number | null;
+  children?: number | null;
+  luggage?: number | null;
+  raw_phone?: string | null;
+  raw_email?: string | null;
   flight_number: string | null;
   notes: string | null;
   estimated_fare: number | null;
@@ -368,6 +378,8 @@ export default function BookingDetailPage() {
   // 2-click verify-before-save state
   const [routeVerifyStep, setRouteVerifyStep] = useState(false);
   const [customerVerifyStep, setCustomerVerifyStep] = useState(false);
+  const [revealPhone, setRevealPhone] = useState(false);
+  const [revealEmail, setRevealEmail] = useState(false);
   const [isFinalVerifyOpen, setIsFinalVerifyOpen] = useState(false);
 
   // Form states
@@ -379,6 +391,9 @@ export default function BookingDetailPage() {
     trip_type: "outstation",
     vehicle_category: "Prime Sedan",
     passengers: "",
+    adults: "1",
+    children: "0",
+    luggage: "0",
     flight_number: "",
   });
 
@@ -396,7 +411,7 @@ export default function BookingDetailPage() {
   const [confirmDriverName, setConfirmDriverName] = useState("");
   const [confirmDriverPhone, setConfirmDriverPhone] = useState("");
   const [fareInput, setFareInput] = useState("");
-  const [paymentMode, setPaymentMode] = useState<"UPI" | "Cash" | "Online">("UPI");
+  const [paymentMode, setPaymentMode] = useState<"UPI" | "Net Banking" | "Credit or Debit">("UPI");
   const [completionNote, setCompletionNote] = useState("");
   const [dispatchNoteDraft, setDispatchNoteDraft] = useState("");
 
@@ -413,11 +428,14 @@ export default function BookingDetailPage() {
         trip_type: b.trip_type ?? "outstation",
         vehicle_category: b.vehicle_category ?? "Prime Sedan",
         passengers: b.passengers ? String(b.passengers) : "",
+        adults: String(b.adults ?? b.passengers ?? 1),
+        children: String(b.children ?? 0),
+        luggage: String(b.luggage ?? 0),
         flight_number: b.flight_number ?? "",
       });
       setCustomerForm({
         customer_name: b.customer_name ?? "",
-        // Keep phone/email blank in CS edit mode so real values are never revealed
+        // Keep phone/email blank in CS edit mode so real values are never revealed unless eye toggle is clicked
         phone: superMode ? b.phone ?? "" : "",
         email: superMode ? b.email ?? "" : "",
         notes: b.notes ?? "",
@@ -571,7 +589,7 @@ export default function BookingDetailPage() {
   );
 
   const code = booking
-    ? booking.reference_code ?? `DR-${booking.draft_id.slice(0, 4).toUpperCase()}`
+    ? formatBookingCode(booking.reference_code, booking.draft_id)
     : "";
 
   const currentIdx = booking
@@ -606,9 +624,9 @@ export default function BookingDetailPage() {
   const balance90 = Math.max(0, totalFareNum - advance10);
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA] text-slate-900">
+    <div className="min-h-screen bg-gradient-to-b from-[#F3F5FA] via-[#F6F8FC] to-[#ECEFF6] text-slate-900">
       {/* Branded Navy Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#000B3B] border-b border-white/10 px-4 sm:px-8 py-3 shadow-sm">
+      <header className="sticky top-0 z-30 bg-[#000B3B]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3 shadow-[0_4px_20px_-8px_rgba(0,11,59,0.45)]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
             <Link
@@ -733,7 +751,7 @@ export default function BookingDetailPage() {
 
               return (
                 <div
-                  className={`bg-white rounded-2xl border overflow-hidden shadow-[0_6px_28px_-10px_rgba(15,23,42,0.12)] transition-all duration-300 ${stTheme.cardBorder}`}
+                  className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.03),0_12px_32px_-12px_rgba(15,23,42,0.12)] transition-all duration-300"
                 >
                   {/* Dynamic Graphic Hero Banner (no top stripe) */}
                   <div className={`relative overflow-hidden bg-gradient-to-br px-5 sm:px-7 py-6 sm:py-7 transition-all duration-300 ${stTheme.headerTint}`}>
@@ -758,7 +776,7 @@ export default function BookingDetailPage() {
                     <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-4 min-w-0">
                         <div
-                          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-md transition-colors duration-300 ${stTheme.stepActive}`}
+                          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgba(15,23,42,0.22)] ring-4 ring-white/80 transition-colors duration-300 ${stTheme.stepActive}`}
                         >
                           <HeroIcon className="w-6 h-6 sm:w-7 sm:h-7" />
                         </div>
@@ -910,16 +928,25 @@ export default function BookingDetailPage() {
             {/* Dedicated Trip Duration & Live Counter Section */}
             <div className="bg-white rounded-2xl border border-slate-200/85 p-4 sm:p-5 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                {/* Segmented Precision Counter Panel (Booking Received -> 10% Advance Paid) */}
+                {/* Segmented Precision Counter Panel (Time since booking received -> Cancel or 10% Advance Paid) */}
                 {(() => {
                   const isDraftOnly = booking.booking_status === "INCOMPLETE_BOOKING";
-                  const isAdvancePaidOrBeyond = currentIdx >= 4; // 10% Advance Paid or Completed
+                  const isAdvancePaidOrBeyond = currentIdx >= 4; // 10% Advance Paid (BOOKING_CONFIRMED) or Completed
+                  const isStopped = isAdvancePaidOrBeyond || isCancelled;
                   const timerStartIso = isDraftOnly
                     ? null
                     : receivedEvent?.created_at ??
                       booking.submitted_at ??
                       booking.created_at;
-                  const timerEndIso = isAdvancePaidOrBeyond
+                  const cancelledEvent = isCancelled
+                    ? booking.events
+                        .slice()
+                        .reverse()
+                        .find((e) => e.new_status === "CANCELLED") ?? null
+                    : null;
+                  const timerEndIso = isCancelled
+                    ? cancelledEvent?.created_at ?? booking.last_activity_at
+                    : isAdvancePaidOrBeyond
                     ? advancePaidEvent?.created_at ??
                       completedEvent?.created_at ??
                       booking.last_activity_at
@@ -937,42 +964,70 @@ export default function BookingDetailPage() {
                     { label: "SEC", val: parts.ss },
                   ];
                   return (
-                    <div className="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
-                      <div className="space-y-1">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                          {isAdvancePaidOrBeyond ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          ) : !isCancelled && !isDraftOnly ? (
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                          ) : (
-                            <Clock className="w-3.5 h-3.5 text-slate-400" />
+                    <div
+                      className={`lg:col-span-5 rounded-xl border border-slate-200/85 p-4 flex flex-col justify-between gap-3 transition-colors ${
+                        isCancelled
+                          ? "bg-rose-50/40"
+                          : isAdvancePaidOrBeyond
+                          ? "bg-emerald-50/35"
+                          : !isDraftOnly
+                          ? "bg-gradient-to-br from-slate-50 via-white to-emerald-50/30"
+                          : "bg-slate-50/75"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="space-y-0.5 min-w-0">
+                          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                            <Timer className="w-3.5 h-3.5 text-[#000B3B]" />
+                            Time since booking received
+                          </span>
+                          <p className="text-[11px] font-medium text-slate-500 truncate">
+                            {isCancelled
+                              ? "Stopped · Booking Cancelled"
+                              : isDraftOnly
+                              ? "Starts once booking is received"
+                              : isAdvancePaidOrBeyond
+                              ? "Completed · 10% Advance Paid"
+                              : "Live till 10% Advance Paid"}
+                          </p>
+                        </div>
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
+                            isCancelled
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : isAdvancePaidOrBeyond
+                              ? "bg-emerald-100/80 text-emerald-800 border-emerald-200"
+                              : !isDraftOnly
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              : "bg-slate-100 text-slate-500 border-slate-200"
+                          }`}
+                        >
+                          {!isStopped && !isDraftOnly && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           )}
-                          Booking Timer
-                        </span>
-                        <p className="text-[11px] text-slate-500">
                           {isCancelled
-                            ? "Timer stopped"
-                            : isDraftOnly
-                            ? "Starts once booking is received"
+                            ? "Stopped"
                             : isAdvancePaidOrBeyond
-                            ? "Received → 10% Advance Paid"
-                            : "Live · awaiting 10% advance"}
-                        </p>
+                            ? "Confirmed"
+                            : !isDraftOnly
+                            ? "Live"
+                            : "Waiting"}
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
                         {units.map((u, idx) => (
                           <React.Fragment key={u.label}>
-                            <div className="flex flex-col items-center bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 min-w-[46px] shadow-2xs">
-                              <span className="text-lg font-bold font-mono tabular-nums leading-none text-[#000B3B]">
+                            <div className="flex-1 flex flex-col items-center bg-white border border-slate-200/90 rounded-xl px-2.5 py-2 min-w-[48px] shadow-[0_2px_6px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)]">
+                              <span className="text-xl font-extrabold font-mono tabular-nums leading-none text-[#000B3B]">
                                 {u.val}
                               </span>
-                              <span className="text-[9px] font-bold tracking-wider text-slate-400 mt-1">
+                              <span className="text-[9px] font-bold tracking-widest text-slate-400 mt-1">
                                 {u.label}
                               </span>
                             </div>
                             {idx < units.length - 1 && (
-                              <span className="text-slate-300 font-bold text-sm pb-3">:</span>
+                              <span className="text-slate-300 font-bold text-base pb-3 select-none">:</span>
                             )}
                           </React.Fragment>
                         ))}
@@ -1016,39 +1071,115 @@ export default function BookingDetailPage() {
                     return (
                       <div
                         key={item.label}
-                        className="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5 hover:bg-white hover:border-slate-300 transition-colors flex flex-col justify-between"
+                        className="rounded-xl bg-slate-50/65 border border-slate-200/85 p-3.5 hover:bg-white hover:border-slate-300 transition-all shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-2.5"
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-slate-500">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
                             {item.label}
                           </span>
-                          <div className={`w-6 h-6 rounded-md flex items-center justify-center ${item.iconStyle}`}>
+                          <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.iconStyle}`}>
                             <Icon className="w-3.5 h-3.5" />
                           </div>
                         </div>
-                        <p className="text-xs font-bold text-slate-900 mt-2 tabular-nums truncate">
-                          {item.value}
-                        </p>
-                        <p className="text-[10.5px] text-slate-400 mt-0.5 truncate">
-                          {item.sub}
-                        </p>
+                        <div className="space-y-1.5">
+                          <p className="text-[12.5px] font-extrabold text-slate-900 tabular-nums truncate">
+                            {item.value}
+                          </p>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 text-[10.5px] font-semibold text-slate-600 truncate max-w-full">
+                            {item.sub}
+                          </span>
+                        </div>
                       </div>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Next Step Guide with Bulb Icon */}
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center shrink-0">
-                    <Lightbulb className="w-4 h-4" />
+              {/* Realistic Glowing Lightbulb Next Step Guide Section */}
+              <div className="mt-4 rounded-2xl bg-gradient-to-r from-[#FFFBEB] via-white to-[#FEF3C7]/45 border border-amber-200/90 px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-[0_4px_18px_-8px_rgba(245,158,11,0.28),inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="relative w-12 h-12 shrink-0 flex items-center justify-center rounded-2xl bg-white border border-amber-200/80 shadow-[0_4px_12px_rgba(245,158,11,0.18)]">
+                    {/* Ambient warm glow aura */}
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ scale: [0.95, 1.25, 0.95], opacity: [0.35, 0.65, 0.35] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute inset-1.5 rounded-full bg-amber-300/60 blur-md"
+                    />
+                    {/* Realistic SVG Incandescent Bulb */}
+                    <motion.svg
+                      viewBox="0 0 48 48"
+                      className="relative w-9 h-9 drop-shadow-[0_2px_6px_rgba(245,158,11,0.45)]"
+                      animate={{ opacity: [0.92, 1, 0.92], scale: [0.98, 1.03, 0.98] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <radialGradient id="cjBulbGlass" cx="45%" cy="35%" r="60%">
+                          <stop offset="0%" stopColor="#FFFDE7" />
+                          <stop offset="45%" stopColor="#FFE066" />
+                          <stop offset="85%" stopColor="#F59E0B" />
+                          <stop offset="100%" stopColor="#D97706" />
+                        </radialGradient>
+                        <linearGradient id="cjBulbBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#64748B" />
+                          <stop offset="40%" stopColor="#CBD5E1" />
+                          <stop offset="70%" stopColor="#94A3B8" />
+                          <stop offset="100%" stopColor="#475569" />
+                        </linearGradient>
+                      </defs>
+                      {/* Light rays */}
+                      <motion.g
+                        stroke="#F59E0B"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        animate={{ opacity: [0.45, 1, 0.45] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <line x1="24" y1="2.5" x2="24" y2="6" />
+                        <line x1="9" y1="9" x2="11.5" y2="11.5" />
+                        <line x1="39" y1="9" x2="36.5" y2="11.5" />
+                        <line x1="5" y1="21" x2="8.5" y2="21" />
+                        <line x1="43" y1="21" x2="39.5" y2="21" />
+                      </motion.g>
+                      {/* Glass dome */}
+                      <path
+                        d="M24 9c-7.18 0-13 5.75-13 12.85 0 4.55 2.4 8.55 6.03 10.83.95.6 1.57 1.6 1.72 2.72L19 37h10l.25-1.6c.15-1.12.77-2.12 1.72-2.72C34.6 30.4 37 26.4 37 21.85 37 14.75 31.18 9 24 9z"
+                        fill="url(#cjBulbGlass)"
+                        stroke="#D97706"
+                        strokeWidth="0.9"
+                      />
+                      {/* Specular glass reflection */}
+                      <path
+                        d="M17.5 14.5c-2.2 1.8-3.4 4.3-3.4 7.1"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        opacity="0.75"
+                      />
+                      {/* Glowing filament */}
+                      <path
+                        d="M20.5 31v-7.5l1.75-2.5 1.75 2.5 1.75-2.5 1.75 2.5V31"
+                        fill="none"
+                        stroke="#FFFBEB"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      {/* Metallic screw base */}
+                      <rect x="18" y="36.5" width="12" height="2.6" rx="1.2" fill="url(#cjBulbBase)" />
+                      <rect x="18.6" y="39.5" width="10.8" height="2.5" rx="1.2" fill="url(#cjBulbBase)" />
+                      <path d="M20.5 42.3h7l-1.3 2.2c-.3.5-.85.8-1.45.8h-1.5c-.6 0-1.15-.3-1.45-.8l-1.3-2.2z" fill="#475569" />
+                    </motion.svg>
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-700 block">
-                      Next Step Guide
-                    </span>
-                    <p className="text-xs font-medium text-slate-700 leading-snug">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10.5px] font-extrabold uppercase tracking-widest text-amber-700">
+                        Next Step Guide
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-[13.5px] font-semibold text-slate-800 leading-snug mt-0.5">
                       {NEXT_STEP_GUIDE[booking.booking_status]}
                     </p>
                   </div>
@@ -1063,10 +1194,12 @@ export default function BookingDetailPage() {
                         `Moved to ${nextStep.label}`
                       )
                     }
-                    className="px-3.5 py-2 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shrink-0 transition-colors"
+                    className="group pl-5 pr-2.5 py-2.5 rounded-xl bg-gradient-to-b from-[#0C2175] to-[#000B3B] hover:from-[#122B8F] hover:to-[#04124D] text-white text-[13px] font-bold inline-flex items-center gap-3 cursor-pointer disabled:opacity-60 shrink-0 shadow-[0_8px_20px_-6px_rgba(0,11,59,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <span>Next: {nextStep.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#FEC401]" />
+                    <span className="w-7 h-7 rounded-lg bg-[#FEC401] text-[#000B3B] flex items-center justify-center shadow-sm transition-transform group-hover:translate-x-0.5">
+                      <ArrowRight className="w-4 h-4 stroke-[2.75]" />
+                    </span>
                   </button>
                 )}
               </div>
@@ -1075,10 +1208,10 @@ export default function BookingDetailPage() {
             {/* Row 1: Route & Schedule + Partner, Cab & Driver side-by-side */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 {/* 4. CUSTOMER DETAILS (EDITABLE) */}
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/85 p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-10px_rgba(15,23,42,0.09)] flex flex-col">
+                  <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-indigo-50/45 flex items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                      <span className="w-7 h-7 rounded-lg bg-white border border-indigo-200/70 text-indigo-600 flex items-center justify-center shadow-2xs">
                         <User className="w-3.5 h-3.5" />
                       </span>
                       Customer Details
@@ -1086,8 +1219,21 @@ export default function BookingDetailPage() {
                     {!isEditingCustomer ? (
                       <button
                         type="button"
-                        onClick={() => setIsEditingCustomer(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
+                        onClick={() => {
+                          setCustomerForm((p) => ({
+                            ...p,
+                            phone:
+                              isSuperAdmin(adminRole) || revealPhone
+                                ? booking.raw_phone ?? booking.phone ?? ""
+                                : p.phone,
+                            email:
+                              isSuperAdmin(adminRole) || revealEmail
+                                ? booking.raw_email ?? booking.email ?? ""
+                                : p.email,
+                          }));
+                          setIsEditingCustomer(true);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer transition-colors"
                       >
                         <Pencil className="w-3 h-3" />
                         Edit
@@ -1106,59 +1252,163 @@ export default function BookingDetailPage() {
                     )}
                   </div>
 
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
                   {!isEditingCustomer ? (
-                    <div className="space-y-2.5 text-xs flex-1 flex flex-col">
-                      <div className="flex justify-between py-1.5 border-b border-slate-100">
-                        <span className="text-slate-400">Name</span>
-                        <span className="font-semibold text-slate-900">
+                    <div className="space-y-3.5 text-xs flex-1 flex flex-col">
+                      <div className="rounded-xl bg-slate-50/75 border border-slate-200/75 divide-y divide-slate-100 px-3.5">
+                      <div className="flex justify-between items-center py-2.5">
+                        <span className="text-slate-400 font-medium">Name</span>
+                        <span className="inline-flex items-center gap-2 font-bold text-slate-900">
+                          <span className="w-6 h-6 rounded-full bg-indigo-100/80 text-indigo-700 text-[10px] font-extrabold flex items-center justify-center">
+                            {(booking.customer_name || "A").slice(0, 1).toUpperCase()}
+                          </span>
                           {booking.customer_name || "Anonymous"}
                         </span>
                       </div>
-                      <div className="flex justify-between py-1.5 border-b border-slate-100">
-                        <span className="text-slate-400">Phone</span>
+                      <div className="flex justify-between items-center h-10 gap-2">
+                        <span className="text-slate-400 font-medium">Phone</span>
                         {booking.phone ? (
-                          isSuperAdmin(adminRole) ? (
-                            <a
-                              href={`tel:${booking.phone}`}
-                              className="font-semibold text-[#000B3B] inline-flex items-center gap-1 tabular-nums"
-                            >
-                              <Phone className="w-3 h-3" />
-                              {booking.phone}
-                            </a>
-                          ) : (
-                            <span className="font-semibold text-slate-600 inline-flex items-center gap-1 tabular-nums">
-                              <Phone className="w-3 h-3 text-slate-400" />
-                              {formatPhoneForRole(booking.phone, adminRole)}
-                            </span>
-                          )
+                          <span className="inline-flex items-center gap-1.5">
+                            {isSuperAdmin(adminRole) || revealPhone ? (
+                              <a
+                                href={`tel:${booking.raw_phone ?? booking.phone}`}
+                                className="font-semibold text-[#000B3B] inline-flex items-center gap-1 tabular-nums"
+                              >
+                                <Phone className="w-3 h-3" />
+                                {booking.raw_phone ?? booking.phone}
+                              </a>
+                            ) : (
+                              <span className="font-semibold text-slate-600 inline-flex items-center gap-1 tabular-nums">
+                                <Phone className="w-3 h-3 text-slate-400" />
+                                {formatPhoneForRole(booking.phone, adminRole)}
+                              </span>
+                            )}
+                            {!isSuperAdmin(adminRole) && (
+                              <button
+                                type="button"
+                                onClick={() => setRevealPhone((prev) => !prev)}
+                                className="p-1 rounded-md text-slate-400 hover:text-[#000B3B] hover:bg-slate-100 cursor-pointer transition-colors"
+                                aria-label={revealPhone ? "Hide phone" : "Show phone"}
+                                title={revealPhone ? "Hide" : "Show"}
+                              >
+                                {revealPhone ? (
+                                  <EyeOff className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Eye className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            )}
+                          </span>
                         ) : (
                           <span className="text-slate-400">Not provided</span>
                         )}
                       </div>
-                      <div className="flex justify-between py-1.5 border-b border-slate-100">
-                        <span className="text-slate-400">Email</span>
+                      <div className="flex justify-between items-center h-10 gap-2">
+                        <span className="text-slate-400 font-medium">Email</span>
                         {booking.email ? (
-                          isSuperAdmin(adminRole) ? (
-                            <a
-                              href={`mailto:${booking.email}`}
-                              className="font-semibold text-slate-800 inline-flex items-center gap-1"
-                            >
-                              <Mail className="w-3 h-3 text-slate-400" />
-                              {booking.email}
-                            </a>
-                          ) : (
-                            <span className="font-semibold text-slate-600 inline-flex items-center gap-1">
-                              <Mail className="w-3 h-3 text-slate-400" />
-                              {formatEmailForRole(booking.email, adminRole)}
-                            </span>
-                          )
+                          <span className="inline-flex items-center gap-1.5">
+                            {isSuperAdmin(adminRole) || revealEmail ? (
+                              <a
+                                href={`mailto:${booking.raw_email ?? booking.email}`}
+                                className="font-semibold text-slate-800 inline-flex items-center gap-1"
+                              >
+                                <Mail className="w-3 h-3 text-slate-400" />
+                                {booking.raw_email ?? booking.email}
+                              </a>
+                            ) : (
+                              <span className="font-semibold text-slate-600 inline-flex items-center gap-1">
+                                <Mail className="w-3 h-3 text-slate-400" />
+                                {formatEmailForRole(booking.email, adminRole)}
+                              </span>
+                            )}
+                            {!isSuperAdmin(adminRole) && (
+                              <button
+                                type="button"
+                                onClick={() => setRevealEmail((prev) => !prev)}
+                                className="p-1 rounded-md text-slate-400 hover:text-[#000B3B] hover:bg-slate-100 cursor-pointer transition-colors"
+                                aria-label={revealEmail ? "Hide email" : "Show email"}
+                                title={revealEmail ? "Hide" : "Show"}
+                              >
+                                {revealEmail ? (
+                                  <EyeOff className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Eye className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            )}
+                          </span>
                         ) : (
                           <span className="text-slate-400">—</span>
                         )}
                       </div>
+                      </div>
+
+                      {/* Passengers, Adults, Children & Luggage Strip inside Customer Details */}
+                      <div className="rounded-xl bg-indigo-50/45 border border-indigo-100/90 p-3 grid grid-cols-4 gap-2 text-center">
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600/80 block">Total</span>
+                          <p className="text-sm font-extrabold text-[#000B3B] mt-0.5 tabular-nums">
+                            {booking.passengers ?? ((booking.adults ?? 0) + (booking.children ?? 0) || 0)}
+                          </p>
+                        </div>
+                        <div className="border-l border-indigo-100">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Adults</span>
+                          <p className="text-sm font-bold text-slate-800 mt-0.5 tabular-nums">
+                            {booking.adults ?? booking.passengers ?? 0}
+                          </p>
+                        </div>
+                        <div className="border-l border-indigo-100">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Children</span>
+                          <p className="text-sm font-bold text-slate-800 mt-0.5 tabular-nums">
+                            {booking.children ?? 0}
+                          </p>
+                        </div>
+                        <div className="border-l border-indigo-100">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Luggage</span>
+                          <p className="text-sm font-bold text-slate-800 mt-0.5 tabular-nums">
+                            {booking.luggage ?? 0}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Cab, Driver & Fare Summary inside Customer Details */}
+                      <div className="rounded-xl bg-slate-50/85 border border-slate-200/80 p-2 grid grid-cols-3 gap-2 text-[11px]">
+                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
+                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Cab</span>
+                          <p className="font-bold text-slate-900 mt-1 truncate tabular-nums">
+                            {booking.assignment?.vehicles?.registration_number ?? booking.vehicle_category ?? "Pending"}
+                          </p>
+                          <p className="text-[10.5px] text-slate-500 truncate mt-0.5">
+                            {booking.assignment?.vehicles?.model ?? "Not allocated"}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
+                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Driver</span>
+                          <p className="font-bold text-slate-900 mt-1 truncate">
+                            {booking.assignment?.drivers?.full_name ?? "Pending"}
+                          </p>
+                          <p className="text-[10.5px] text-slate-500 truncate tabular-nums mt-0.5">
+                            {booking.assignment?.drivers?.phone
+                              ? isSuperAdmin(adminRole) || revealPhone
+                                ? booking.assignment.drivers.phone
+                                : formatPhoneForRole(booking.assignment.drivers.phone, adminRole)
+                              : "—"}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
+                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Fare</span>
+                          <p className="font-extrabold text-[#000B3B] mt-1 tabular-nums">
+                            {totalFareNum > 0 ? `₹${totalFareNum.toLocaleString("en-IN")}` : "—"}
+                          </p>
+                          <p className="text-[10.5px] text-emerald-700 font-semibold truncate tabular-nums mt-0.5">
+                            {totalFareNum > 0 ? `Adv ₹${advance10.toLocaleString("en-IN")}` : "Pending"}
+                          </p>
+                        </div>
+                      </div>
+
                       <div className="pt-1 flex-1 flex flex-col">
-                        <span className="text-slate-400 block mb-1.5">Customer Notes</span>
-                        <p className="text-slate-600 bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/70 flex-1 min-h-[84px] leading-relaxed">
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Customer Notes</span>
+                        <p className="text-slate-600 bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/75 flex-1 min-h-[68px] leading-relaxed">
                           {booking.notes || "No customer note provided."}
                         </p>
                       </div>
@@ -1182,52 +1432,177 @@ export default function BookingDetailPage() {
                         <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                           Phone
                         </label>
-                        <input
-                          type={isSuperAdmin(adminRole) ? "tel" : "password"}
-                          value={customerForm.phone}
-                          onChange={(e) => {
-                            setCustomerVerifyStep(false);
-                            setCustomerForm((p) => ({ ...p, phone: e.target.value }));
-                          }}
-                          placeholder={
-                            !isSuperAdmin(adminRole) && booking.phone
-                              ? `Leave blank to keep ${formatPhoneForRole(booking.phone, adminRole)}`
-                              : ""
-                          }
-                          autoComplete="off"
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
-                        />
-                        {!isSuperAdmin(adminRole) && customerForm.phone && (
-                          <p className="text-[10.5px] text-slate-400 mt-1 tabular-nums">
-                            Masked preview: {formatPhoneForRole(customerForm.phone, adminRole)}
-                          </p>
-                        )}
+                        <div className="relative">
+                          <input
+                            type={isSuperAdmin(adminRole) || revealPhone ? "tel" : "password"}
+                            value={customerForm.phone}
+                            onChange={(e) => {
+                              setCustomerVerifyStep(false);
+                              setCustomerForm((p) => ({ ...p, phone: e.target.value }));
+                            }}
+                            placeholder={
+                              !isSuperAdmin(adminRole) && !revealPhone && booking.phone
+                                ? `Leave blank to keep ${formatPhoneForRole(booking.phone, adminRole)}`
+                                : ""
+                            }
+                            autoComplete="new-password"
+                            name="cj_customer_phone_edit"
+                            className={`w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] ${
+                              !isSuperAdmin(adminRole) ? "pr-9" : ""
+                            }`}
+                          />
+                          {!isSuperAdmin(adminRole) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextReveal = !revealPhone;
+                                setRevealPhone(nextReveal);
+                                if (nextReveal && !customerForm.phone && booking.raw_phone) {
+                                  setCustomerForm((p) => ({ ...p, phone: booking.raw_phone ?? "" }));
+                                }
+                              }}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-[#000B3B] cursor-pointer transition-colors"
+                              aria-label={revealPhone ? "Hide phone" : "Show phone"}
+                            >
+                              {revealPhone ? (
+                                <EyeOff className="w-3.5 h-3.5" />
+                              ) : (
+                                <Eye className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          )}
+                        </div>
+                        <p className="text-[10.5px] text-slate-400 mt-1 tabular-nums min-h-[15px]">
+                          {!isSuperAdmin(adminRole) && !revealPhone && customerForm.phone
+                            ? `Masked preview: ${formatPhoneForRole(customerForm.phone, adminRole)}`
+                            : ""}
+                        </p>
                       </div>
                       <div>
                         <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                           Email
                         </label>
-                        <input
-                          type={isSuperAdmin(adminRole) ? "email" : "password"}
-                          value={customerForm.email}
-                          onChange={(e) => {
-                            setCustomerVerifyStep(false);
-                            setCustomerForm((p) => ({ ...p, email: e.target.value }));
-                          }}
-                          placeholder={
-                            !isSuperAdmin(adminRole) && booking.email
-                              ? `Leave blank to keep ${formatEmailForRole(booking.email, adminRole)}`
-                              : ""
-                          }
-                          autoComplete="off"
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
-                        />
-                        {!isSuperAdmin(adminRole) && customerForm.email && (
-                          <p className="text-[10.5px] text-slate-400 mt-1">
-                            Masked preview: {formatEmailForRole(customerForm.email, adminRole)}
-                          </p>
-                        )}
+                        <div className="relative">
+                          <input
+                            type={isSuperAdmin(adminRole) || revealEmail ? "email" : "password"}
+                            value={customerForm.email}
+                            onChange={(e) => {
+                              setCustomerVerifyStep(false);
+                              setCustomerForm((p) => ({ ...p, email: e.target.value }));
+                            }}
+                            placeholder={
+                              !isSuperAdmin(adminRole) && !revealEmail && booking.email
+                                ? `Leave blank to keep ${formatEmailForRole(booking.email, adminRole)}`
+                                : ""
+                            }
+                            autoComplete="new-password"
+                            name="cj_customer_email_edit"
+                            className={`w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] ${
+                              !isSuperAdmin(adminRole) ? "pr-9" : ""
+                            }`}
+                          />
+                          {!isSuperAdmin(adminRole) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextReveal = !revealEmail;
+                                setRevealEmail(nextReveal);
+                                if (nextReveal && !customerForm.email && booking.raw_email) {
+                                  setCustomerForm((p) => ({ ...p, email: booking.raw_email ?? "" }));
+                                }
+                              }}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-[#000B3B] cursor-pointer transition-colors"
+                              aria-label={revealEmail ? "Hide email" : "Show email"}
+                            >
+                              {revealEmail ? (
+                                <EyeOff className="w-3.5 h-3.5" />
+                              ) : (
+                                <Eye className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          )}
+                        </div>
+                        <p className="text-[10.5px] text-slate-400 mt-1 min-h-[15px]">
+                          {!isSuperAdmin(adminRole) && !revealEmail && customerForm.email
+                            ? `Masked preview: ${formatEmailForRole(customerForm.email, adminRole)}`
+                            : ""}
+                        </p>
                       </div>
+                      {/* Adults / Children / Luggage Inputs in Customer Details Edit Mode */}
+                      <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                            Passengers &amp; Luggage
+                          </span>
+                          <span className="text-[11px] font-bold text-[#000B3B] bg-white border border-slate-200 px-2 py-0.5 rounded-full tabular-nums">
+                            Total: {(parseInt(routeForm.adults, 10) || 0) + (parseInt(routeForm.children, 10) || 0)} passengers
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div>
+                            <label className="block text-[10.5px] font-semibold text-slate-500 mb-1">
+                              Adults
+                            </label>
+                            <input
+                              type="number"
+                              min={0}
+                              value={routeForm.adults}
+                              onChange={(e) => {
+                                const nextAdults = e.target.value;
+                                const total =
+                                  (parseInt(nextAdults, 10) || 0) +
+                                  (parseInt(routeForm.children, 10) || 0);
+                                setCustomerVerifyStep(false);
+                                setRouteForm((p) => ({
+                                  ...p,
+                                  adults: nextAdults,
+                                  passengers: String(total),
+                                }));
+                              }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-[#000B3B]"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10.5px] font-semibold text-slate-500 mb-1">
+                              Children
+                            </label>
+                            <input
+                              type="number"
+                              min={0}
+                              value={routeForm.children}
+                              onChange={(e) => {
+                                const nextChildren = e.target.value;
+                                const total =
+                                  (parseInt(routeForm.adults, 10) || 0) +
+                                  (parseInt(nextChildren, 10) || 0);
+                                setCustomerVerifyStep(false);
+                                setRouteForm((p) => ({
+                                  ...p,
+                                  children: nextChildren,
+                                  passengers: String(total),
+                                }));
+                              }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-[#000B3B]"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10.5px] font-semibold text-slate-500 mb-1">
+                              Luggage
+                            </label>
+                            <input
+                              type="number"
+                              min={0}
+                              value={routeForm.luggage}
+                              onChange={(e) => {
+                                setCustomerVerifyStep(false);
+                                setRouteForm((p) => ({ ...p, luggage: e.target.value }));
+                              }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-[#000B3B]"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
                       <div>
                         <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                           Dispatch Notes
@@ -1281,6 +1656,13 @@ export default function BookingDetailPage() {
                                 phone: customerForm.phone,
                                 email: customerForm.email,
                                 notes: customerForm.notes,
+                                adults: routeForm.adults,
+                                children: routeForm.children,
+                                luggage: routeForm.luggage,
+                                passengers: String(
+                                  (parseInt(routeForm.adults, 10) || 0) +
+                                    (parseInt(routeForm.children, 10) || 0)
+                                ),
                                 edit_summary: "Customer details verified and updated",
                               },
                               "Customer details saved.",
@@ -1305,13 +1687,14 @@ export default function BookingDetailPage() {
                       </div>
                     </div>
                   )}
+                  </div>
                 </div>
 
               {/* 2. PARTNER, CAB & DRIVER (EDITABLE) — Placed right beside Customer */}
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/85 p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-10px_rgba(15,23,42,0.09)] flex flex-col">
+                  <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-[#000B3B]/8 text-[#000B3B] flex items-center justify-center">
+                      <span className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 text-[#000B3B] flex items-center justify-center shadow-2xs">
                         <Building2 className="w-3.5 h-3.5" />
                       </span>
                       Fare, Cab &amp; Driver
@@ -1320,7 +1703,7 @@ export default function BookingDetailPage() {
                       <button
                         type="button"
                         onClick={() => setIsEditingAllocation(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer transition-colors"
                       >
                         <Pencil className="w-3 h-3" />
                         Change
@@ -1335,43 +1718,52 @@ export default function BookingDetailPage() {
                       </button>
                     ) : null}
                   </div>
+                  <div className="p-5 sm:p-6 flex flex-col gap-4 flex-1">
 
                   {booking.assignment && (
-                    <div className="rounded-xl bg-slate-50/70 border border-slate-200/70 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70 text-xs">
-                      <div className="p-3.5">
-                        <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 block">Partner</span>
-                        <p className="font-bold text-slate-900 mt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                      <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                          <Building2 className="w-3 h-3 text-slate-400" />
+                          Partner
+                        </span>
+                        <p className="font-bold text-slate-900 mt-1.5 truncate">
                           {booking.assignment.partners?.name ?? "—"}
                         </p>
-                        <p className="text-slate-500 tabular-nums mt-0.5">
+                        <p className="text-[11px] text-slate-500 tabular-nums mt-0.5 truncate">
                           {formatPhoneForRole(booking.assignment.partners?.phone, adminRole)}
                         </p>
                       </div>
-                      <div className="p-3.5">
-                        <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 block">Cab (RC)</span>
-                        <p className="font-bold text-[#000B3B] mt-1 tabular-nums">
+                      <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                          <Car className="w-3 h-3 text-orange-500" />
+                          Cab (RC)
+                        </span>
+                        <p className="font-extrabold text-[#000B3B] mt-1.5 tabular-nums truncate">
                           {booking.assignment.vehicles?.registration_number ?? "Pending"}
                         </p>
-                        <p className="text-slate-500 mt-0.5">
-                          {booking.assignment.vehicles?.category ?? booking.vehicle_category ?? ""}
-                          {booking.assignment.vehicles?.model ? ` · ${booking.assignment.vehicles.model}` : ""}
+                        <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                          {booking.assignment.vehicles?.model ?? booking.vehicle_category ?? "—"}
                         </p>
                       </div>
-                      <div className="p-3.5">
-                        <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 block">Driver</span>
-                        <p className="font-bold text-slate-900 mt-1">
+                      <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                          <User className="w-3 h-3 text-indigo-500" />
+                          Driver
+                        </span>
+                        <p className="font-bold text-slate-900 mt-1.5 truncate">
                           {booking.assignment.drivers?.full_name ?? "Pending"}
                         </p>
                         {booking.assignment.drivers?.phone && (
                           isSuperAdmin(adminRole) ? (
                             <a
                               href={`tel:${booking.assignment.drivers.phone}`}
-                              className="text-[#000B3B] hover:underline font-semibold tabular-nums mt-0.5 inline-block"
+                              className="text-[11px] text-[#000B3B] hover:underline font-semibold tabular-nums mt-0.5 inline-block truncate"
                             >
                               {booking.assignment.drivers.phone}
                             </a>
                           ) : (
-                            <span className="text-slate-600 font-semibold tabular-nums mt-0.5 inline-block">
+                            <span className="text-[11px] text-slate-600 font-semibold tabular-nums mt-0.5 inline-block truncate">
                               {formatPhoneForRole(booking.assignment.drivers.phone, adminRole)}
                             </span>
                           )
@@ -1471,6 +1863,8 @@ export default function BookingDetailPage() {
                             value={confirmDriverName}
                             onChange={(e) => setConfirmDriverName(e.target.value)}
                             placeholder="Driver full name"
+                            autoComplete="off"
+                            name="cj_driver_name_field"
                             className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
                           />
                         </div>
@@ -1487,7 +1881,8 @@ export default function BookingDetailPage() {
                                 ? formatPhoneForRole(booking.assignment.drivers.phone, adminRole)
                                 : "Driver phone number"
                             }
-                            autoComplete="off"
+                            autoComplete="new-password"
+                            name="cj_driver_phone_field"
                             className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
                           />
                           {!isSuperAdmin(adminRole) && confirmDriverPhone && (
@@ -1562,12 +1957,12 @@ export default function BookingDetailPage() {
 
                   {/* Clean Auto-Calculated Breakdown */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="rounded-xl bg-[#000B3B]/[0.03] border border-[#000B3B]/15 p-3.5">
-                      <span className="text-[11px] font-semibold text-[#000B3B]/75 block">
+                    <div className="rounded-xl bg-gradient-to-br from-[#000B3B]/[0.05] to-indigo-50/40 border border-[#000B3B]/15 p-3.5">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#000B3B]/70 block">
                         {isAutoEstimated ? "Expected Fare" : "Total Fare"}
                       </span>
                       {totalFareNum > 0 ? (
-                        <p className="text-xl font-bold text-[#000B3B] mt-1 tabular-nums tracking-tight">
+                        <p className="text-[22px] font-extrabold text-[#000B3B] mt-1 tabular-nums tracking-tight leading-none">
                           ₹{totalFareNum.toLocaleString("en-IN")}
                         </p>
                       ) : (
@@ -1580,15 +1975,15 @@ export default function BookingDetailPage() {
                         </button>
                       )}
                     </div>
-                    <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
-                      <span className="text-[11px] font-medium text-slate-500 block">10% Advance</span>
-                      <p className="text-xl font-bold text-slate-800 mt-1 tabular-nums tracking-tight">
+                    <div className="rounded-xl bg-emerald-50/55 border border-emerald-200/75 p-3.5">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-700/80 block">10% Advance</span>
+                      <p className="text-[22px] font-extrabold text-emerald-700 mt-1 tabular-nums tracking-tight leading-none">
                         {totalFareNum > 0 ? `₹${advance10.toLocaleString("en-IN")}` : "₹0"}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5">
-                      <span className="text-[11px] font-medium text-slate-500 block">90% Balance</span>
-                      <p className="text-xl font-bold text-slate-800 mt-1 tabular-nums tracking-tight">
+                    <div className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-3.5">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 block">90% Balance</span>
+                      <p className="text-[22px] font-extrabold text-slate-800 mt-1 tabular-nums tracking-tight leading-none">
                         {totalFareNum > 0 ? `₹${balance90.toLocaleString("en-IN")}` : "₹0"}
                       </p>
                     </div>
@@ -1634,16 +2029,16 @@ export default function BookingDetailPage() {
                           <label className="block text-[11px] font-semibold text-slate-500 mb-1">
                             Payment Method
                           </label>
-                          <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg">
-                            {(["UPI", "Cash", "Online"] as const).map((m) => (
+                          <div className="grid grid-cols-3 gap-1 bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl">
+                            {(["UPI", "Net Banking", "Credit or Debit"] as const).map((m) => (
                               <button
                                 key={m}
                                 type="button"
                                 onClick={() => setPaymentMode(m)}
-                                className={`py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                                className={`py-2 px-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer truncate ${
                                   paymentMode === m
-                                    ? "bg-white text-slate-900 shadow-2xs"
-                                    : "text-slate-500 hover:text-slate-800"
+                                    ? "bg-[#000B3B] text-white shadow-[0_3px_10px_-3px_rgba(0,11,59,0.45)]"
+                                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
                                 }`}
                               >
                                 {m}
@@ -1664,26 +2059,7 @@ export default function BookingDetailPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-                        <button
-                          type="button"
-                          disabled={saving}
-                          onClick={() =>
-                            patchBooking(
-                              {
-                                booking_status: "TRIP_COMPLETED",
-                                estimated_fare: String(totalFareNum || ""),
-                                completion_note: `${paymentMode}${completionNote ? ` · ${completionNote}` : ""}`,
-                              },
-                              `Trip ${code} marked Completed!`
-                            )
-                          }
-                          className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
-                        >
-                          <CheckCircle2 className="w-4 h-4" />
-                          Mark Trip Completed
-                        </button>
-
+                      <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                         {!isEditingAllocation && (
                           <button
                             type="button"
@@ -1738,6 +2114,7 @@ export default function BookingDetailPage() {
                     </div>
                   )}
                   </div>
+                  </div>
                 </div>
 
             </div>
@@ -1752,15 +2129,15 @@ export default function BookingDetailPage() {
                     .reverse();
 
                   return (
-                    <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col">
-                      <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                    <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-10px_rgba(15,23,42,0.09)] flex flex-col">
+                      <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/45">
                         <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-lg bg-[#000B3B]/8 text-[#000B3B] flex items-center justify-center">
+                          <span className="w-7 h-7 rounded-lg bg-white border border-amber-200/70 text-amber-600 flex items-center justify-center shadow-2xs">
                             <MessageSquare className="w-3.5 h-3.5" />
                           </span>
                           Notes &amp; Dispatch Remarks
                         </h2>
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 tabular-nums">
+                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200/80 text-slate-600 tabular-nums">
                           {supportNotes.length}{" "}
                           {supportNotes.length === 1 ? "note" : "notes"}
                         </span>
@@ -1783,7 +2160,7 @@ export default function BookingDetailPage() {
                               return (
                                 <div
                                   key={ev.id}
-                                  className="rounded-xl bg-slate-50/80 border border-slate-200/75 p-3 space-y-1.5"
+                                  className="rounded-xl bg-slate-50/75 border border-slate-200/80 p-3.5 space-y-1.5"
                                 >
                                   <div className="flex items-center justify-between gap-2 flex-wrap">
                                     <span
@@ -1848,10 +2225,10 @@ export default function BookingDetailPage() {
                 })()}
 
               {/* 1. ROUTE & SCHEDULE (EDITABLE) */}
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/85 p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-4">
-                  <div className="flex items-center justify-between">
+              <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col">
+                  <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-emerald-50/45 flex items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                      <span className="w-7 h-7 rounded-lg bg-white border border-emerald-200/70 text-emerald-600 flex items-center justify-center shadow-2xs">
                         <MapPin className="w-3.5 h-3.5" />
                       </span>
                       Route &amp; Schedule
@@ -1860,7 +2237,7 @@ export default function BookingDetailPage() {
                       <button
                         type="button"
                         onClick={() => setIsEditingRoute(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer transition-colors"
                       >
                         <Pencil className="w-3 h-3" />
                         Edit
@@ -1879,72 +2256,154 @@ export default function BookingDetailPage() {
                     )}
                   </div>
 
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
                   {!isEditingRoute ? (
-                    <>
-                      <div className="flex items-start gap-3">
-                        <div className="flex flex-col items-center pt-1.5 shrink-0">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                          <span className="w-px h-8 bg-slate-200 my-1" />
-                          <span className="w-2.5 h-2.5 rounded-xs bg-[#000B3B]" />
+                    <div className="space-y-4 flex-1 flex flex-col">
+                      {/* Optional Flight Badge only (removed redundant trip type / source badges) */}
+                      {booking.flight_number && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 tabular-nums">
+                            <Plane className="w-3.5 h-3.5" />
+                            Flight {booking.flight_number}
+                          </span>
                         </div>
-                        <div className="min-w-0 flex-1 space-y-3">
-                          <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
-                              Pickup
-                            </span>
-                            <p className="text-sm font-semibold text-slate-900">
-                              {booking.pickup_location || "Not set"}
-                            </p>
+                      )}
+
+                      {/* Animated Connected Pickup Address -> Drop Address Box */}
+                      <div className="relative rounded-xl bg-gradient-to-br from-slate-50/90 via-white to-emerald-50/35 border border-slate-200/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                        <div className="relative flex gap-3.5">
+                          {/* Animated vertical route track connecting Pickup & Drop icons */}
+                          <div className="flex flex-col items-center shrink-0">
+                            <div className="relative z-10 w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/90 text-emerald-600 flex items-center justify-center shadow-[0_2px_6px_rgba(16,185,129,0.18)]">
+                              <Navigation className="w-4 h-4" />
+                            </div>
+                            <div className="relative w-[3px] flex-1 min-h-[44px] my-1.5 rounded-full bg-gradient-to-b from-emerald-400 via-sky-400/70 to-[#000B3B]">
+                              {/* Soft pulsing glow behind the traveling beacon */}
+                              <motion.span
+                                aria-hidden="true"
+                                initial={{ top: "0%", opacity: 0.4, scale: 0.9 }}
+                                animate={{
+                                  top: ["0%", "100%"],
+                                  opacity: [0.3, 1, 1, 0.3],
+                                  scale: [0.9, 1.15, 1.15, 0.9],
+                                }}
+                                transition={{
+                                  duration: 2.0,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-emerald-400/35 blur-[2px] pointer-events-none"
+                              />
+                              {/* Crisp traveling beacon dot */}
+                              <motion.span
+                                aria-hidden="true"
+                                initial={{ top: "0%", opacity: 0.5 }}
+                                animate={{
+                                  top: ["0%", "100%"],
+                                  opacity: [0.5, 1, 1, 0.5],
+                                }}
+                                transition={{
+                                  duration: 2.0,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white shadow-[0_0_10px_rgba(16,185,129,0.95)] pointer-events-none"
+                              />
+                            </div>
+                            <div className="relative z-10 w-8 h-8 rounded-lg bg-[#000B3B]/[0.07] border border-[#000B3B]/20 text-[#000B3B] flex items-center justify-center shadow-[0_2px_6px_rgba(0,11,59,0.12)]">
+                              <Flag className="w-4 h-4" />
+                            </div>
                           </div>
-                          <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
-                              Drop
-                            </span>
-                            <p className="text-sm font-semibold text-slate-900">
-                              {booking.drop_location || "Not set"}
-                            </p>
+
+                          {/* Addresses aligned with their respective icon badges */}
+                          <div className="min-w-0 flex-1 flex flex-col justify-between gap-4 py-0.5">
+                            <div>
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">
+                                Pickup Address
+                              </span>
+                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5">
+                                {booking.pickup_location || "Not set"}
+                              </p>
+                            </div>
+                            <div className="pt-3 border-t border-dashed border-slate-200">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
+                                Drop Address
+                              </span>
+                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5">
+                                {booking.drop_location || "Not set"}
+                              </p>
+                            </div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-xs">
-                        <div>
-                          <span className="text-slate-400 block mb-0.5">Date</span>
-                          <span className="font-semibold text-slate-800 inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3 text-slate-400" />
-                            {formatScheduleDate(booking.travel_date)}
-                          </span>
+                      {/* Elevated Schedule, Vehicle & Flight Strip */}
+                      <div className="grid grid-cols-2 gap-2.5 text-xs">
+                        <div className="rounded-xl bg-slate-50/75 border border-slate-200/80 p-3 flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                            <Calendar className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                              Pickup Date
+                            </span>
+                            <span className="font-bold text-slate-900 block truncate mt-0.5">
+                              {formatScheduleDate(booking.travel_date)}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-slate-400 block mb-0.5">Time</span>
-                          <span className="font-semibold text-slate-800">
-                            {formatScheduleTime(booking.travel_time)}
-                          </span>
+                        <div className="rounded-xl bg-slate-50/75 border border-slate-200/80 p-3 flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                            <Clock className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                              Pickup Time
+                            </span>
+                            <span className="font-bold text-slate-900 tabular-nums block truncate mt-0.5">
+                              {formatScheduleTime(booking.travel_time)}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-slate-400 block mb-0.5">Vehicle</span>
-                          <span className="font-semibold text-slate-800">
-                            {booking.vehicle_category || "—"}
-                          </span>
+                        <div className="col-span-2 rounded-xl bg-gradient-to-r from-[#000B3B]/[0.04] via-slate-50/70 to-amber-50/35 border border-[#000B3B]/15 p-3.5 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 rounded-lg bg-white border border-slate-200/85 text-[#000B3B] flex items-center justify-center shrink-0 shadow-2xs">
+                              <Car className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                Vehicle &amp; Capacity
+                              </span>
+                              <span className="font-bold text-slate-900 block truncate mt-0.5">
+                                {booking.assignment?.vehicles?.model ?? booking.vehicle_category ?? "—"}
+                                {booking.assignment?.vehicles?.seating_capacity
+                                  ? ` · ${booking.assignment.vehicles.seating_capacity} seats`
+                                  : ""}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                              Category
+                            </span>
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white border border-slate-200/80 font-extrabold text-[#000B3B] text-[11px] mt-0.5">
+                              {booking.assignment?.vehicles?.category || booking.vehicle_category || "Pending"}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-slate-400 block mb-0.5">Flight / Pax</span>
-                          <span className="font-semibold text-slate-800 inline-flex items-center gap-1">
-                            {booking.flight_number ? (
-                              <>
-                                <Plane className="w-3 h-3 text-slate-400" />
-                                {booking.flight_number}
-                              </>
-                            ) : (
-                              <>
-                                <Users className="w-3 h-3 text-slate-400" />
-                                {booking.passengers ?? "—"} pax
-                              </>
-                            )}
-                          </span>
-                        </div>
+                        {booking.flight_number && (
+                          <div className="col-span-2 rounded-xl bg-sky-50/70 border border-sky-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11.5px]">
+                            <span className="inline-flex items-center gap-1.5 text-sky-700 font-semibold">
+                              <Plane className="w-3.5 h-3.5 text-sky-600" />
+                              Flight Number
+                            </span>
+                            <span className="font-bold tabular-nums text-sky-800">
+                              {booking.flight_number}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                    </>
+                    </div>
                   ) : (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2005,16 +2464,60 @@ export default function BookingDetailPage() {
                         </div>
                         <div>
                           <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                            Passengers
+                            Adults
                           </label>
                           <input
                             type="number"
-                            min={1}
-                            value={routeForm.passengers}
+                            min={0}
+                            value={routeForm.adults}
+                            onChange={(e) => {
+                              const nextAdults = e.target.value;
+                              const total =
+                                (parseInt(nextAdults, 10) || 0) +
+                                (parseInt(routeForm.children, 10) || 0);
+                              setRouteForm((p) => ({
+                                ...p,
+                                adults: nextAdults,
+                                passengers: String(total),
+                              }));
+                            }}
+                            className="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium tabular-nums"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                            Children
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            value={routeForm.children}
+                            onChange={(e) => {
+                              const nextChildren = e.target.value;
+                              const total =
+                                (parseInt(routeForm.adults, 10) || 0) +
+                                (parseInt(nextChildren, 10) || 0);
+                              setRouteForm((p) => ({
+                                ...p,
+                                children: nextChildren,
+                                passengers: String(total),
+                              }));
+                            }}
+                            className="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium tabular-nums"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                            Luggage (Bags)
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            value={routeForm.luggage}
                             onChange={(e) =>
-                              setRouteForm((p) => ({ ...p, passengers: e.target.value }))
+                              setRouteForm((p) => ({ ...p, luggage: e.target.value }))
                             }
-                            className="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium"
+                            className="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium tabular-nums"
                           />
                         </div>
                         <div>
@@ -2123,88 +2626,204 @@ export default function BookingDetailPage() {
                       </div>
                     </div>
                   )}
+                  </div>
                 </div>
             </div>
 
             {/* Activity Timeline */}
-                {/* Activity Timeline */}
-                <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col">
-                  <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                    <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
-                        <Clock className="w-3.5 h-3.5" />
-                      </span>
-                      Activity Timeline
-                    </h2>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 tabular-nums">
-                      {booking.events.length}
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    {booking.events.length === 0 ? (
-                      <p className="text-xs text-slate-400">
-                        No activity recorded yet.
-                      </p>
-                    ) : (
-                      <div className="space-y-4 border-l border-slate-200 ml-2 pl-4 max-h-[300px] overflow-y-auto pr-1">
-                        {[...booking.events].reverse().map((ev, i) => (
-                          <div key={ev.id} className="relative">
-                            <span
-                              className={`w-2.5 h-2.5 rounded-full absolute -left-[21.5px] top-1 ring-4 ring-white ${
-                                i === 0 ? "bg-[#000B3B]" : "bg-slate-300"
-                              }`}
-                            />
-                            <p className="text-xs font-semibold text-slate-800 leading-snug">
-                              {prettyEventAction(ev.action)}
-                            </p>
-                            <p className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
-                              {((ev.metadata?.role ?? ev.actor_role) || "admin")
-                                .replaceAll("_", " ")
-                                .replace(/\b\w/g, (c) => c.toUpperCase())}{" "}
-                              · {formatDateTime(ev.created_at)}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+            <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_20px_-8px_rgba(15,23,42,0.08)] flex flex-col">
+              <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 text-[#000B3B] flex items-center justify-center shadow-2xs">
+                    <Clock className="w-3.5 h-3.5" />
+                  </span>
+                  Activity Timeline
+                </h2>
+                <div className="flex items-center gap-2">
+                  <span className="hidden sm:inline text-[10.5px] font-medium text-slate-400">
+                    Latest first
+                  </span>
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200/80 text-slate-600 tabular-nums">
+                    {booking.events.length} {booking.events.length === 1 ? "event" : "events"}
+                  </span>
                 </div>
+              </div>
+              <div className="p-5 sm:p-6">
+                {booking.events.length === 0 ? (
+                  <div className="rounded-xl bg-slate-50/70 border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400 italic">
+                    No activity recorded yet.
+                  </div>
+                ) : (
+                  <div className="relative space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+                    <div className="absolute left-[11px] top-3 bottom-3 w-px bg-slate-200" />
+                    {[...booking.events].reverse().map((ev, i) => {
+                      const actionText = prettyEventAction(ev.action);
+                      const lower = actionText.toLowerCase();
+                      const roleRaw = ((ev.metadata?.role ?? ev.actor_role) || "admin")
+                        .replaceAll("_", " ")
+                        .replace(/\b\w/g, (c) => c.toUpperCase());
+                      const isSuper = (ev.metadata?.role ?? ev.actor_role) === "super_admin";
+                      const isCancel = lower.includes("cancel");
+                      const isComplete = lower.includes("complete") || lower.includes("advance paid");
+                      const isNote = lower.includes("note");
+                      const dotClass =
+                        i === 0
+                          ? "bg-[#000B3B] ring-[#000B3B]/15"
+                          : isCancel
+                          ? "bg-rose-500 ring-rose-500/15"
+                          : isComplete
+                          ? "bg-emerald-500 ring-emerald-500/15"
+                          : isNote
+                          ? "bg-amber-500 ring-amber-500/15"
+                          : "bg-indigo-500 ring-indigo-500/15";
 
-            {/* Bottom Action Bar with Cancel Booking */}
-            <div className="bg-white rounded-2xl border border-slate-200/85 px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]">
-              <span className="text-xs text-slate-500">
-                Need to cancel or reopen this booking? Changes are logged in the Activity Timeline.
-              </span>
-              {!isCancelled ? (
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() =>
-                    patchBooking(
-                      { booking_status: "CANCELLED" },
-                      `Booking ${code} cancelled.`
-                    )
-                  }
-                  className="px-4 py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-                >
-                  <XCircle className="w-3.5 h-3.5" />
-                  Cancel Booking
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() =>
-                    patchBooking(
-                      { booking_status: "BOOKING_RECEIVED" },
-                      `Booking ${code} reopened.`
-                    )
-                  }
-                  className="px-4 py-2 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-                >
-                  Reopen Booking
-                </button>
-              )}
+                      return (
+                        <div key={ev.id} className="relative flex items-start gap-3.5 pl-0.5">
+                          <span
+                            className={`relative z-10 mt-3 w-2.5 h-2.5 rounded-full shrink-0 ring-4 ${dotClass}`}
+                          />
+                          <div
+                            className={`flex-1 min-w-0 rounded-xl border px-3.5 py-2.5 transition-colors ${
+                              i === 0
+                                ? "bg-slate-50/90 border-slate-200/90"
+                                : "bg-white border-slate-100 hover:bg-slate-50/60 hover:border-slate-200/70"
+                            }`}
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <p className="text-[12.5px] font-semibold text-slate-800 leading-snug truncate">
+                                  {actionText}
+                                </p>
+                                {i === 0 && (
+                                  <span className="shrink-0 text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#000B3B] text-white">
+                                    Latest
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[11px] font-medium text-slate-400 tabular-nums shrink-0">
+                                {formatDateTime(ev.created_at)}
+                              </span>
+                            </div>
+                            <div className="mt-1.5 flex items-center gap-2">
+                              <span
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                  isSuper
+                                    ? "bg-indigo-50 text-indigo-700 border-indigo-200/80"
+                                    : roleRaw === "Customer"
+                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+                                    : "bg-slate-50 text-slate-600 border-slate-200/80"
+                                }`}
+                              >
+                                {roleRaw}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Bottom Booking Disposition Bar */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 px-6 sm:px-7 py-5 sm:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_14px_32px_-12px_rgba(15,23,42,0.12)]">
+              <div className="flex items-start gap-3.5">
+                <span className="w-11 h-11 rounded-xl bg-[#000B3B] text-[#FEC401] flex items-center justify-center shrink-0 shadow-[0_4px_12px_-3px_rgba(0,11,59,0.35)]">
+                  <ShieldCheck className="w-5 h-5" />
+                </span>
+                <div>
+                  <p className="text-[16px] font-extrabold text-slate-900 tracking-tight leading-snug">
+                    Please choose booking disposition status.
+                  </p>
+                  <p className="text-xs font-medium text-slate-500 mt-1">
+                    All status updates are permanently logged in the Activity Timeline.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3.5">
+                {!isCompleted && !isCancelled && (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() =>
+                      patchBooking(
+                        {
+                          booking_status: "TRIP_COMPLETED",
+                          estimated_fare: String(totalFareNum || ""),
+                          completion_note: `${paymentMode}${completionNote ? ` · ${completionNote}` : ""}`,
+                        },
+                        `Trip ${code} marked Completed!`
+                      )
+                    }
+                    className="group min-w-[240px] px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-left inline-flex items-center justify-between gap-4 cursor-pointer disabled:opacity-50 border border-emerald-700/60 shadow-[0_8px_20px_-6px_rgba(5,150,105,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-9 h-9 rounded-lg bg-emerald-700/60 border border-white/15 flex items-center justify-center shrink-0">
+                        <CheckCircle2 className="w-5 h-5 stroke-[2.25]" />
+                      </span>
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-[14px] font-extrabold tracking-tight">Trip Complete</span>
+                        <span className="text-[11px] font-medium text-emerald-100 mt-0.5">
+                          Mark booking finished
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-emerald-100 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
+                  </button>
+                )}
+                {!isCancelled ? (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() =>
+                      patchBooking(
+                        { booking_status: "CANCELLED" },
+                        `Booking ${code} cancelled.`
+                      )
+                    }
+                    className="group min-w-[240px] px-5 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-left inline-flex items-center justify-between gap-4 cursor-pointer disabled:opacity-50 border border-rose-700/60 shadow-[0_8px_20px_-6px_rgba(225,29,72,0.55),inset_0_1px_0_rgba(255,255,255,0.24)] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-9 h-9 rounded-lg bg-rose-700/60 border border-white/15 flex items-center justify-center shrink-0">
+                        <XCircle className="w-5 h-5 stroke-[2.25]" />
+                      </span>
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-[14px] font-extrabold tracking-tight">Cancel Booking</span>
+                        <span className="text-[11px] font-medium text-rose-100 mt-0.5">
+                          Close &amp; log cancellation
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-rose-100 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() =>
+                      patchBooking(
+                        { booking_status: "BOOKING_RECEIVED" },
+                        `Booking ${code} reopened.`
+                      )
+                    }
+                    className="group min-w-[240px] px-5 py-3.5 rounded-xl bg-[#000B3B] hover:bg-[#09185C] active:bg-[#050e33] text-white text-left inline-flex items-center justify-between gap-4 cursor-pointer disabled:opacity-50 border border-[#000B3B]/80 shadow-[0_8px_20px_-6px_rgba(0,11,59,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-9 h-9 rounded-lg bg-white/12 border border-white/15 text-[#FEC401] flex items-center justify-center shrink-0">
+                        <CheckCircle2 className="w-5 h-5 stroke-[2.25]" />
+                      </span>
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-[14px] font-extrabold tracking-tight">Reopen Booking</span>
+                        <span className="text-[11px] font-medium text-slate-200 mt-0.5">
+                          Restore to Received
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-[#FEC401] transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
+                  </button>
+                )}
+              </div>
             </div>
           </motion.div>
         )}

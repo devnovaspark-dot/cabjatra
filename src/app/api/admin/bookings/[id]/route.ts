@@ -91,13 +91,43 @@ export async function GET(
           }
     );
 
+    const eventsList = eventsRes.data ?? [];
+    // Resolve latest adults, children, luggage stored in booking_events.metadata
+    let latestAdults: number | null = null;
+    let latestChildren: number | null = null;
+    let latestLuggage: number | null = null;
+    for (let i = eventsList.length - 1; i >= 0; i--) {
+      const meta = (eventsList[i] as any)?.metadata;
+      if (meta && typeof meta === "object") {
+        if (latestAdults === null && typeof meta.adults === "number") {
+          latestAdults = meta.adults;
+        }
+        if (latestChildren === null && typeof meta.children === "number") {
+          latestChildren = meta.children;
+        }
+        if (latestLuggage === null && typeof meta.luggage === "number") {
+          latestLuggage = meta.luggage;
+        }
+      }
+    }
+
+    const totalPax = bookingRes.data.passengers ?? 1;
+    const resolvedAdults = latestAdults !== null ? latestAdults : totalPax;
+    const resolvedChildren = latestChildren !== null ? latestChildren : 0;
+    const resolvedLuggage = latestLuggage !== null ? latestLuggage : 0;
+
     return NextResponse.json({
       booking: {
         ...bookingRes.data,
         phone: allowRaw ? bookingRes.data.phone : maskPhone(bookingRes.data.phone),
         email: allowRaw ? bookingRes.data.email : maskEmail(bookingRes.data.email),
+        raw_phone: bookingRes.data.phone ?? null,
+        raw_email: bookingRes.data.email ?? null,
+        adults: resolvedAdults,
+        children: resolvedChildren,
+        luggage: resolvedLuggage,
         assignment: safeAssignment,
-        events: eventsRes.data ?? [],
+        events: eventsList,
       },
       partners: safePartners,
       fleet: safeFleet,
@@ -183,7 +213,21 @@ export async function PATCH(
       }
     }
 
-    if ("passengers" in body) {
+    const eventMeta: Record<string, any> = { role: actorRole };
+
+    if ("adults" in body || "children" in body || "luggage" in body) {
+      const ad = Math.max(0, Number(body.adults ?? 0) || 0);
+      const ch = Math.max(0, Number(body.children ?? 0) || 0);
+      const lg = Math.max(0, Number(body.luggage ?? 0) || 0);
+      if ("adults" in body) eventMeta.adults = ad;
+      if ("children" in body) eventMeta.children = ch;
+      if ("luggage" in body) eventMeta.luggage = lg;
+      if ("adults" in body || "children" in body) {
+        const sumPax = ad + ch;
+        updates.passengers = sumPax > 0 ? sumPax : current.passengers;
+      }
+      editedDetails = true;
+    } else if ("passengers" in body) {
       const p = Number(body.passengers);
       updates.passengers = !Number.isNaN(p) && p > 0 ? p : null;
       editedDetails = true;
@@ -370,7 +414,7 @@ export async function PATCH(
       new_status: updated.booking_status,
       action: actionLabel,
       actor_role: "admin",
-      metadata: { role: actorRole },
+      metadata: eventMeta,
     });
 
     if (eventErr) {

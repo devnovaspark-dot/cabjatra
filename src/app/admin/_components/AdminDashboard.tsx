@@ -39,6 +39,7 @@ import {
 import {
   ADMIN_AUTH_KEY,
   AdminRole,
+  formatBookingCode,
   formatEmailForRole,
   formatPhoneForRole,
   getRoleLabel,
@@ -469,6 +470,7 @@ export function AdminDashboard() {
       }
       if (!q) return true;
       return (
+        formatBookingCode(b.reference_code, b.draft_id).toLowerCase().includes(q) ||
         (b.reference_code ?? b.draft_id).toLowerCase().includes(q) ||
         (b.customer_name ?? "").toLowerCase().includes(q) ||
         (b.phone ?? "").toLowerCase().includes(q) ||
@@ -582,7 +584,7 @@ export function AdminDashboard() {
   };
 
   const displayCode = (b: LiveBooking) =>
-    b.reference_code ?? `DR-${b.draft_id.slice(0, 4).toUpperCase()}`;
+    formatBookingCode(b.reference_code, b.draft_id);
 
   return (
     <motion.div
@@ -766,7 +768,7 @@ export function AdminDashboard() {
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-4 sm:px-7 py-3">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] px-4 sm:px-7 py-3.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
@@ -911,9 +913,9 @@ export function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setIsNewBookingOpen(true)}
-                className="px-3.5 py-2 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#000B3B] to-[#0B2270] hover:from-[#09185C] hover:to-[#0F2C8C] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-[0_6px_16px_-6px_rgba(0,11,59,0.5)] transition-all hover:-translate-y-0.5 active:translate-y-0"
               >
-                <Plus className="w-3.5 h-3.5 text-[#FEC401]" />
+                <Plus className="w-3.5 h-3.5 text-[#FEC401]" strokeWidth={2.5} />
                 <span>New Booking</span>
               </button>
             </div>
@@ -940,7 +942,7 @@ export function AdminDashboard() {
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div ref={customPopoverRef} className="relative flex flex-wrap items-center gap-2">
                   {/* Refined Segmented Pill Bar */}
-                  <div className="inline-flex flex-wrap items-center gap-0.5 bg-slate-200/55 border border-slate-200/80 p-1 rounded-xl">
+                  <div className="inline-flex flex-wrap items-center gap-0.5 bg-white border border-slate-200/90 p-1 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
                     {(
                       [
                         { id: "all", label: "All Time" },
@@ -981,14 +983,14 @@ export function AdminDashboard() {
                               setIsCustomOpen(false);
                             }
                           }}
-                          className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
+                          className={`px-3.5 py-1.5 rounded-xl text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                             isActive
-                              ? "bg-white text-[#000B3B] font-bold shadow-[0_1px_3px_rgba(15,23,42,0.1)] ring-1 ring-slate-200/70"
-                              : "text-slate-600 font-medium hover:text-slate-900 hover:bg-white/50"
+                              ? "bg-[#000B3B] text-white font-bold shadow-[0_4px_12px_-4px_rgba(0,11,59,0.45)]"
+                              : "text-slate-600 font-medium hover:text-[#000B3B] hover:bg-slate-100/80"
                           }`}
                         >
                           {opt.id === "custom" && (
-                            <Calendar className={`w-3.5 h-3.5 ${isActive ? "text-[#000B3B]" : "text-slate-400"}`} />
+                            <Calendar className={`w-3.5 h-3.5 ${isActive ? "text-[#FEC401]" : "text-slate-400"}`} />
                           )}
                           <span>{customShortLabel}</span>
                         </button>
@@ -1240,22 +1242,23 @@ export function AdminDashboard() {
                   </AnimatePresence>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs font-medium text-slate-500 tabular-nums shadow-2xs">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-medium text-slate-500 tabular-nums shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>In view:</span>
-                  <strong className="text-[#000B3B] font-bold">{periodFilteredBookings.length}</strong>
+                  <strong className="text-[#000B3B] font-extrabold">{periodFilteredBookings.length}</strong>
                   <span>{periodFilteredBookings.length === 1 ? "booking" : "bookings"}</span>
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
                 {[
-                  { key: "INCOMPLETE_BOOKING" as StepStatus, label: "Incomplete", sub: "Step 01", count: counts.incomplete, icon: FileWarning, style: "bg-amber-50 text-amber-600 border-amber-100" },
-                  { key: "BOOKING_RECEIVED" as StepStatus, label: "Received", sub: "Step 02", count: counts.received, icon: Inbox, style: "bg-blue-50 text-blue-600 border-blue-100" },
-                  { key: "PARTNER_ASSIGNED" as StepStatus, label: "Partner", sub: "Step 03", count: counts.partner, icon: Building2, style: "bg-purple-50 text-purple-600 border-purple-100" },
-                  { key: "CAB_ALLOCATED" as StepStatus, label: "Cab Allocated", sub: "Step 04", count: counts.allocated, icon: Car, style: "bg-orange-50 text-orange-600 border-orange-100" },
-                  { key: "DETAILS_PARTIALLY_SHARED" as StepStatus, label: "P. Data Shared", sub: "Step 05", count: counts.partial, icon: Share2, style: "bg-teal-50 text-teal-600 border-teal-100" },
-                  { key: "BOOKING_CONFIRMED" as StepStatus, label: "10% Advance Paid", sub: "Step 06", count: counts.confirmed, icon: ShieldCheck, style: "bg-indigo-50 text-indigo-600 border-indigo-100" },
-                  { key: "TRIP_COMPLETED" as StepStatus, label: "Completed", sub: "Step 07", count: counts.completed, icon: Check, style: "bg-emerald-50 text-emerald-600 border-emerald-100" },
+                  { key: "INCOMPLETE_BOOKING" as StepStatus, label: "Incomplete", sub: "Step 01", count: counts.incomplete, icon: FileWarning, bar: "bg-amber-500", ring: "ring-amber-500/20", style: "bg-amber-50 text-amber-600 border-amber-200/70" },
+                  { key: "BOOKING_RECEIVED" as StepStatus, label: "Received", sub: "Step 02", count: counts.received, icon: Inbox, bar: "bg-blue-500", ring: "ring-blue-500/20", style: "bg-blue-50 text-blue-600 border-blue-200/70" },
+                  { key: "PARTNER_ASSIGNED" as StepStatus, label: "Partner", sub: "Step 03", count: counts.partner, icon: Building2, bar: "bg-purple-500", ring: "ring-purple-500/20", style: "bg-purple-50 text-purple-600 border-purple-200/70" },
+                  { key: "CAB_ALLOCATED" as StepStatus, label: "Cab Allocated", sub: "Step 04", count: counts.allocated, icon: Car, bar: "bg-orange-500", ring: "ring-orange-500/20", style: "bg-orange-50 text-orange-600 border-orange-200/70" },
+                  { key: "DETAILS_PARTIALLY_SHARED" as StepStatus, label: "P. Data Shared", sub: "Step 05", count: counts.partial, icon: Share2, bar: "bg-teal-500", ring: "ring-teal-500/20", style: "bg-teal-50 text-teal-600 border-teal-200/70" },
+                  { key: "BOOKING_CONFIRMED" as StepStatus, label: "10% Advance Paid", sub: "Step 06", count: counts.confirmed, icon: ShieldCheck, bar: "bg-indigo-500", ring: "ring-indigo-500/20", style: "bg-indigo-50 text-indigo-600 border-indigo-200/70" },
+                  { key: "TRIP_COMPLETED" as StepStatus, label: "Completed", sub: "Step 07", count: counts.completed, icon: Check, bar: "bg-emerald-500", ring: "ring-emerald-500/20", style: "bg-emerald-50 text-emerald-600 border-emerald-200/70" },
                 ].map((kpi) => {
                   const Icon = kpi.icon;
                   const selected = statusFilter === kpi.key;
@@ -1264,17 +1267,19 @@ export function AdminDashboard() {
                       key={kpi.key}
                       type="button"
                       onClick={() => setStatusFilter((prev) => (prev === kpi.key ? "all" : kpi.key))}
-                      className={`text-left rounded-xl border px-3 py-3 transition-all cursor-pointer bg-white hover:shadow-sm ${
-                        selected ? "border-[#000B3B] ring-1 ring-[#000B3B]" : "border-slate-200/90 hover:border-slate-300"
+                      className={`group text-left rounded-2xl border px-3.5 py-3.5 transition-all duration-200 cursor-pointer bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03),0_4px_14px_-6px_rgba(15,23,42,0.07)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(15,23,42,0.14)] ${
+                        selected
+                          ? "border-[#000B3B] ring-2 ring-[#000B3B]/15"
+                          : "border-slate-200/85 hover:border-slate-300"
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-1.5">
+                      <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <span className="text-[11px] font-semibold text-slate-500 block truncate">{kpi.label}</span>
-                          <span className="text-2xl font-bold text-slate-900 tabular-nums mt-1 block leading-none">{kpi.count}</span>
-                          <span className="text-[10.5px] text-slate-400 mt-1.5 block">{kpi.sub}</span>
+                          <span className="text-[26px] font-extrabold text-slate-900 tabular-nums mt-1.5 block leading-none tracking-tight">{kpi.count}</span>
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-2 block">{kpi.sub}</span>
                         </div>
-                        <div className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${kpi.style}`}>
+                        <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${kpi.style}`}>
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                       </div>
@@ -1297,8 +1302,8 @@ export function AdminDashboard() {
 
           {/* TAB: BOOKINGS / INCOMPLETE TABLE */}
           {(activeTab === "bookings" || activeTab === "incomplete") && (
-            <div className="bg-white rounded-xl border border-slate-200/85 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 flex flex-col gap-2.5 bg-slate-50/40">
+            <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03),0_10px_28px_-14px_rgba(15,23,42,0.1)]">
+              <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col gap-2.5 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/80">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {activeTab === "bookings" && (
@@ -1354,7 +1359,7 @@ export function AdminDashboard() {
                     )}
                   </div>
 
-                  <span className="text-[11px] font-semibold text-slate-400 tabular-nums ml-auto">
+                  <span className="text-[11px] font-semibold text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2.5 py-1 rounded-full tabular-nums ml-auto">
                     {visibleBookings.length} of {bookings.length} records
                   </span>
                 </div>
@@ -1375,15 +1380,15 @@ export function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full table-fixed min-w-[780px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200/80 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                      <th className="py-2.5 px-4 w-[18%] whitespace-nowrap">Booking</th>
-                      <th className="py-2.5 px-4 w-[20%] whitespace-nowrap">Customer</th>
-                      <th className="py-2.5 px-4 w-[32%] whitespace-nowrap">Route</th>
-                      <th className="py-2.5 px-4 w-[17%] whitespace-nowrap">Cab</th>
-                      <th className="py-2.5 px-4 w-[13%] text-right whitespace-nowrap">Status</th>
+                    <tr className="border-b border-slate-200/80 bg-slate-50/90 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                      <th className="py-3 px-5 w-[18%] whitespace-nowrap">Booking</th>
+                      <th className="py-3 px-4 w-[21%] whitespace-nowrap">Customer</th>
+                      <th className="py-3 px-4 w-[31%] whitespace-nowrap">Route</th>
+                      <th className="py-3 px-4 w-[17%] whitespace-nowrap">Cab</th>
+                      <th className="py-3 px-5 w-[13%] text-right whitespace-nowrap">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                  <tbody className="divide-y divide-slate-100/90 text-[13px]">
                     {loading ? (
                       <tr><td colSpan={5} className="py-12 text-center text-xs text-slate-400">Loading live data from Supabase...</td></tr>
                     ) : visibleBookings.length === 0 ? (
@@ -1391,39 +1396,71 @@ export function AdminDashboard() {
                     ) : (
                       visibleBookings.map((b) => {
                         const meta = STEP_META[b.booking_status] ?? STEP_META.INCOMPLETE_BOOKING;
+                        const displayName = b.customer_name || "Anonymous Visitor";
+                        const initials = displayName
+                          .split(" ")
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((p) => p[0]?.toUpperCase())
+                          .join("") || "?";
                         return (
-                          <tr key={b.id} onClick={() => router.push(`/admin/bookings/${b.id}`)} className="hover:bg-slate-50/80 cursor-pointer transition-colors">
-                            <td className="py-3.5 px-4 whitespace-nowrap">
-                              <span className="text-xs font-bold text-slate-900 tabular-nums block">{displayCode(b)}</span>
-                              <span className="text-[11px] text-slate-400 tabular-nums">{formatBookingDateTime(b.travel_date, b.travel_time)}</span>
+                          <tr
+                            key={b.id}
+                            onClick={() => router.push(`/admin/bookings/${b.id}`)}
+                            className="group hover:bg-indigo-50/35 cursor-pointer transition-colors"
+                          >
+                            <td className="py-3.5 px-5 whitespace-nowrap">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#000B3B]/[0.05] border border-[#000B3B]/10 text-[11.5px] font-bold text-[#000B3B] tabular-nums group-hover:bg-[#000B3B] group-hover:text-white group-hover:border-[#000B3B] transition-colors">
+                                {displayCode(b)}
+                              </span>
+                              <span className="text-[11px] text-slate-400 tabular-nums block mt-1">
+                                {formatBookingDateTime(b.travel_date, b.travel_time)}
+                              </span>
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
-                              <p className="font-semibold text-slate-900">{b.customer_name || "Anonymous Visitor"}</p>
-                              <p className="text-xs text-slate-500 tabular-nums">
-                                {b.phone ? formatPhoneForRole(b.phone, adminRole) : "No phone yet"}
-                              </p>
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200/80 text-[#000B3B] text-[11px] font-bold flex items-center justify-center shrink-0">
+                                  {initials}
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="font-semibold text-slate-900 truncate">{displayName}</p>
+                                  <p className="text-[11.5px] text-slate-500 tabular-nums">
+                                    {b.phone ? formatPhoneForRole(b.phone, adminRole) : "No phone yet"}
+                                  </p>
+                                </div>
+                              </div>
                             </td>
                             <td className="py-3.5 px-4 min-w-[240px] max-w-[300px]">
-                              <p className="text-xs font-medium text-slate-800 truncate">
-                                {b.pickup_location || "—"} <span className="text-slate-400">→</span> {b.drop_location || "—"}
+                              <p className="text-xs font-semibold text-slate-800 truncate">
+                                {b.pickup_location || "—"} <span className="text-emerald-500 font-bold mx-0.5">→</span> {b.drop_location || "—"}
                               </p>
-                              <p className="text-[11px] text-slate-500 mt-0.5">
-                                {b.vehicle_category || "Cab pending"}
-                                {b.estimated_fare ? ` · ₹${b.estimated_fare}` : ""}
-                              </p>
+                              <div className="flex items-center gap-1.5 mt-1">
+                                <span className="text-[11px] text-slate-500 truncate">
+                                  {b.vehicle_category || "Cab pending"}
+                                </span>
+                                {b.estimated_fare && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 text-[10.5px] font-bold text-[#000B3B] tabular-nums">
+                                    ₹{Number(b.estimated_fare).toLocaleString("en-IN")}
+                                  </span>
+                                )}
+                              </div>
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               {b.assignment?.vehicles ? (
                                 <div>
-                                  <p className="text-xs font-bold text-[#000B3B] tabular-nums">{b.assignment.vehicles.registration_number}</p>
-                                  <p className="text-[11px] text-slate-500">{b.assignment.vehicles.model}</p>
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#000B3B] tabular-nums shadow-2xs">
+                                    {b.assignment.vehicles.registration_number}
+                                  </span>
+                                  <p className="text-[11px] text-slate-500 mt-1">{b.assignment.vehicles.model}</p>
                                 </div>
                               ) : (
-                                <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-medium text-slate-500">Pending</span>
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/70 text-[11px] font-medium text-slate-500">
+                                  Pending
+                                </span>
                               )}
                             </td>
-                            <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                              <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.badgeBg} ${meta.badgeText} ${meta.badgeBorder}`}>
+                            <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border shadow-2xs ${meta.badgeBg} ${meta.badgeText} ${meta.badgeBorder}`}>
                                 <span className={`w-1.5 h-1.5 rounded-full ${meta.dotColor}`} />
                                 {meta.tag}
                               </span>

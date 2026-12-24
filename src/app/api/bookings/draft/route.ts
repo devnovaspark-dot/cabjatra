@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     // Never overwrite a booking that was already submitted
     const { data: existing } = await supabase
       .from("bookings")
-      .select("id, is_submitted, booking_status")
+      .select("id, reference_code, is_submitted, booking_status")
       .eq("draft_id", draftId)
       .maybeSingle();
 
@@ -59,8 +59,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ saved: false, reason: "already_submitted" }, { status: 200 });
     }
 
+    let referenceCode = existing?.reference_code ?? null;
+    if (!referenceCode) {
+      const { count } = await supabase
+        .from("bookings")
+        .select("id", { count: "exact", head: true });
+      referenceCode = `CJ-${1001 + (count ?? 0)}`;
+    }
+
     const payload = {
       draft_id: draftId,
+      reference_code: referenceCode,
       customer_name: customerName,
       phone,
       email: String(body.email ?? "").trim() || null,

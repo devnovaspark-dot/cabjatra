@@ -62,13 +62,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ booking: existing, alreadySubmitted: true });
     }
 
-    // Generate sequential CJ-XXXX reference code
-    const { count } = await supabase
-      .from("bookings")
-      .select("id", { count: "exact", head: true })
-      .not("reference_code", "is", null);
-
-    const referenceCode = `CJ-${1001 + (count ?? 0)}`;
+    // Generate or reuse sequential CJ-XXXX reference code
+    let referenceCode =
+      existing?.reference_code && /^(CJ|CB)-\d+$/i.test(existing.reference_code)
+        ? existing.reference_code.toUpperCase()
+        : null;
+    if (!referenceCode) {
+      const { count } = await supabase
+        .from("bookings")
+        .select("id", { count: "exact", head: true });
+      referenceCode = `CJ-${1001 + (count ?? 0)}`;
+    }
     const nowIso = new Date().toISOString();
 
     const payload = {
@@ -107,6 +111,11 @@ export async function POST(req: NextRequest) {
 
     if (error) throw error;
 
+    const totalPax = Number(body.passengers) || 1;
+    const adultsCount = body.adults !== undefined ? Number(body.adults) : totalPax;
+    const childrenCount = body.children !== undefined ? Number(body.children) : 0;
+    const luggageCount = body.luggage !== undefined ? Number(body.luggage) : 0;
+
     await supabase.from("booking_events").insert({
       booking_id: booking.id,
       previous_status: existing ? existing.booking_status : "INCOMPLETE_BOOKING",
@@ -115,6 +124,11 @@ export async function POST(req: NextRequest) {
         ? "Incomplete booking submitted by customer"
         : "Booking submitted by customer",
       actor_role: "customer",
+      metadata: {
+        adults: adultsCount,
+        children: childrenCount,
+        luggage: luggageCount,
+      },
     });
 
     return NextResponse.json({ booking }, { status: 201 });

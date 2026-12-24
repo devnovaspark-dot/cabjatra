@@ -403,6 +403,7 @@ function CabBookingContent() {
           trip_type: serviceType,
           vehicle_category: selectedVehicle.category,
           passengers: passengerCount,
+          luggage: luggageCount,
           flight_number: flightNumber.trim(),
           notes: specialRequests.trim(),
           estimated_fare: calculateEstimatedFare().total,

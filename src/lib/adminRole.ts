@@ -89,3 +89,27 @@ export function formatEmailForRole(
   if (!email) return "";
   return isSuperAdmin(role) ? String(email) : maskEmail(email);
 }
+
+/**
+ * Formats any booking / draft identifier cleanly as CJ-XXXX or CB-XXXX (digits only, never DR- or hex letters).
+ */
+export function formatBookingCode(
+  referenceCode?: string | null,
+  fallbackSeed?: string | null
+): string {
+  const ref = String(referenceCode ?? "").trim().toUpperCase();
+  if (/^(CJ|CB)-\d+$/.test(ref)) {
+    return ref;
+  }
+  const drDigits = ref.match(/^[A-Z]+-(\d+)$/);
+  if (drDigits) {
+    return `CJ-${drDigits[1]}`;
+  }
+  const seed = String(fallbackSeed ?? ref ?? "1000");
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const numeric = 1000 + (hash % 9000);
+  return `CJ-${numeric}`;
+}
