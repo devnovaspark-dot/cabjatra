@@ -11,6 +11,7 @@ import {
   Compass,
   Plane,
   ArrowRight,
+  ArrowLeftRight,
   ShieldCheck,
   CheckCircle2,
   Sparkles,
@@ -45,6 +46,21 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
   const [dropLocation, setDropLocation] = useState("Puri (Jagannath Temple / Beach)");
   const [pickupDate, setPickupDate] = useState(() => getTodayDate());
   const [pickupTime, setPickupTime] = useState("09:00");
+
+  const handleSwapLocations = () => {
+    const prevPickup = pickupCity;
+    const prevDrop = dropLocation;
+    setPickupCity(prevDrop);
+    setDropLocation(prevPickup);
+  };
+
+  const pickupOptions = ["Bhubaneswar", "Kataka", "Puri"];
+  const allPickupOptions = pickupOptions.includes(pickupCity)
+    ? pickupOptions
+    : [pickupCity, ...pickupOptions];
+  const allDestinationOptions = DESTINATION_OPTIONS.includes(dropLocation)
+    ? DESTINATION_OPTIONS
+    : [dropLocation, ...DESTINATION_OPTIONS];
 
   const handleStartBooking = (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,26 +148,58 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
         })}
       </div>
 
-      {/* Clean 5-Column Form Row: City | Package/Option | Destination | Date & Time | CTA */}
-      <form onSubmit={handleStartBooking} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-        {/* 1. City Dropdown */}
-        <div className="lg:col-span-2 space-y-1">
-          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#FEC401]" />
-            <span>City</span>
-          </label>
-          <select
-            value={pickupCity}
-            onChange={(e) => setPickupCity(e.target.value)}
-            className="w-full h-11 px-3 rounded-xl border border-white/20 bg-white text-xs font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
+      {/* Clean Form Row: Pickup | Swap | Destination | Package/Option | Date & Time | CTA */}
+      <form onSubmit={handleStartBooking} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        {/* 1 & 2. Pickup + Swap + Destination */}
+        <div className="sm:col-span-2 lg:col-span-5 grid grid-cols-[1fr_auto_1fr] gap-1.5 items-end">
+          <div className="space-y-1 min-w-0">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
+              <span className="truncate">Pickup</span>
+            </label>
+            <select
+              value={pickupCity}
+              onChange={(e) => setPickupCity(e.target.value)}
+              className="w-full h-11 px-2.5 rounded-xl border border-white/20 bg-white text-xs font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
+            >
+              {allPickupOptions.map((city) => (
+                <option key={city} value={city}>
+                  {city === "Kataka" ? "Kataka (Cuttack)" : city}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSwapLocations}
+            title="Swap pickup and drop"
+            aria-label="Swap pickup and drop locations"
+            className="h-9 w-9 mb-1 rounded-full bg-white/15 hover:bg-[#FEC401] text-[#FEC401] hover:text-[#001162] border border-white/25 hover:border-[#FEC401] flex items-center justify-center shrink-0 cursor-pointer transition-all active:scale-95"
           >
-            <option value="Bhubaneswar">Bhubaneswar</option>
-            <option value="Kataka">Kataka (Cuttack)</option>
-            <option value="Puri">Puri</option>
-          </select>
+            <ArrowLeftRight className="w-3.5 h-3.5" />
+          </button>
+
+          <div className="space-y-1 min-w-0">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#FEC401] shrink-0" />
+              <span className="truncate">Drop</span>
+            </label>
+            <select
+              value={dropLocation}
+              onChange={(e) => setDropLocation(e.target.value)}
+              className="w-full h-11 px-2.5 rounded-xl border border-white/20 bg-white text-xs font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
+            >
+              {allDestinationOptions.map((dest) => (
+                <option key={dest} value={dest}>
+                  {dest === "Kataka" ? "Kataka (Cuttack)" : dest}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* 2. Option / Package Dropdown */}
+        {/* 3. Option / Package Dropdown */}
         <div className="lg:col-span-2 space-y-1">
           <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#FEC401]" />
@@ -165,25 +213,6 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
             {subOptionsMap[serviceType].map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* 3. Destination Dropdown */}
-        <div className="lg:col-span-3 space-y-1">
-          <label className="text-[10px] font-bold uppercase tracking-wider text-[#FAF9F5] flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#FEC401]" />
-            <span>Destination</span>
-          </label>
-          <select
-            value={dropLocation}
-            onChange={(e) => setDropLocation(e.target.value)}
-            className="w-full h-11 px-3 rounded-xl border border-white/20 bg-white text-xs font-bold text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FEC401] cursor-pointer"
-          >
-            {DESTINATION_OPTIONS.map((dest) => (
-              <option key={dest} value={dest}>
-                {dest}
               </option>
             ))}
           </select>

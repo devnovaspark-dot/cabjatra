@@ -15,6 +15,14 @@ export const VehicleFleetSection: React.FC = () => {
     ? VEHICLE_FLEET
     : VEHICLE_FLEET.filter((v) => v.category === activeCategory);
 
+  const bestForMap: Record<string, string> = {
+    hatchback: "Solo rides & quick city errands",
+    sedan: "Couples, BBI airport & Puri trips",
+    suv: "Small families & weekend getaways",
+    "large-car": "Families of 6–7 & temple tours",
+    "mini-bus": "Group tours, weddings & corporate",
+  };
+
   return (
     <section className="py-8 sm:py-12 lg:py-14 bg-[#F2F5F2] border-b border-[#E5EAE5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,14 +63,22 @@ export const VehicleFleetSection: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-5">
           {filteredVehicles.map((vehicle) => {
             const compactModels = vehicle.models.replace(/, /g, " • ");
-            return (
+            const bestForMap: Record<string, string> = {
+    hatchback: "Solo rides & quick city errands",
+    sedan: "Couples, BBI airport & Puri trips",
+    suv: "Small families & weekend getaways",
+    "large-car": "Families of 6–7 & temple tours",
+    "mini-bus": "Group tours, weddings & corporate",
+  };
+
+  return (
               <div
                 key={vehicle.id}
                 className="rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between bg-white border border-[#E2E8E2] shadow-sm"
               >
                 <div>
-                  {/* Real Commercial Vehicle Showcase (Compact on Mobile) */}
-                  <div className="relative h-32 sm:h-48 w-full bg-gradient-to-b from-[#FAF9F5] to-[#E8EFE8] overflow-hidden border-b border-[#D6E0D6]">
+                  {/* Real Commercial Vehicle Showcase (Tightened Balance) */}
+                  <div className="relative h-32 sm:h-40 w-full bg-gradient-to-b from-[#FAF9F5] to-[#E8EFE8] overflow-hidden border-b border-[#D6E0D6]">
                     <Image
                       src={vehicle.image}
                       alt={`${vehicle.name} - ${vehicle.models}`}
@@ -92,6 +108,9 @@ export const VehicleFleetSection: React.FC = () => {
                       </h3>
                       <p className="text-[10.5px] sm:text-[11px] text-[#556464] font-medium mt-0.5 truncate">
                         {compactModels}
+                      </p>
+                      <p className="text-[10.5px] sm:text-[11px] font-semibold text-[#02146B] mt-1.5 truncate">
+                        Best for: {bestForMap[vehicle.id] ?? bestForMap[vehicle.category.toLowerCase().replace(/\s+/g, "-")] ?? "Comfortable AC rides"}
                       </p>
                     </div>
 
