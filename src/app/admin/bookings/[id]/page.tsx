@@ -2445,7 +2445,7 @@ export default function BookingDetailPage() {
 
                         <div>
                           <label className="block text-[11px] font-semibold text-emerald-700 mb-1">
-                            Pickup Address (After Support Call)
+                            Pickup Address
                           </label>
                           <textarea
                             rows={2}
@@ -2459,7 +2459,7 @@ export default function BookingDetailPage() {
                         </div>
                         <div>
                           <label className="block text-[11px] font-semibold text-[#000B3B] mb-1">
-                            Drop Address (After Support Call)
+                            Drop Address
                           </label>
                           <textarea
                             rows={2}
