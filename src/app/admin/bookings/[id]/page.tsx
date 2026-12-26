@@ -1378,41 +1378,6 @@ export default function BookingDetailPage() {
                         </div>
                       </div>
 
-                      {/* Cab, Driver & Fare Summary inside Customer Details */}
-                      <div className="rounded-xl bg-slate-50/85 border border-slate-200/80 p-2 grid grid-cols-3 gap-2 text-[11px]">
-                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
-                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Cab</span>
-                          <p className="font-bold text-slate-900 mt-1 truncate tabular-nums">
-                            {booking.assignment?.vehicles?.registration_number ?? booking.vehicle_category ?? "Pending"}
-                          </p>
-                          <p className="text-[10.5px] text-slate-500 truncate mt-0.5">
-                            {booking.assignment?.vehicles?.model ?? "Not allocated"}
-                          </p>
-                        </div>
-                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
-                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Driver</span>
-                          <p className="font-bold text-slate-900 mt-1 truncate">
-                            {booking.assignment?.drivers?.full_name ?? "Pending"}
-                          </p>
-                          <p className="text-[10.5px] text-slate-500 truncate tabular-nums mt-0.5">
-                            {booking.assignment?.drivers?.phone
-                              ? isSuperAdmin(adminRole) || revealPhone
-                                ? booking.assignment.drivers.phone
-                                : formatPhoneForRole(booking.assignment.drivers.phone, adminRole)
-                              : "—"}
-                          </p>
-                        </div>
-                        <div className="rounded-lg bg-white border border-slate-200/70 p-2.5 shadow-2xs min-w-0">
-                          <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block">Fare</span>
-                          <p className="font-extrabold text-[#000B3B] mt-1 tabular-nums">
-                            {totalFareNum > 0 ? `₹${totalFareNum.toLocaleString("en-IN")}` : "—"}
-                          </p>
-                          <p className="text-[10.5px] text-emerald-700 font-semibold truncate tabular-nums mt-0.5">
-                            {totalFareNum > 0 ? `Adv ₹${advance10.toLocaleString("en-IN")}` : "Pending"}
-                          </p>
-                        </div>
-                      </div>
-
                       <div className="pt-1 flex-1 flex flex-col">
                         <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Customer Notes</span>
                         <p className="text-slate-600 bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/75 flex-1 min-h-[68px] leading-relaxed">
@@ -2347,7 +2312,7 @@ export default function BookingDetailPage() {
                               <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">
                                 Pickup Address
                               </span>
-                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5">
+                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5 break-words whitespace-pre-wrap">
                                 {booking.pickup_location || "Not set"}
                               </p>
                             </div>
@@ -2355,7 +2320,7 @@ export default function BookingDetailPage() {
                               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
                                 Drop Address
                               </span>
-                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5">
+                              <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5 break-words whitespace-pre-wrap">
                                 {booking.drop_location || "Not set"}
                               </p>
                             </div>
@@ -2432,31 +2397,33 @@ export default function BookingDetailPage() {
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 gap-3">
                         <div>
                           <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                            Pickup Location
+                            Pickup Address (Full)
                           </label>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={routeForm.pickup_location}
                             onChange={(e) =>
                               setRouteForm((p) => ({ ...p, pickup_location: e.target.value }))
                             }
-                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
+                            placeholder="e.g. House/Flat No., Street, Landmark, City"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] resize-none"
                           />
                         </div>
                         <div>
                           <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                            Drop Location
+                            Drop Address (Full)
                           </label>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={routeForm.drop_location}
                             onChange={(e) =>
                               setRouteForm((p) => ({ ...p, drop_location: e.target.value }))
                             }
-                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
+                            placeholder="e.g. House/Flat No., Street, Landmark, City"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] resize-none"
                           />
                         </div>
                       </div>
