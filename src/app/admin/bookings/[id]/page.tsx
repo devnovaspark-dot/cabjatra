@@ -2015,18 +2015,18 @@ export default function BookingDetailPage() {
 
                   {!isCompleted && !isCancelled ? (
                     <div className="pt-3 border-t border-slate-100 space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="space-y-3">
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                          <label className="block text-[11px] font-semibold text-slate-500 mb-1.5">
                             Payment Method
                           </label>
-                          <div className="grid grid-cols-3 gap-1 bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl">
+                          <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-1.5 bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl">
                             {(["UPI", "Net Banking", "Credit or Debit"] as const).map((m) => (
                               <button
                                 key={m}
                                 type="button"
                                 onClick={() => setPaymentMode(m)}
-                                className={`py-2 px-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer truncate ${
+                                className={`flex-1 min-w-fit py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-center ${
                                   paymentMode === m
                                     ? "bg-[#000B3B] text-white shadow-[0_3px_10px_-3px_rgba(0,11,59,0.45)]"
                                     : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
