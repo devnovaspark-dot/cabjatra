@@ -2323,7 +2323,6 @@ export default function BookingDetailPage() {
                               </p>
                               {booking.exact_pickup_address && (
                                 <p className="text-[11.5px] font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 rounded-lg px-2.5 py-1.5 mt-1.5 break-words whitespace-pre-wrap">
-                                  <span className="font-bold">Exact:</span>{" "}
                                   {booking.exact_pickup_address}
                                 </p>
                               )}
@@ -2337,7 +2336,6 @@ export default function BookingDetailPage() {
                               </p>
                               {booking.exact_drop_address && (
                                 <p className="text-[11.5px] font-medium text-[#000B3B] bg-slate-100/90 border border-slate-200/80 rounded-lg px-2.5 py-1.5 mt-1.5 break-words whitespace-pre-wrap">
-                                  <span className="font-bold">Exact:</span>{" "}
                                   {booking.exact_drop_address}
                                 </p>
                               )}
@@ -2447,7 +2445,7 @@ export default function BookingDetailPage() {
 
                         <div>
                           <label className="block text-[11px] font-semibold text-emerald-700 mb-1">
-                            Exact Pickup Address (After Support Call)
+                            Pickup Address (After Support Call)
                           </label>
                           <textarea
                             rows={2}
@@ -2461,7 +2459,7 @@ export default function BookingDetailPage() {
                         </div>
                         <div>
                           <label className="block text-[11px] font-semibold text-[#000B3B] mb-1">
-                            Exact Drop Address (After Support Call)
+                            Drop Address (After Support Call)
                           </label>
                           <textarea
                             rows={2}
