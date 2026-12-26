@@ -98,6 +98,8 @@ interface DetailedBooking {
   adults?: number | null;
   children?: number | null;
   luggage?: number | null;
+  exact_pickup_address?: string | null;
+  exact_drop_address?: string | null;
   raw_phone?: string | null;
   raw_email?: string | null;
   flight_number: string | null;
@@ -387,6 +389,8 @@ export default function BookingDetailPage() {
   const [routeForm, setRouteForm] = useState({
     pickup_location: "",
     drop_location: "",
+    exact_pickup_address: "",
+    exact_drop_address: "",
     travel_date: "",
     travel_time: "",
     trip_type: "outstation",
@@ -424,6 +428,8 @@ export default function BookingDetailPage() {
       setRouteForm({
         pickup_location: b.pickup_location ?? "",
         drop_location: b.drop_location ?? "",
+        exact_pickup_address: b.exact_pickup_address ?? "",
+        exact_drop_address: b.exact_drop_address ?? "",
         travel_date: b.travel_date ?? "",
         travel_time: b.travel_time ? b.travel_time.slice(0, 5) : "",
         trip_type: b.trip_type ?? "outstation",
@@ -2315,6 +2321,12 @@ export default function BookingDetailPage() {
                               <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5 break-words whitespace-pre-wrap">
                                 {booking.pickup_location || "Not set"}
                               </p>
+                              {booking.exact_pickup_address && (
+                                <p className="text-[11.5px] font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 rounded-lg px-2.5 py-1.5 mt-1.5 break-words whitespace-pre-wrap">
+                                  <span className="font-bold">Exact:</span>{" "}
+                                  {booking.exact_pickup_address}
+                                </p>
+                              )}
                             </div>
                             <div className="pt-3 border-t border-dashed border-slate-200">
                               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
@@ -2323,6 +2335,12 @@ export default function BookingDetailPage() {
                               <p className="text-[13.5px] font-bold text-slate-900 leading-snug mt-0.5 break-words whitespace-pre-wrap">
                                 {booking.drop_location || "Not set"}
                               </p>
+                              {booking.exact_drop_address && (
+                                <p className="text-[11.5px] font-medium text-[#000B3B] bg-slate-100/90 border border-slate-200/80 rounded-lg px-2.5 py-1.5 mt-1.5 break-words whitespace-pre-wrap">
+                                  <span className="font-bold">Exact:</span>{" "}
+                                  {booking.exact_drop_address}
+                                </p>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -2398,32 +2416,61 @@ export default function BookingDetailPage() {
                   ) : (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                              Pickup Location (Booking)
+                            </label>
+                            <input
+                              type="text"
+                              value={routeForm.pickup_location}
+                              onChange={(e) =>
+                                setRouteForm((p) => ({ ...p, pickup_location: e.target.value }))
+                              }
+                              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/70 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#000B3B]"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                              Drop Location (Booking)
+                            </label>
+                            <input
+                              type="text"
+                              value={routeForm.drop_location}
+                              onChange={(e) =>
+                                setRouteForm((p) => ({ ...p, drop_location: e.target.value }))
+                              }
+                              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/70 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#000B3B]"
+                            />
+                          </div>
+                        </div>
+
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                            Pickup Address (Full)
+                          <label className="block text-[11px] font-semibold text-emerald-700 mb-1">
+                            Exact Pickup Address (After Support Call)
                           </label>
                           <textarea
                             rows={2}
-                            value={routeForm.pickup_location}
+                            value={routeForm.exact_pickup_address}
                             onChange={(e) =>
-                              setRouteForm((p) => ({ ...p, pickup_location: e.target.value }))
+                              setRouteForm((p) => ({ ...p, exact_pickup_address: e.target.value }))
                             }
-                            placeholder="e.g. House/Flat No., Street, Landmark, City"
-                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] resize-none"
+                            placeholder="e.g. House/Flat No., Street, Landmark, Gate No."
+                            className="w-full px-3 py-2 rounded-lg border border-emerald-200/90 bg-emerald-50/30 text-xs font-medium focus:bg-white focus:outline-none focus:border-emerald-600 resize-none"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                            Drop Address (Full)
+                          <label className="block text-[11px] font-semibold text-[#000B3B] mb-1">
+                            Exact Drop Address (After Support Call)
                           </label>
                           <textarea
                             rows={2}
-                            value={routeForm.drop_location}
+                            value={routeForm.exact_drop_address}
                             onChange={(e) =>
-                              setRouteForm((p) => ({ ...p, drop_location: e.target.value }))
+                              setRouteForm((p) => ({ ...p, exact_drop_address: e.target.value }))
                             }
-                            placeholder="e.g. House/Flat No., Street, Landmark, City"
-                            className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] resize-none"
+                            placeholder="e.g. Hotel/Flat No., Street, Landmark, Gate No."
+                            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#000B3B] resize-none"
                           />
                         </div>
                       </div>

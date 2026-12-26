@@ -104,10 +104,12 @@ export async function GET(
     );
 
     const eventsList = eventsRes.data ?? [];
-    // Resolve latest adults, children, luggage stored in booking_events.metadata
+    // Resolve latest adults, children, luggage, and exact pickup/drop addresses stored in booking_events.metadata
     let latestAdults: number | null = null;
     let latestChildren: number | null = null;
     let latestLuggage: number | null = null;
+    let latestExactPickup: string | null = null;
+    let latestExactDrop: string | null = null;
     for (let i = eventsList.length - 1; i >= 0; i--) {
       const meta = (eventsList[i] as any)?.metadata;
       if (meta && typeof meta === "object") {
@@ -119,6 +121,18 @@ export async function GET(
         }
         if (latestLuggage === null && typeof meta.luggage === "number") {
           latestLuggage = meta.luggage;
+        }
+        if (
+          latestExactPickup === null &&
+          typeof meta.exact_pickup_address === "string"
+        ) {
+          latestExactPickup = meta.exact_pickup_address;
+        }
+        if (
+          latestExactDrop === null &&
+          typeof meta.exact_drop_address === "string"
+        ) {
+          latestExactDrop = meta.exact_drop_address;
         }
       }
     }
@@ -142,6 +156,8 @@ export async function GET(
         adults: resolvedAdults,
         children: resolvedChildren,
         luggage: resolvedLuggage,
+        exact_pickup_address: latestExactPickup ?? "",
+        exact_drop_address: latestExactDrop ?? "",
         assignment: safeAssignment,
         events: eventsList,
       },
@@ -272,6 +288,16 @@ export async function PATCH(
     // Optional append-only Support Team Note (preserves customer note in bookings.notes)
     if (typeof body.support_note === "string" && body.support_note.trim()) {
       actionLabel = `Support Note: ${body.support_note.trim()}`;
+    }
+
+    // Optional Exact Pickup / Drop Addresses confirmed by Customer Support (kept separate from main booking route)
+    if (typeof body.exact_pickup_address === "string") {
+      eventMeta.exact_pickup_address = body.exact_pickup_address.trim();
+      editedDetails = true;
+    }
+    if (typeof body.exact_drop_address === "string") {
+      eventMeta.exact_drop_address = body.exact_drop_address.trim();
+      editedDetails = true;
     }
 
     // Optional estimated/final fare update
