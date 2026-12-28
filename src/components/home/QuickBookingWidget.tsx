@@ -151,7 +151,7 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
                   setServiceType(tab.id);
                   setSubOption(tab.defaultSub);
                 }}
-                className={`py-2 px-1 sm:py-2.5 sm:px-3 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 select-none cursor-pointer transition-colors border ${
+                className={`py-2 px-1 sm:py-2.5 sm:px-3 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 select-none cursor-pointer transition-colors border-2 ${
                   isActive
                     ? "bg-[#000B3B] text-white border-[#FEC401]"
                     : "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#000B3B] border-[#FEC401]"
