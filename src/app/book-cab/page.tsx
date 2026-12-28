@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   ArrowRight,
   ArrowLeft,
+  ArrowLeftRight,
   MessageSquare,
   Phone,
   User,
@@ -21,7 +22,11 @@ import {
   Printer,
   Copy,
   Check,
+  CheckCircle2,
   ChevronDown,
+  Loader2,
+  MapPin,
+  Sparkles,
   Train,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/data/company";
@@ -94,8 +99,8 @@ function CabBookingContent() {
   const [passengerName, setPassengerName] = useState("");
   const [passengerPhone, setPassengerPhone] = useState("");
   const [passengerEmail, setPassengerEmail] = useState("");
-  const [passengerCount, setPassengerCount] = useState(2);
-  const [luggageCount, setLuggageCount] = useState(2);
+  const [passengerCount, setPassengerCount] = useState(0);
+  const [luggageCount, setLuggageCount] = useState(0);
   const [specialRequests, setSpecialRequests] = useState("");
 
   // WhatsApp Consent (Un-preselected)
@@ -177,6 +182,24 @@ function CabBookingContent() {
     }
   };
 
+  const handleSwapRoute = () => {
+    const prevFrom = pickupCity;
+    const prevTo = dropLocation;
+    if (!prevTo.trim()) return;
+    setIsCustomDrop(false);
+    setPickupCity(prevTo);
+    setDropLocation(prevFrom);
+  };
+
+  const allStep1PickupOptions = (CITY_OPTIONS as readonly string[]).includes(pickupCity)
+    ? (CITY_OPTIONS as readonly string[])
+    : [pickupCity, ...CITY_OPTIONS];
+  const allStep1DropOptions = (DESTINATION_OPTIONS as readonly string[]).includes(dropLocation)
+    ? (DESTINATION_OPTIONS as readonly string[])
+    : dropLocation
+      ? [dropLocation, ...DESTINATION_OPTIONS]
+      : (DESTINATION_OPTIONS as readonly string[]);
+
   const goToStep = (target: number) => {
     setSlideDir(target >= currentStep ? "next" : "prev");
     setCurrentStep(target);
@@ -198,6 +221,24 @@ function CabBookingContent() {
       setSelectedVehicleId("sedan");
     }
   }, [serviceType, selectedVehicleId, displayedVehicles]);
+
+  // Auto-select the best fitting cab if user increases passengers beyond current cab capacity
+  useEffect(() => {
+    const current = displayedVehicles.find((v) => v.id === selectedVehicleId);
+    if (current && current.passengers < passengerCount) {
+      const nextFit = displayedVehicles.find((v) => v.passengers >= passengerCount);
+      if (nextFit) setSelectedVehicleId(nextFit.id);
+    }
+  }, [passengerCount, displayedVehicles, selectedVehicleId]);
+
+  const recommendedVehicleId =
+    passengerCount > 0
+      ? displayedVehicles.find(
+          (v) => v.passengers >= passengerCount && v.luggage >= luggageCount
+        )?.id ??
+        displayedVehicles.find((v) => v.passengers >= passengerCount)?.id ??
+        displayedVehicles[displayedVehicles.length - 1]?.id
+      : null;
 
   const selectedVehicle =
     displayedVehicles.find((v) => v.id === selectedVehicleId) ||
@@ -454,7 +495,7 @@ function CabBookingContent() {
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#0F172A] overflow-hidden pb-14 sm:pb-20 print:min-h-0 print:pb-0 print:bg-white print:overflow-visible">
       {/* Top Header with Smiling Traveler & Cab Background */}
-      <div className="relative overflow-hidden pt-28 sm:pt-30 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
+      <div className="relative overflow-hidden pt-24 sm:pt-26 pb-9 px-4 sm:px-6 lg:px-8 border-b border-[#FEC401]/30 print:hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/banner copy 2.webp"
@@ -549,10 +590,13 @@ function CabBookingContent() {
             }`}
           >
             <div className="space-y-5">
-            <div className="flex items-center justify-between flex-wrap gap-2">
+            <div>
               <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
                 Select City &amp; Booking Purpose
               </h2>
+              <p className="text-xs text-[#64748B] mt-0.5">
+                Choose your trip type, route &amp; pickup time.
+              </p>
             </div>
 
             {/* 4 Purpose Options matching FRD */}
@@ -596,7 +640,7 @@ function CabBookingContent() {
                     onChange={(e) => handleCityChange(e.target.value)}
                     className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
                   >
-                    {CITY_OPTIONS.map((city) => (
+                    {allStep1PickupOptions.map((city) => (
                       <option key={city} value={city}>
                         {city}
                       </option>
@@ -720,7 +764,7 @@ function CabBookingContent() {
                       }}
                       className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
                     >
-                      {DESTINATION_OPTIONS.map((dest) => (
+                      {allStep1DropOptions.map((dest) => (
                         <option key={dest} value={dest}>
                           {dest}
                         </option>
@@ -796,12 +840,22 @@ function CabBookingContent() {
             {/* Destination Dropdown (Always Visible when not already shown in Outstation col) */}
             {serviceType !== "outstation" && (
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
-                  {serviceType === "transfer"
-                    ? transferDirection === "pickup"
-                      ? "Drop Destination"
-                      : "Pickup Area / Landmark"
-                    : "Destination / Key Areas (Optional)"}
+                <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center justify-between gap-2">
+                  <span>
+                    {serviceType === "transfer"
+                      ? transferDirection === "pickup"
+                        ? "Drop Destination"
+                        : "Pickup Area / Landmark"
+                      : "Destination / Key Areas (Optional)"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleSwapRoute}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-[#FEC401] text-[#000B3B] border border-[#CBD5E1] hover:border-[#FEC401] text-[10px] font-bold transition cursor-pointer shadow-2xs"
+                  >
+                    <ArrowLeftRight className="w-3 h-3" />
+                    <span>Swap</span>
+                  </button>
                 </label>
                 <div className="relative">
                   <select
@@ -817,7 +871,7 @@ function CabBookingContent() {
                     }}
                     className="w-full h-11 pl-3.5 pr-9 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] appearance-none cursor-pointer"
                   >
-                    {DESTINATION_OPTIONS.map((dest) => (
+                    {allStep1DropOptions.map((dest) => (
                       <option key={dest} value={dest}>
                         {dest}
                       </option>
@@ -904,7 +958,7 @@ function CabBookingContent() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+                className="w-full py-3.5 rounded-2xl bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-colors cursor-pointer"
               >
                 <span>Continue to Choose Cab</span>
                 <ArrowRight className="w-4 h-4" />
@@ -921,54 +975,139 @@ function CabBookingContent() {
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div>
+            <div className="space-y-3">
+              <div className="min-w-0">
                 <h2 className="text-lg sm:text-xl font-bold font-display text-[#000B3B]">
                   Select Your Commercial Cab
                 </h2>
-                <p className="text-xs text-[#64748B]">
-                  {tripSummaryLabel} • {formatDateDMY(pickupDate)}
+                <p className="text-xs text-[#64748B] flex items-center flex-wrap gap-1.5 mt-0.5">
+                  <MapPin className="w-3 h-3 text-[#02146B] shrink-0" />
+                  <span>{tripSummaryLabel} • {formatDateDMY(pickupDate)}</span>
+                  <button
+                    type="button"
+                    onClick={() => goToStep(1)}
+                    className="text-[11px] font-bold text-[#02146B] underline hover:text-[#000B3B] cursor-pointer"
+                  >
+                    Change
+                  </button>
                 </p>
               </div>
-              <div className="flex items-center gap-2 bg-[#F1F5F9] px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-bold">
-                <Users className="w-3.5 h-3.5 text-[#02146B]" />
-                <button
-                  type="button"
-                  onClick={() => setPassengerCount(Math.max(1, passengerCount - 1))}
-                  className="w-5 h-5 rounded bg-white border border-[#CBD5E1] cursor-pointer"
-                >
-                  -
-                </button>
-                <span>{passengerCount} Pax</span>
-                <button
-                  type="button"
-                  onClick={() => setPassengerCount(Math.min(17, passengerCount + 1))}
-                  className="w-5 h-5 rounded bg-white border border-[#CBD5E1] cursor-pointer"
-                >
-                  +
-                </button>
+
+              {/* Highlighted Passengers & Luggage Selector Bar */}
+              <div
+                className={`rounded-2xl border-2 p-3 sm:p-3.5 transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 ${
+                  formErrors.passengers
+                    ? "bg-rose-50/70 border-rose-400"
+                    : passengerCount === 0
+                      ? "bg-amber-50/80 border-[#FEC401] shadow-[0_4px_16px_-6px_rgba(254,196,1,0.45)]"
+                      : "bg-[#F8FAFC] border-[#000B3B]/15"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-[#000B3B] text-[#FEC401] flex items-center justify-center shrink-0">
+                    <Users className="w-3.5 h-3.5" />
+                  </span>
+                  <div className="leading-tight">
+                    <span className="text-xs font-extrabold text-[#000B3B] block">
+                      Select Passengers &amp; Luggage
+                    </span>
+                    <span className={`text-[10.5px] font-semibold block ${formErrors.passengers ? "text-rose-600" : "text-[#64748B]"}`}>
+                      {formErrors.passengers || "Tap + to choose travellers & bags"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                  <div className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-bold shadow-2xs">
+                    <Users className="w-3.5 h-3.5 text-[#02146B]" />
+                    <button
+                      type="button"
+                      aria-label="Decrease passengers"
+                      onClick={() => setPassengerCount(Math.max(0, passengerCount - 1))}
+                      className="w-6 h-6 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] text-[#000B3B] font-extrabold cursor-pointer flex items-center justify-center"
+                    >
+                      −
+                    </button>
+                    <span className="min-w-[44px] text-center tabular-nums text-[#000B3B]">
+                      {passengerCount} Pax
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase passengers"
+                      onClick={() => {
+                        setPassengerCount(Math.min(17, passengerCount + 1));
+                        if (formErrors.passengers) {
+                          setFormErrors((prev) => ({ ...prev, passengers: "" }));
+                        }
+                      }}
+                      className="w-6 h-6 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-[#FEC401] font-extrabold cursor-pointer flex items-center justify-center"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-bold shadow-2xs">
+                    <Briefcase className="w-3.5 h-3.5 text-[#02146B]" />
+                    <button
+                      type="button"
+                      aria-label="Decrease bags"
+                      onClick={() => setLuggageCount(Math.max(0, luggageCount - 1))}
+                      className="w-6 h-6 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] text-[#000B3B] font-extrabold cursor-pointer flex items-center justify-center"
+                    >
+                      −
+                    </button>
+                    <span className="min-w-[50px] text-center tabular-nums text-[#000B3B]">
+                      {luggageCount} Bags
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase bags"
+                      onClick={() => setLuggageCount(Math.min(15, luggageCount + 1))}
+                      className="w-6 h-6 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-[#FEC401] font-extrabold cursor-pointer flex items-center justify-center"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="space-y-2">
               {displayedVehicles.map((v) => {
                 const isSelected = selectedVehicleId === v.id;
+                const isRecommended = v.id === recommendedVehicleId;
+                const tooSmall = v.passengers < passengerCount;
                 return (
                   <button
                     key={v.id}
                     type="button"
+                    disabled={tooSmall}
                     onClick={() => setSelectedVehicleId(v.id)}
-                    className={`w-full p-2.5 sm:p-3 rounded-2xl border text-left transition-all flex items-center gap-3.5 cursor-pointer ${
-                      isSelected
-                        ? "border-[#000B3B] bg-[#FAF9F5] ring-2 ring-[#FEC401] shadow-sm"
-                        : "border-[#E2E8F0] bg-white hover:border-[#FEC401]/70"
+                    className={`w-full p-2.5 sm:p-3 rounded-2xl border text-left transition-all flex items-center gap-3.5 ${
+                      tooSmall
+                        ? "border-[#E2E8F0] bg-slate-50/70 opacity-55 cursor-not-allowed"
+                        : isSelected
+                          ? "border-[#000B3B] bg-[#FAF9F5] ring-2 ring-[#FEC401] shadow-sm cursor-pointer"
+                          : "border-[#E2E8F0] bg-white hover:border-[#FEC401]/70 cursor-pointer"
                     }`}
                   >
                     <div className="relative w-20 h-14 rounded-xl overflow-hidden bg-[#F1F5F9] shrink-0">
                       <Image src={v.image} alt={v.name} fill className="object-contain p-1" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-sm font-bold text-[#0F172A] block truncate">{v.name}</span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-bold text-[#0F172A] truncate">{v.name}</span>
+                        {isRecommended && !tooSmall && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEC401]/25 text-[#000B3B] text-[9.5px] font-extrabold uppercase tracking-wide">
+                            <Sparkles className="w-2.5 h-2.5" />
+                            Best Fit
+                          </span>
+                        )}
+                        {tooSmall && (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[9.5px] font-bold">
+                            Max {v.passengers} seats
+                          </span>
+                        )}
+                      </div>
                       <p className="text-[11px] text-[#64748B] truncate">{v.models}</p>
                       <div className="flex items-center gap-3 mt-1 text-[10.5px] font-semibold text-[#475569]">
                         <span className="flex items-center gap-1">
@@ -979,6 +1118,15 @@ function CabBookingContent() {
                         </span>
                         <span className="text-[#16A34A]">Chilled AC</span>
                       </div>
+                    </div>
+                    <div
+                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                        isSelected
+                          ? "bg-[#000B3B] text-[#FEC401] shadow-sm"
+                          : "border-2 border-[#CBD5E1] bg-white"
+                      }`}
+                    >
+                      {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                     </div>
                   </button>
                 );
@@ -996,8 +1144,18 @@ function CabBookingContent() {
               </button>
               <button
                 type="button"
-                onClick={() => goToStep(3)}
-                className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
+                onClick={() => {
+                  if (passengerCount < 1) {
+                    setFormErrors((prev) => ({
+                      ...prev,
+                      passengers: "Please select at least 1 passenger to continue.",
+                    }));
+                    return;
+                  }
+                  setFormErrors((prev) => ({ ...prev, passengers: "" }));
+                  goToStep(3);
+                }}
+                className="flex-1 py-3.5 rounded-2xl bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-colors cursor-pointer"
               >
                 <span>Continue</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1015,45 +1173,35 @@ function CabBookingContent() {
               slideDir === "next" ? "animate-step-next" : "animate-step-prev"
             }`}
           >
-            {/* Compact Inline Trip Summary Banner */}
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#000B3B] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FEC401] font-bold">
+            {/* Clean Inline Trip Summary Banner */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#000B3B] to-[#0B2270] text-white flex items-start sm:items-center justify-between gap-3 text-xs shadow-sm">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FEC401]/20 text-[#FEC401] text-[10px] font-extrabold uppercase tracking-wider">
                     {selectedVehicle.name} • {passengerCount} Pax
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => goToStep(1)}
-                    className="text-[10px] font-semibold text-white/70 hover:text-[#FEC401] underline cursor-pointer"
-                  >
-                    Edit
-                  </button>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-white/80 font-medium">
+                    <Calendar className="w-3 h-3 text-[#FEC401]" />
+                    {formatDateDMY(pickupDate)} · {formatTimeAMPM(pickupTime)}
+                  </span>
                 </div>
-                <strong className="text-sm font-bold block leading-snug">{tripSummaryLabel}</strong>
-                <span className="text-[11px] text-white/75 block">
-                  {formatDateDMY(pickupDate)} at {formatTimeAMPM(pickupTime)}
-                </span>
+                <strong className="text-sm sm:text-[15px] font-bold block leading-snug text-white">
+                  {tripSummaryLabel}
+                </strong>
               </div>
-              <div className="shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/15 sm:pl-4 sm:text-right">
-                <span className="text-xs font-bold text-[#FEC401] block">
-                  Fare shared on WhatsApp
-                </span>
-                <span className="text-[10.5px] text-[#4ADE80] font-semibold block mt-0.5">
-                  No payment now
-                </span>
-              </div>
+              <button
+                type="button"
+                onClick={() => goToStep(1)}
+                className="shrink-0 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white hover:text-[#FEC401] transition cursor-pointer"
+              >
+                Edit
+              </button>
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">
-                  Passenger &amp; Contact Details
-                </h2>
-                <span className="text-[11px] text-[#64748B]">
-                  Voucher &amp; driver details sent via WhatsApp
-                </span>
-              </div>
+              <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">
+                Passenger &amp; Contact Details
+              </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
@@ -1064,8 +1212,14 @@ function CabBookingContent() {
                     <User className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5" />
                     <input
                       type="text"
+                      autoComplete="name"
                       value={passengerName}
-                      onChange={(e) => setPassengerName(e.target.value)}
+                      onChange={(e) => {
+                        setPassengerName(e.target.value);
+                        if (formErrors.name) {
+                          setFormErrors((prev) => ({ ...prev, name: "" }));
+                        }
+                      }}
                       placeholder="Enter your full name"
                       className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                     />
@@ -1085,12 +1239,18 @@ function CabBookingContent() {
                     </span>
                     <input
                       type="tel"
+                      autoComplete="tel-national"
                       inputMode="numeric"
                       maxLength={10}
                       value={passengerPhone}
-                      onChange={(e) => setPassengerPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPassengerPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
+                        if (formErrors.phone) {
+                          setFormErrors((prev) => ({ ...prev, phone: "" }));
+                        }
+                      }}
                       placeholder="10-digit mobile number"
-                      className="w-full h-full px-3 bg-transparent text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
+                      className="w-full h-full px-3 bg-transparent text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none tabular-nums"
                     />
                   </div>
                   {formErrors.phone && (
@@ -1100,70 +1260,57 @@ function CabBookingContent() {
               </div>
             </div>
 
-            {/* Optional Details Toggle */}
-            <div>
-              <button
-                type="button"
-                onClick={() => setShowOptionalDetails(!showOptionalDetails)}
-                className="text-xs font-semibold text-[#02146B] hover:text-[#000B3B] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-150 ${showOptionalDetails ? "rotate-180" : ""}`}
+            {/* Optional Trip Details (Always Visible) */}
+            <div className="space-y-2">
+              <p className="text-[11px] font-bold text-[#475569] uppercase tracking-wider">
+                Trip Details
+              </p>
+              <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="relative">
+                  <Mail className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-3 pointer-events-none" />
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    value={passengerEmail}
+                    onChange={(e) => setPassengerEmail(e.target.value)}
+                    placeholder="Email"
+                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={pickupAddress}
+                  onChange={(e) => setPickupAddress(e.target.value)}
+                  placeholder="Pickup landmark / hotel"
+                  className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                 />
-                <span>
-                  {showOptionalDetails
-                    ? "Hide Optional Trip Details"
-                    : "Add Email, Pickup Landmark, Flight/Train No. or Notes (Optional)"}
-                </span>
-              </button>
-
-              {showOptionalDetails && (
-                <div className="mt-2.5 p-3 rounded-xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div className="relative">
-                    <Mail className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-3 pointer-events-none" />
-                    <input
-                      type="email"
-                      value={passengerEmail}
-                      onChange={(e) => setPassengerEmail(e.target.value)}
-                      placeholder="Email (optional)"
-                      className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
-                    />
-                  </div>
+                {serviceType === "transfer" ? (
                   <input
                     type="text"
-                    value={pickupAddress}
-                    onChange={(e) => setPickupAddress(e.target.value)}
-                    placeholder="Pickup landmark / hotel"
+                    value={flightNumber}
+                    onChange={(e) => setFlightNumber(e.target.value)}
+                    placeholder="Flight / Train No."
                     className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                   />
-                  {serviceType === "transfer" ? (
-                    <input
-                      type="text"
-                      value={flightNumber}
-                      onChange={(e) => setFlightNumber(e.target.value)}
-                      placeholder="Flight / Train No."
-                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
-                    />
-                  ) : (
-                    <input
-                      type="text"
-                      value={specialRequests}
-                      onChange={(e) => setSpecialRequests(e.target.value)}
-                      placeholder="Notes for driver"
-                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
-                    />
-                  )}
-                  {serviceType === "transfer" && (
-                    <input
-                      type="text"
-                      value={specialRequests}
-                      onChange={(e) => setSpecialRequests(e.target.value)}
-                      placeholder="Special notes for driver"
-                      className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition sm:col-span-3"
-                    />
-                  )}
-                </div>
-              )}
+                ) : (
+                  <input
+                    type="text"
+                    value={specialRequests}
+                    onChange={(e) => setSpecialRequests(e.target.value)}
+                    placeholder="Notes for driver"
+                    className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                  />
+                )}
+                {serviceType === "transfer" && (
+                  <input
+                    type="text"
+                    value={specialRequests}
+                    onChange={(e) => setSpecialRequests(e.target.value)}
+                    placeholder="Special notes for driver"
+                    className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition sm:col-span-3"
+                  />
+                )}
+              </div>
             </div>
 
             <WhatsAppConsentCheckbox
@@ -1177,22 +1324,41 @@ function CabBookingContent() {
               error={consentError}
             />
 
-            <div className="pt-2 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => goToStep(2)}
-                className="px-5 py-3.5 rounded-2xl border border-[#CBD5E1] text-[#0F172A] font-bold text-xs inline-flex items-center gap-1.5 hover:bg-[#FAF9F5] transition cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back</span>
-              </button>
-              <button
-                type="submit"
-                className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#000B3B] font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(254,196,1,0.35)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer"
-              >
-                <span>Confirm Cab Reservation</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            {formErrors.submit && (
+              <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                {formErrors.submit}
+              </div>
+            )}
+
+            <div className="pt-2 space-y-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  disabled={isSubmittingBooking}
+                  onClick={() => goToStep(2)}
+                  className="px-5 py-3.5 rounded-2xl border border-[#CBD5E1] text-[#0F172A] font-bold text-xs inline-flex items-center gap-1.5 hover:bg-[#FAF9F5] transition cursor-pointer disabled:opacity-50"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmittingBooking}
+                  className="flex-1 py-3.5 rounded-2xl bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {isSubmittingBooking ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Confirming Booking...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Confirm Cab Reservation</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </form>
         )}
@@ -1202,81 +1368,109 @@ function CabBookingContent() {
           <>
             <div
               key="step-4"
-              className="print:hidden w-full max-w-lg mx-auto bg-white rounded-3xl p-5 sm:p-6 border border-[#D5DDD5] shadow-2xl space-y-3.5 text-center animate-step-next mt-4"
+              className="print:hidden w-full max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_20px_50px_-16px_rgba(0,11,59,0.16)] space-y-5 text-center animate-step-next mt-4"
             >
               <GlassCelebrationOrb size="md" />
-              <div className="space-y-1">
-                <h2 className="text-xl sm:text-2xl font-bold font-display text-[#0F172A]">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Booking Request Logged
+                </span>
+                <h2 className="text-2xl sm:text-[26px] font-bold font-display text-[#000B3B] tracking-tight">
                   Thank You, {passengerName || "Esteemed Traveler"}!
                 </h2>
-                <p className="text-xs text-[#556464]">
-                  Your cab reservation is logged. We&apos;ll confirm your driver on WhatsApp shortly.
+                <p className="text-xs sm:text-[13px] text-[#64748B] max-w-md mx-auto leading-relaxed">
+                  We&apos;ve received your trip request and will share your driver details on WhatsApp shortly.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#D5DDD5] bg-[#FAF9F5] overflow-hidden text-left text-xs">
-                <div className="bg-[#02146B] text-white px-4 py-2.5 flex items-center justify-between">
+              {/* Boarding-Pass Style Receipt Card */}
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#FAF9F5] overflow-hidden text-left shadow-sm">
+                <div className="bg-gradient-to-r from-[#000B3B] to-[#0B2270] text-white px-5 py-3.5 flex items-center justify-between gap-3">
                   <BrandLogo size="sm" variant="light" showTagline={false} />
-                  <div className="flex items-center gap-1.5 bg-black/30 px-2.5 py-1 rounded-lg border border-white/15">
-                    <span className="text-[9px] text-[#A7F3D0] uppercase">Ref:</span>
-                    <strong className="font-mono text-xs text-[#FAF9F5] font-black">{bookingReference}</strong>
+                  <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+                    <span className="text-[9.5px] text-[#FEC401] uppercase font-bold tracking-wider">Ref</span>
+                    <strong className="font-mono text-xs sm:text-[13px] text-white font-black tracking-wide">
+                      {bookingReference}
+                    </strong>
                     <button
                       type="button"
                       onClick={handleCopyRef}
-                      className="p-0.5 text-[#FEC401] hover:text-white cursor-pointer"
+                      aria-label="Copy booking reference"
+                      className="p-0.5 text-[#FEC401] hover:text-white cursor-pointer transition-colors"
                     >
-                      {copiedRef ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedRef ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
 
-                <div className="p-4 grid grid-cols-2 gap-3 divide-x divide-[#E5ECE5]">
-                  <div className="space-y-1.5">
-                    <div>
-                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Trip</span>
-                      <strong className="text-xs font-bold text-[#0F172A] block truncate">
-                        {tripSummaryLabel}
-                      </strong>
-                    </div>
-                    <div>
-                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Schedule</span>
-                      <span className="text-xs font-semibold text-[#02146B] block">
-                        {formatDateDMY(pickupDate)} at {formatTimeAMPM(pickupTime)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[9px] text-[#8A9797] block uppercase font-bold">Vehicle</span>
-                      <span className="text-xs font-semibold text-[#0F172A] block">{selectedVehicle.name}</span>
-                    </div>
+                {/* Full Route Header (Never Truncated) */}
+                <div className="px-5 py-4 bg-white border-b border-dashed border-[#CBD5E1] relative">
+                  <span className="absolute -left-2 -bottom-2 w-4 h-4 rounded-full bg-white border border-[#E2E8F0]" />
+                  <span className="absolute -right-2 -bottom-2 w-4 h-4 rounded-full bg-white border border-[#E2E8F0]" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] block">
+                    Trip Route
+                  </span>
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#000B3B] leading-snug mt-1">
+                    {tripSummaryLabel}
+                  </p>
+                </div>
+
+                {/* Clean 3-Column Trip Specs */}
+                <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="rounded-xl bg-white border border-[#E2E8F0] p-3">
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#64748B] block">
+                      Schedule
+                    </span>
+                    <strong className="text-xs font-bold text-[#000B3B] block mt-1 tabular-nums">
+                      {formatDateDMY(pickupDate)}
+                    </strong>
+                    <span className="text-[11px] font-semibold text-[#475569] block mt-0.5 tabular-nums">
+                      {formatTimeAMPM(pickupTime)}
+                    </span>
                   </div>
-                  <div className="pl-3 space-y-1.5 flex flex-col justify-center">
-                    <div className="bg-[#F1F5F9] p-2.5 rounded-lg border border-[#C1DAD7]">
-                      <span className="text-[9px] font-bold text-[#02146B] block uppercase">Tariff &amp; Confirmation</span>
-                      <strong className="text-xs font-extrabold text-[#02146B] block mt-0.5">
-                        Shared on WhatsApp
-                      </strong>
-                      <span className="text-[10px] text-[#64748B] block mt-0.5">
-                        Advance only after driver confirmation
-                      </span>
-                    </div>
+
+                  <div className="rounded-xl bg-white border border-[#E2E8F0] p-3">
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#64748B] block">
+                      Cab Category
+                    </span>
+                    <strong className="text-xs font-bold text-[#000B3B] block mt-1">
+                      {selectedVehicle.name}
+                    </strong>
+                    <span className="text-[11px] font-medium text-[#64748B] block mt-0.5">
+                      {passengerCount} Pax · {luggageCount} Bags
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/75 p-3">
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700 block">
+                      Confirmation
+                    </span>
+                    <strong className="text-xs font-bold text-emerald-900 block mt-1">
+                      Via WhatsApp
+                    </strong>
+                    <span className="text-[10.5px] font-medium text-emerald-700/90 block mt-0.5">
+                      Driver details soon
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-1 flex items-center justify-center gap-2">
+              {/* Action Buttons */}
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
                 <Link
                   href="/"
-                  className="px-4 py-2.5 rounded-xl bg-[#FAF9F5] hover:bg-[#EEF2EE] border border-[#D5DDD5] text-[#0F172A] font-bold text-xs transition"
+                  className="h-11 px-5 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#0F172A] font-bold text-xs inline-flex items-center justify-center transition"
                 >
                   Home
                 </Link>
                 <button
                   type="button"
                   onClick={() => typeof window !== "undefined" && window.print()}
-                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#D5DDD5] text-[#02146B] font-bold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="h-11 px-5 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#CBD5E1] text-[#000B3B] font-bold text-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Print Receipt</span>
+                  <Printer className="w-4 h-4" />
+                  <span>Print Voucher</span>
                 </button>
                 <a
                   href={`${COMPANY_CONFIG.contact.whatsAppLink}?text=${encodeURIComponent(
@@ -1284,7 +1478,7 @@ function CabBookingContent() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-xl bg-[#02146B] hover:bg-[#001162] text-white font-bold text-xs inline-flex items-center gap-1.5 transition"
+                  className="h-11 px-6 rounded-xl bg-gradient-to-r from-[#000B3B] to-[#0B2270] hover:from-[#09185C] hover:to-[#0F2C8C] text-white font-bold text-xs inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(0,11,59,0.5)] transition hover:-translate-y-0.5"
                 >
                   <MessageSquare className="w-4 h-4 text-[#FEC401]" />
                   <span>WhatsApp Dispatch</span>
@@ -1314,11 +1508,8 @@ function CabBookingContent() {
                   <div className="flex items-start justify-between pb-3.5 border-b-2 border-[#000B3B]">
                     <div>
                       <BrandLogo size="md" variant="dark" showTagline={false} />
-                      <h2 className="text-xs font-black font-display text-[#000B3B] uppercase tracking-wider mt-1.5">
-                        Official Travel Voucher &amp; Tax Receipt
-                      </h2>
-                      <p className="text-[10px] font-medium text-[#64748B]">
-                        CabJatra Mobility Services &bull; Odisha Commercial Tourist Fleet
+                      <p className="text-xs font-bold text-[#000B3B] mt-1.5">
+                        Booking Confirmation
                       </p>
                     </div>
                     <div className="text-right">
@@ -1367,12 +1558,12 @@ function CabBookingContent() {
                     </div>
                     <div className="border border-[#CBD5E1] rounded-xl p-2.5 bg-white space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-[#64748B]">Tariff Quote:</span>
-                        <strong className="text-[#000B3B]">Confirmed on WhatsApp</strong>
+                        <span className="text-[#64748B]">Booking Status:</span>
+                        <strong className="text-[#000B3B]">Request Logged</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#15803D]">Advance Deposit:</span>
-                        <strong className="text-[#15803D]">After driver allocation</strong>
+                        <span className="text-[#15803D]">Confirmation:</span>
+                        <strong className="text-[#15803D]">Via WhatsApp</strong>
                       </div>
                     </div>
                   </div>

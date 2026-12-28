@@ -195,7 +195,7 @@ export const HeroSection: React.FC = () => {
   const currentMilestone = PASSING_MILESTONES[milestoneIndex];
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[92dvh] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
+    <section className="relative text-white overflow-hidden min-h-[590px] sm:min-h-[100dvh] lg:h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-24 pb-7 sm:pb-8 border-b border-[#FEC401]/35 select-none transition-colors duration-1000 bg-[#000B3B]">
       
       {/* =========================================================================
           LAYER 1: FULL REALISTIC ODISHA SKY & ATMOSPHERE (SPANS ENTIRE BACKGROUND)
@@ -396,38 +396,38 @@ export const HeroSection: React.FC = () => {
       {/* =========================================================================
           LAYER 2: HERO HEADLINE, EXACT COPY, PRIMARY CTA & CARDLESS DURATION ROW
           ========================================================================= */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-2 sm:space-y-4 mt-1 sm:mt-0">
+      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 w-full text-center space-y-2.5 sm:space-y-4 mt-4 sm:mt-0">
         {/* Soft radial contrast scrim (invisible edges, improves legibility across all sky times) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,11,59,0.42)_0%,transparent_72%)]"
         />
 
-        <h1 className="text-[30px] sm:text-[54px] lg:text-[62px] font-extrabold font-display tracking-[-0.02em] text-white leading-[1.08] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] max-w-3xl mx-auto">
+        <h1 className="text-[30px] sm:text-[54px] lg:text-[62px] font-bold font-display tracking-[-0.02em] text-white leading-[1.08] max-w-3xl mx-auto">
           Book your cab{" "}
-          <span className="bg-gradient-to-r from-[#FEF08A] via-[#FEC401] to-[#F59E0B] bg-clip-text text-transparent">
+          <span className="text-[#FEC401]">
             hassle-free.
           </span>
         </h1>
 
-        <p className="text-[13px] sm:text-[17px] text-[#F1F5F9]/90 max-w-md sm:max-w-2xl mx-auto font-normal tracking-[0.005em] leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+        <p className="text-[13px] sm:text-[17px] text-[#F1F5F9]/90 max-w-md sm:max-w-2xl mx-auto font-normal leading-relaxed">
           No cancellation, no surge price and no last-minute change of schedule.
         </p>
 
-        <p className="text-[13px] sm:text-[17px] font-medium text-white/95 tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+        <p className="text-[13px] sm:text-[17px] font-medium text-white/95">
           Book your cab with{" "}
-          <span className="font-extrabold text-[#FEC401]">Cab Jatra</span> now.
+          <span className="font-semibold text-[#FEC401]">Cab Jatra</span> now.
         </p>
 
         {/* Primary CTA Button */}
         <div className="pt-1 sm:pt-1.5 flex justify-center">
           <Link
             href="/book-cab"
-            className="w-auto px-7 sm:px-10 py-2.5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] text-[#001162] font-extrabold text-[13px] sm:text-base inline-flex items-center justify-center gap-2 sm:gap-2.5 shadow-[0_8px_28px_rgba(254,196,1,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] ring-4 ring-[#FEC401]/20 hover:ring-[#FEC401]/35 hover:brightness-105 active:scale-[0.98] transition-all group cursor-pointer border border-[#FEC401]/70"
+            className="w-auto px-7 sm:px-9 py-2.5 sm:py-3 rounded-full bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-[13px] sm:text-[15px] inline-flex items-center justify-center gap-2 transition-colors active:scale-[0.98] group cursor-pointer"
           >
-            <Car className="w-4 h-4 sm:w-5 sm:h-5 text-[#001162]" />
+            <Car className="w-4 h-4 sm:w-5 sm:h-5 text-[#000B3B]" />
             <span>Book a Cab</span>
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#001162] group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#000B3B] transition-transform duration-150 group-hover:translate-x-0.5" />
           </Link>
         </div>
 

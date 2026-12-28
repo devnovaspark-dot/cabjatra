@@ -23,6 +23,7 @@ interface MobilityVertical {
   id: string;
   num: string;
   title: string;
+  shortLabel: string;
   shortTag: string;
   tagline: string;
   description: string;
@@ -41,6 +42,7 @@ const VERTICALS: MobilityVertical[] = [
     id: "airport",
     num: "01",
     title: "Airport Radar Transfers",
+    shortLabel: "Airport",
     shortTag: "BBI Radar Tracked",
     tagline: "Live flight-radar synchronized meet & greet at Biju Patnaik Airport (BBI)",
     description:
@@ -63,6 +65,7 @@ const VERTICALS: MobilityVertical[] = [
     id: "outstation",
     num: "02",
     title: "Outstation Highway Corridors",
+    shortLabel: "Outstation",
     shortTag: "NH-16 & NH-316",
     tagline: "Point-to-point intercity highway journeys with verified commercial drivers",
     description:
@@ -85,6 +88,7 @@ const VERTICALS: MobilityVertical[] = [
     id: "hourly",
     num: "03",
     title: "Hourly Cab & Driver Standby",
+    shortLabel: "Hourly",
     shortTag: "4, 8 & 12 Hr Flexible",
     tagline: "Dedicated executive vehicle and professional driver on call across the city",
     description:
@@ -107,6 +111,7 @@ const VERTICALS: MobilityVertical[] = [
     id: "corporate",
     num: "04",
     title: "Corporate Fleet & Conclaves",
+    shortLabel: "Corporate",
     shortTag: "Enterprise SLA",
     tagline: "Standardized business travel logistics with centralized GST billing and invoices",
     description:
@@ -129,6 +134,7 @@ const VERTICALS: MobilityVertical[] = [
     id: "local",
     num: "05",
     title: "Scheduled Urban City Rides",
+    shortLabel: "City Rides",
     shortTag: "Zero Cancellations",
     tagline: "Pre-allocated point-to-point urban rides with guaranteed early-morning arrival",
     description:
@@ -167,18 +173,15 @@ export const ServicesSection: React.FC = () => {
 
   return (
     <section className="py-8 sm:py-12 lg:py-14 bg-[#FAF9F5] border-b border-[#E5EAE5] relative overflow-hidden">
-      {/* Subtle Ambient Decorative Gradients */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FEC401]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-[#02146B]/5 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header - Non-card, Editorial Typography */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 border-b border-[#E2E8E2]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#02146B] mb-2 bg-[#F1F5F9]/80 px-3 py-1 rounded-full border border-[#B6D6D2] shadow-xs">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
               <span>Dedicated Mobility Verticals</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] font-display tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#000B3B] font-display tracking-tight">
               Odisha Cab Service Ecosystem
             </h2>
             <p className="text-xs sm:text-sm text-[#556464] mt-2 leading-relaxed">
@@ -188,23 +191,15 @@ export const ServicesSection: React.FC = () => {
 
           <div className="flex items-center gap-4 shrink-0">
             {/* Quick Status Pill */}
-            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#D5DDD5] text-xs font-semibold text-[#02146B] shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-[#000B3B]">
+              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
               <span>Commercial Fleet Active</span>
             </div>
-
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#02146B] hover:text-[#001162] group transition"
-            >
-              <span>Explore All Verticals</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform text-[#FEC401]" />
-            </Link>
           </div>
         </div>
 
-        {/* Mobile Quick-Switch Grid (Zero Horizontal Scroll) */}
-        <div className="lg:hidden mb-5 grid grid-cols-2 gap-2">
+        {/* Mobile Single-Row Quick-Switch Tiles */}
+        <div className="lg:hidden mb-5 grid grid-cols-5 gap-1 p-1.5 bg-white rounded-2xl border border-slate-200/90 shadow-sm">
           {VERTICALS.map((item, idx) => {
             const isSel = idx === activeIdx;
             const Icon = item.icon;
@@ -216,14 +211,16 @@ export const ServicesSection: React.FC = () => {
                   setActiveIdx(idx);
                   setIsPaused(true);
                 }}
-                className={`p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                className={`py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
                   isSel
-                    ? "bg-[#02146B] text-white shadow-md ring-2 ring-[#FEC401]/40"
-                    : "bg-white text-[#556464] border border-[#D5DDD5] hover:text-[#0F172A]"
+                    ? "bg-[#000B3B] text-white shadow-sm"
+                    : "bg-[#F1F5F9] text-[#000B3B]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isSel ? "text-[#FEC401]" : "text-[#02146B]"}`} />
-                <span className="truncate">{item.title}</span>
+                <Icon className={`w-4 h-4 shrink-0 ${isSel ? "text-[#FEC401]" : "text-[#000B3B]"}`} />
+                <span className="text-[10px] font-bold leading-tight whitespace-nowrap">
+                  {item.shortLabel}
+                </span>
               </button>
             );
           })}

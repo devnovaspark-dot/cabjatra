@@ -19,33 +19,30 @@ export const FinalCtaSection: React.FC = () => {
     <section className="py-8 sm:py-10 lg:py-12 bg-[#FAF9F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Luxury Architectural Pavilion Card with Centered Content */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden card-skeuo-dark text-white p-5 sm:p-8 lg:p-12 text-center flex flex-col items-center justify-center group w-full border border-white/15 shadow-2xl">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#000B3B] text-white p-5 sm:p-8 lg:p-12 text-center flex flex-col items-center justify-center group w-full border border-white/10">
           {/* Subtle Ambient Background Photography */}
-          <div className="absolute inset-0 z-0 opacity-30 mix-blend-luminosity pointer-events-none">
+          <div className="absolute inset-0 z-0 opacity-25 mix-blend-luminosity pointer-events-none">
             <Image
               src="/images/marine drive highway.webp"
               alt="Scenic coastal highway in Odisha"
               fill
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-1000"
+              className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#000B3B] via-[#000B3B]/85 to-[#02146B]/90" />
+            <div className="absolute inset-0 bg-[#000B3B]/80" />
           </div>
-
-          {/* Konark Gold Ambient Glow */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FEC401]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-4 sm:space-y-6 flex flex-col items-center justify-center">
             {/* Centered Badge */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-[#FEC401]/40 text-[10px] sm:text-[10.5px] font-bold text-[#FEC401] shadow-md">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-[#FEC401]">
               <ShieldCheck className="w-4 h-4" />
               <span>Odisha&apos;s Dedicated Cab Booking Platform</span>
             </div>
 
             {/* Centered Headline */}
             <div className="space-y-2 sm:space-y-3">
-              <h2 className="text-2xl sm:text-5xl font-bold font-display tracking-tight text-[#FAF9F5] leading-tight drop-shadow-md">
+              <h2 className="text-2xl sm:text-5xl font-semibold font-display tracking-tight text-[#FAF9F5] leading-tight">
                 Ready to Experience Odisha with <br />
-                <span className="italic font-display font-normal text-[#FEC401]">
+                <span className="font-display font-medium text-[#FEC401]">
                   Comfortable Cab Travel?
                 </span>
               </h2>
@@ -58,18 +55,18 @@ export const FinalCtaSection: React.FC = () => {
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto">
               <Link
                 href="/book-cab"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-xs text-[#001162] btn-skeuo-gold inline-flex items-center justify-center gap-2 shadow-skeuo-gold hover:brightness-105 transition-all"
+                className="w-full sm:w-auto px-7 py-3 rounded-xl font-semibold text-xs text-[#000B3B] bg-[#FEC401] hover:bg-[#eab308] inline-flex items-center justify-center gap-2 transition-colors"
               >
-                <Car className="w-4 h-4 text-[#001162]" />
+                <Car className="w-4 h-4 text-[#000B3B]" />
                 <span>Plan Your Journey</span>
-                <ArrowRight className="w-4 h-4 text-[#001162]" />
+                <ArrowRight className="w-4 h-4 text-[#000B3B]" />
               </Link>
 
               <a
                 href={COMPANY_CONFIG.contact.whatsAppLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs text-white bg-gradient-to-b from-[#22C55E] to-[#16A34A] border border-white/25 inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(22,163,74,0.35)] hover:brightness-110 transition-all"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp Operations Desk</span>

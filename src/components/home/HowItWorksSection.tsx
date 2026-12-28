@@ -604,81 +604,85 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* High-Conversion Comparison Matrix: CabJatra vs. Generic Aggregators */}
-        <div className="card-skeuo rounded-2xl overflow-hidden p-3.5 sm:p-5 shadow-card">
-          <div className="max-w-2xl mb-3">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FEC401] block">
+        <div className="bg-white rounded-3xl border border-slate-200/85 overflow-hidden p-4 sm:p-5 shadow-[0_2px_6px_rgba(15,23,42,0.03),0_12px_30px_-14px_rgba(15,23,42,0.1)]">
+          <div className="max-w-3xl mb-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FEC401]" />
               Transparent Travel Standard
             </span>
-            <h3 className="text-base sm:text-xl font-bold font-display text-[#0F172A] mt-0.5">
+            <h3 className="text-lg sm:text-xl font-semibold font-display text-[#000B3B] tracking-tight mt-1">
               The Advance Guarantee Difference
             </h3>
-            <p className="text-[11px] sm:text-xs text-[#667575] mt-0.5 leading-snug">
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">
               Why do generic ride-hailing apps fail tourists and families booking a cab service in Odisha? When drivers can cancel at will, schedules fall apart. Here is how our verified Odisha taxi booking model protects your journey:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
             {/* Generic Ride Apps Column */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-b from-[#FFF5F5] to-[#FEECEC] border border-rose-200/90 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_6px_#F43F5E]" />
-                <h4 className="text-xs sm:text-sm font-black text-rose-950 uppercase tracking-wide">
+            <div className="rounded-2xl bg-gradient-to-b from-rose-50/75 to-white border border-rose-200/80 p-3.5 sm:p-4 flex flex-col gap-2.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-rose-200/60">
+                <span className="w-2 h-2 rounded-full bg-rose-500 ring-2 ring-rose-500/20" />
+                <h4 className="text-[11px] sm:text-xs font-extrabold text-rose-950 uppercase tracking-wider">
                   Generic App Aggregators
                 </h4>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-[#667575]">
-                <li className="flex items-start gap-2">
-                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                  <span><strong>Driver Cancellations:</strong> Frequent cancellations leaving passengers stranded at AIrports , railway stations, or Puri Jagannath Temple gates</span>
+              <ul className="space-y-1.5 text-[11px] sm:text-xs text-slate-600 flex-1">
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/90 border border-rose-100">
+                  <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-slate-900">Driver Cancellations:</strong> Frequent cancellations leaving passengers stranded at airports, railway stations, or Puri Jagannath Temple gates</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                  <span><strong>Surge Pricing Spikes:</strong> Sudden 2x–3x surge multipliers during rain, late nights, or Rath Yatra festival rush.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/90 border border-rose-100">
+                  <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-slate-900">Surge Pricing Spikes:</strong> Sudden 2x–3x surge multipliers during rain, late nights, or Rath Yatra festival rush.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                  <span><strong>AC Haggling &amp; Demands:</strong> Drivers refusing air conditioning or demanding unexpected offline toll cash.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/90 border border-rose-100">
+                  <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-slate-900">AC Haggling &amp; Demands:</strong> Drivers refusing air conditioning or demanding unexpected offline toll cash.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                  <span><strong>Automated Bot Loops:</strong> No human dispatchers to resolve urgent coordination issues.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/90 border border-rose-100">
+                  <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-slate-900">Automated Bot Loops:</strong> No human dispatchers to resolve urgent coordination issues.</span>
                 </li>
               </ul>
             </div>
 
-            {/* CabJatra Verified Model Column */}
-            <div className="p-3.5 sm:p-4 rounded-xl card-skeuo-dark text-white space-y-2 relative overflow-hidden shadow-md">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-[#FEC401]/15 rounded-full blur-2xl pointer-events-none" />
+            {/* Center VS Pill (Desktop) */}
+            <div className="hidden md:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-slate-200 text-[9.5px] font-black uppercase tracking-wider text-[#000B3B] shadow-md select-none">
+              VS
+            </div>
 
-              <div className="flex items-center justify-between relative z-10">
+            {/* CabJatra Verified Model Column */}
+            <div className="rounded-2xl bg-[#000B3B] text-white p-3.5 sm:p-4 flex flex-col gap-2.5 relative overflow-hidden border border-white/10">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/15 relative z-10">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse shadow-[0_0_8px_#10B981]" />
-                  <h4 className="text-xs sm:text-sm font-bold text-[#FAF9F5] uppercase tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <h4 className="text-xs font-semibold text-white">
                     CabJatra Verified Model
                   </h4>
                 </div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-skeuo-gold text-[#001162]">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEC401] text-[#000B3B] shrink-0">
                   100% Guaranteed
                 </span>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-[#F1F5F9]/90 relative z-10">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#FEC401] shrink-0 mt-0.5" />
-                  <span><strong>Zero Driver Cancellations:</strong> Your allocated driver and commercial yellow-board cab are contractually locked once confirmed.</span>
+              <ul className="space-y-1.5 text-[11px] sm:text-xs text-white/90 relative z-10 flex-1">
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-white">Zero Driver Cancellations:</strong> Your allocated driver and commercial yellow-board cab are contractually locked once confirmed.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#FEC401] shrink-0 mt-0.5" />
-                  <span><strong>100% Transparent Fixed Tariffs:</strong> Zero sudden surge gouging. Exact Odisha cab fare honoured day or night across Bhubaneswar, Puri, Konark, and Cuttack.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-white">100% Transparent Fixed Tariffs:</strong> Zero sudden surge gouging. Exact Odisha cab fare honoured day or night across Bhubaneswar, Puri, Konark, and Cuttack.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#FEC401] shrink-0 mt-0.5" />
-                  <span><strong>Guaranteed Dual-Zone AC:</strong> Pristine commercial vehicle hygiene with sanitised interiors guaranteed.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-white">Guaranteed Dual-Zone AC:</strong> Pristine commercial vehicle hygiene with sanitised interiors guaranteed.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#FEC401] shrink-0 mt-0.5" />
-                  <span><strong>24/7 Human WhatsApp Desk:</strong> Direct phone and WhatsApp coordination with real Odisha dispatchers for airport taxi transfers and outstation cab rides.</span>
+                <li className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401] shrink-0 mt-0.5" />
+                  <span className="leading-snug"><strong className="text-white">24/7 Human WhatsApp Desk:</strong> Direct phone and WhatsApp coordination with real Odisha dispatchers for airport taxi transfers and outstation cab rides.</span>
                 </li>
               </ul>
             </div>

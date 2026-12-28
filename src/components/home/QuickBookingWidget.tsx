@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Sparkles,
   SlidersHorizontal,
+  Send,
 } from "lucide-react";
 
 function getTodayDate(): string {
@@ -31,6 +32,20 @@ const DESTINATION_OPTIONS = [
   "Dhauli & Khandagiri Caves",
   "Gopalpur-on-Sea",
 ];
+
+function shortPlaceLabel(value: string): string {
+  const map: Record<string, string> = {
+    "Puri (Jagannath Temple / Beach)": "Puri",
+    "Konark (Sun Temple / Marine Drive)": "Konark",
+    "Bhubaneswar (Local / BBI Airport)": "Bhubaneswar",
+    "Kataka (Cuttack / High Court)": "Kataka (Cuttack)",
+    "Chilika Lake (Satapada)": "Chilika Lake",
+    "Dhauli & Khandagiri Caves": "Dhauli Caves",
+    "Gopalpur-on-Sea": "Gopalpur",
+    Kataka: "Kataka (Cuttack)",
+  };
+  return map[value] ?? value;
+}
 
 interface QuickBookingWidgetProps {
   defaultCity?: "Bhubaneswar" | "Kataka" | "Puri";
@@ -77,10 +92,10 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
   };
 
   const tabs = [
-    { id: "hourly", label: "Hire by the Hour", icon: Clock, defaultSub: "8 Hours / 80 Km" },
-    { id: "daily", label: "Hire by the Day", icon: Calendar, defaultSub: "1 Day / 250 Km" },
-    { id: "transfer", label: "Transfers", icon: Plane, defaultSub: "Airport Pickup / Drop" },
-    { id: "outstation", label: "Outstation", icon: Compass, defaultSub: "One-Way" },
+    { id: "hourly", label: "By hour", sub: "4–12 hrs", icon: Clock, defaultSub: "8 Hours / 80 Km" },
+    { id: "daily", label: "By day", sub: "1–3 days", icon: Calendar, defaultSub: "1 Day / 250 Km" },
+    { id: "transfer", label: "Transfer", sub: "Airport", icon: Send, defaultSub: "Airport Pickup / Drop" },
+    { id: "outstation", label: "Outstation", sub: "Intercity", icon: MapPin, defaultSub: "One-Way" },
   ] as const;
 
   const subOptionsMap: Record<typeof serviceType, { label: string; value: string }[]> = {
@@ -112,40 +127,56 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
   };
 
   return (
-    <div className="w-full bg-gradient-to-br from-[#000B3B] via-[#02146B] to-[#000B3B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white relative shadow-2xl border border-[#FEC401]/35">
-      {/* Top Amber Corner Glow */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-[#FEC401]/12 rounded-full blur-3xl pointer-events-none" />
-
-      {/* 4 Purpose Tabs */}
-      <div
-        role="tablist"
-        aria-label="Booking type"
-        className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-[#000622]/75 rounded-2xl mb-4 sm:mb-5 border border-white/15 shadow-inner"
-      >
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = serviceType === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => {
-                setServiceType(tab.id);
-                setSubOption(tab.defaultSub);
-              }}
-              className={`py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 select-none cursor-pointer transition-all duration-150 ${
-                isActive
-                  ? "bg-gradient-to-b from-[#FDE047] to-[#FEC401] text-[#001162] font-extrabold border border-[#FEF08A]/70 shadow-[0_2px_10px_rgba(254,196,1,0.3)]"
-                  : "bg-white/[0.06] hover:bg-white/[0.13] text-white/90 hover:text-white font-semibold border border-white/10 hover:border-white/25"
-              }`}
-            >
-              <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#001162]" : "text-[#FEC401]"}`} />
-              <span className="truncate">{tab.label}</span>
-            </button>
-          );
-        })}
+    <div className="w-full bg-[#000B3B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white relative shadow-[0_12px_32px_-12px_rgba(15,23,42,0.28)] border border-white/10">
+      {/* 4 Purpose Tabs (Full Width, Compact Height) */}
+      <div className="mb-4 space-y-1.5">
+        <p className="text-[11px] font-medium text-[#FEC401] px-1">
+          Please choose an option
+        </p>
+        <div
+          role="tablist"
+          aria-label="Booking type"
+          className="relative z-10 grid grid-cols-4 gap-1.5 sm:gap-2 p-1.5 bg-white rounded-2xl w-full"
+        >
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = serviceType === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setServiceType(tab.id);
+                  setSubOption(tab.defaultSub);
+                }}
+                className={`py-2 px-1 sm:py-2.5 sm:px-3 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 select-none cursor-pointer transition-colors border ${
+                  isActive
+                    ? "bg-[#000B3B] text-white border-[#FEC401]"
+                    : "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#000B3B] border-[#FEC401]"
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? "text-[#FEC401]" : "text-[#000B3B]"
+                  }`}
+                  strokeWidth={1.75}
+                />
+                <span className="text-[11px] sm:text-xs font-semibold leading-tight whitespace-nowrap">
+                  {tab.label}
+                </span>
+                <span
+                  className={`text-[9.5px] sm:text-[11px] font-normal leading-tight whitespace-nowrap ${
+                    isActive ? "text-slate-300" : "text-slate-500"
+                  }`}
+                >
+                  {tab.sub}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Clean Form Row: Pickup | Swap | Destination | Package/Option | Date & Time | CTA */}
@@ -164,7 +195,7 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
             >
               {allPickupOptions.map((city) => (
                 <option key={city} value={city}>
-                  {city === "Kataka" ? "Kataka (Cuttack)" : city}
+                  {shortPlaceLabel(city)}
                 </option>
               ))}
             </select>
@@ -192,7 +223,7 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
             >
               {allDestinationOptions.map((dest) => (
                 <option key={dest} value={dest}>
-                  {dest === "Kataka" ? "Kataka (Cuttack)" : dest}
+                  {shortPlaceLabel(dest)}
                 </option>
               ))}
             </select>
@@ -243,10 +274,10 @@ export const QuickBookingWidget: React.FC<QuickBookingWidgetProps> = ({
         <div className="lg:col-span-2 flex flex-col justify-end sm:col-span-2">
           <button
             type="submit"
-            className="w-full h-11 rounded-xl font-bold text-xs text-[#001162] bg-gradient-to-r from-[#FEC401] via-[#FFD700] to-[#E5AD00] flex items-center justify-center gap-1.5 select-none cursor-pointer shadow-md"
+            className="w-full h-11 rounded-xl font-semibold text-xs text-[#000B3B] bg-[#FEC401] hover:bg-[#eab308] flex items-center justify-center gap-1.5 select-none cursor-pointer transition-colors"
           >
             <span>Book Cab</span>
-            <ArrowRight className="w-4 h-4 text-[#001162]" />
+            <ArrowRight className="w-4 h-4 text-[#000B3B]" />
           </button>
         </div>
       </form>
