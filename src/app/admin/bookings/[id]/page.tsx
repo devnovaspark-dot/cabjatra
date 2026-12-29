@@ -760,41 +760,41 @@ export default function BookingDetailPage() {
         {feedback && (
           <motion.div
             key={`${feedback.type}-${feedback.text}`}
-            initial={{ opacity: 0, y: -14, scale: 0.96 }}
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}
             role="status"
             aria-live="polite"
-            className={`fixed top-20 right-4 sm:right-6 z-[10060] w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-white/95 backdrop-blur-md border shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] overflow-hidden ${
+            className={`fixed bottom-5 right-4 sm:right-6 z-[10060] w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-[#000B3B]/95 backdrop-blur-md border shadow-[0_20px_50px_-12px_rgba(0,11,59,0.55)] overflow-hidden ${
               feedback.type === "success"
-                ? "border-emerald-200/90"
-                : "border-rose-200/90"
+                ? "border-emerald-400/30"
+                : "border-rose-400/35"
             }`}
           >
-            <div className="px-4 py-3.5 flex items-start gap-3">
+            <div className="px-4 py-3.5 flex items-center gap-3">
               <div
-                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                   feedback.type === "success"
-                    ? "bg-emerald-100 text-emerald-600"
-                    : "bg-rose-100 text-rose-600"
+                    ? "bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-400/30"
+                    : "bg-rose-500/20 text-rose-400 ring-1 ring-rose-400/30"
                 }`}
               >
                 {feedback.type === "success" ? (
-                  <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+                  <CheckCircle2 className="w-4.5 h-4.5 stroke-[2.5]" />
                 ) : (
-                  <XCircle className="w-4 h-4 stroke-[2.5]" />
+                  <XCircle className="w-4.5 h-4.5 stroke-[2.5]" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
                 <p
-                  className={`text-[11px] font-bold uppercase tracking-wider ${
-                    feedback.type === "success" ? "text-emerald-700" : "text-rose-700"
+                  className={`text-[10.5px] font-bold uppercase tracking-wider ${
+                    feedback.type === "success" ? "text-emerald-300" : "text-rose-300"
                   }`}
                 >
-                  {feedback.type === "success" ? "Updated" : "Action Needed"}
+                  {feedback.type === "success" ? "Success" : "Action Needed"}
                 </p>
-                <p className="text-xs font-medium text-slate-700 mt-0.5 leading-snug">
+                <p className="text-xs font-medium text-white/95 mt-0.5 leading-snug">
                   {feedback.text}
                 </p>
               </div>
@@ -802,7 +802,7 @@ export default function BookingDetailPage() {
                 type="button"
                 onClick={() => setFeedback(null)}
                 aria-label="Dismiss notification"
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0 transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -815,8 +815,8 @@ export default function BookingDetailPage() {
                 ease: "linear",
               }}
               style={{ transformOrigin: "left" }}
-              className={`h-0.5 w-full ${
-                feedback.type === "success" ? "bg-emerald-500" : "bg-rose-500"
+              className={`h-[2.5px] w-full ${
+                feedback.type === "success" ? "bg-emerald-400" : "bg-rose-400"
               }`}
             />
           </motion.div>
