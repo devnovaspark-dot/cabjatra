@@ -182,12 +182,23 @@ export async function POST(req: NextRequest) {
     if (pickupPoint) extraNotes.push(`Pickup Point: ${pickupPoint}`);
 
     const supabase = getSupabaseAdmin();
-    const { count } = await supabase
+    const { data: existingRefs } = await supabase
       .from("bookings")
-      .select("id", { count: "exact", head: true })
+      .select("reference_code")
       .not("reference_code", "is", null);
 
-    const referenceCode = `CJ-${1001 + (count ?? 0)}`;
+    let maxNum = 1000;
+    for (const row of existingRefs ?? []) {
+      const m = String(row.reference_code ?? "").match(/^CJ-(\d+)$/i);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (!Number.isNaN(n) && n < 9000 && n > maxNum) {
+          maxNum = n;
+        }
+      }
+    }
+
+    const referenceCode = `CJ-${maxNum + 1}`;
     const nowIso = new Date().toISOString();
 
     const { data: booking, error } = await supabase
