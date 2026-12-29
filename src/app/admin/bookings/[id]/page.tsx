@@ -442,9 +442,8 @@ export default function BookingDetailPage() {
       });
       setCustomerForm({
         customer_name: b.customer_name ?? "",
-        // Keep phone/email blank in CS edit mode so real values are never revealed unless eye toggle is clicked
-        phone: superMode ? b.phone ?? "" : "",
-        email: superMode ? b.email ?? "" : "",
+        phone: b.raw_phone ?? b.phone ?? "",
+        email: b.raw_email ?? b.email ?? "",
         notes: b.notes ?? "",
       });
       setSelectedPartnerId(b.assignment?.partner_id ?? "");
@@ -1239,12 +1238,8 @@ export default function BookingDetailPage() {
                           }
                           setCustomerForm((p) => ({
                             ...p,
-                            phone: isSuperAdmin(adminRole)
-                              ? booking.raw_phone ?? booking.phone ?? ""
-                              : "",
-                            email: isSuperAdmin(adminRole)
-                              ? booking.raw_email ?? booking.email ?? ""
-                              : "",
+                            phone: booking.raw_phone ?? booking.phone ?? "",
+                            email: booking.raw_email ?? booking.email ?? "",
                           }));
                           setIsEditingCustomer(true);
                         }}
@@ -1422,11 +1417,6 @@ export default function BookingDetailPage() {
                               setCustomerVerifyStep(false);
                               setCustomerForm((p) => ({ ...p, phone: e.target.value }));
                             }}
-                            placeholder={
-                              !isSuperAdmin(adminRole) && !revealPhone && booking.phone
-                                ? `Leave blank to keep ${formatPhoneForRole(booking.phone, adminRole)}`
-                                : ""
-                            }
                             autoComplete="new-password"
                             name="cj_customer_phone_edit"
                             className={`w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] ${
@@ -1472,11 +1462,6 @@ export default function BookingDetailPage() {
                               setCustomerVerifyStep(false);
                               setCustomerForm((p) => ({ ...p, email: e.target.value }));
                             }}
-                            placeholder={
-                              !isSuperAdmin(adminRole) && !revealEmail && booking.email
-                                ? `Leave blank to keep ${formatEmailForRole(booking.email, adminRole)}`
-                                : ""
-                            }
                             autoComplete="new-password"
                             name="cj_customer_email_edit"
                             className={`w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B] ${
