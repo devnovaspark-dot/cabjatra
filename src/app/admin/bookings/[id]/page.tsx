@@ -384,6 +384,7 @@ export default function BookingDetailPage() {
   const [revealEmail, setRevealEmail] = useState(false);
   const [revealDriverPhone, setRevealDriverPhone] = useState(false);
   const [isFinalVerifyOpen, setIsFinalVerifyOpen] = useState(false);
+  const [sendingPartialWhatsApp, setSendingPartialWhatsApp] = useState(false);
 
   // Form states
   const [routeForm, setRouteForm] = useState({
@@ -542,6 +543,45 @@ export default function BookingDetailPage() {
       });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const sendPartialWhatsApp = async () => {
+    if (!booking) return;
+    setSendingPartialWhatsApp(true);
+    setFeedback(null);
+    try {
+      const res = await fetch(`/api/admin/bookings/${booking.id}/share-partial`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          vehicle_category: confirmVehicleType || booking.vehicle_category || undefined,
+          rc_number: confirmRcNumber || undefined,
+          driver_name: confirmDriverName || undefined,
+          driver_phone: confirmDriverPhone || undefined,
+          estimated_fare: totalFareNum || undefined,
+        }),
+      });
+      if (res.status === 401) {
+        router.replace("/admin/login");
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to send on WhatsApp.");
+      await loadBooking(adminRole);
+      setFeedback({
+        type: "success",
+        text: "Partial cab & driver details sent to customer on WhatsApp!",
+      });
+    } catch (err: any) {
+      setFeedback({
+        type: "error",
+        text: err?.message ?? "Failed to send partial details on WhatsApp.",
+      });
+    } finally {
+      setSendingPartialWhatsApp(false);
     }
   };
 
@@ -2049,16 +2089,29 @@ export default function BookingDetailPage() {
 
                       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                         {!isEditingAllocation && (
-                          <button
-                            type="button"
-                            onClick={() => setIsFinalVerifyOpen(true)}
-                            className="px-4 py-2.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                          >
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
-                            {isAiSensyReady
-                              ? "Review AiSensy Verification"
-                              : "Verify & Sync Ready (AiSensy)"}
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              disabled={sendingPartialWhatsApp || saving}
+                              onClick={sendPartialWhatsApp}
+                              className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-60"
+                            >
+                              <Send className="w-3.5 h-3.5" />
+                              {sendingPartialWhatsApp
+                                ? "Sending on WhatsApp..."
+                                : "Share P. Data on WhatsApp"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setIsFinalVerifyOpen(true)}
+                              className="px-4 py-2.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                            >
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
+                              {isAiSensyReady
+                                ? "Review AiSensy Verification"
+                                : "Verify & Sync Ready (AiSensy)"}
+                            </button>
+                          </>
                         )}
                       </div>
                     </div>
