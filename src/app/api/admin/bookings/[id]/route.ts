@@ -147,12 +147,8 @@ export async function GET(
         ...bookingRes.data,
         phone: allowRaw ? bookingRes.data.phone : maskPhone(bookingRes.data.phone),
         email: allowRaw ? bookingRes.data.email : maskEmail(bookingRes.data.email),
-        ...(allowRaw
-          ? {
-              raw_phone: bookingRes.data.phone ?? null,
-              raw_email: bookingRes.data.email ?? null,
-            }
-          : {}),
+        raw_phone: bookingRes.data.phone ?? null,
+        raw_email: bookingRes.data.email ?? null,
         adults: resolvedAdults,
         children: resolvedChildren,
         luggage: resolvedLuggage,
