@@ -3,6 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { computeExpectedFare } from "@/lib/fare";
 
+function cleanAttr(raw: unknown): string {
+  const s = String(raw ?? "").trim();
+  if (!s || /^\$[a-zA-Z0-9_]+$/.test(s)) return "";
+  return s;
+}
+
 function mapTripType(raw: unknown): "airport" | "local" | "outstation" | "hourly" {
   const val = String(raw ?? "").toLowerCase();
   if (val.includes("airport") || val.includes("railway") || val.includes("transfer")) {
@@ -140,24 +146,24 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const { customerName, phone, email } = parseCombinedCustomerDetails(
-      body.customerDetails ?? body.customerName ?? body.customer_name,
-      body.firstName ?? body.whatsapp_name,
-      body.phone ?? body.mobile ?? body.whatsapp_phone
+      cleanAttr(body.customerDetails ?? body.customerName ?? body.customer_name),
+      cleanAttr(body.firstName ?? body.whatsapp_name),
+      cleanAttr(body.phone ?? body.mobile ?? body.whatsapp_phone)
     );
 
-    const pickupCity = String(body.pickupCity ?? body.pickup_city ?? "").trim();
-    const pickupPoint = String(body.pickupPoint ?? body.pickup_point ?? "").trim();
+    const pickupCity = cleanAttr(body.pickupCity ?? body.pickup_city);
+    const pickupPoint = cleanAttr(body.pickupPoint ?? body.pickup_point);
     const pickupLocation =
       [pickupCity, pickupPoint && pickupPoint.toLowerCase() !== "skip" ? pickupPoint : ""]
         .filter(Boolean)
         .join(" — ") || "Bhubaneswar (WhatsApp)";
 
     const dropLocation =
-      String(body.destination ?? body.drop_location ?? "").trim() ||
+      cleanAttr(body.destination ?? body.drop_location) ||
       "To confirm on call";
 
-    const rawDate = String(body.pickupDate ?? body.pickup_date ?? "").trim();
-    const rawTime = String(body.pickupTime ?? body.pickup_time ?? "").trim();
+    const rawDate = cleanAttr(body.pickupDate ?? body.pickup_date);
+    const rawTime = cleanAttr(body.pickupTime ?? body.pickup_time);
     const travelDate = parseFlexibleDate(rawDate);
     const travelTime = parseFlexibleTime(rawTime);
 
