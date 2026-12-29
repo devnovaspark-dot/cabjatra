@@ -90,10 +90,11 @@ function parseCombinedCustomerDetails(
 ) {
   let text = String(combinedRaw ?? "").trim();
 
-  // Extract email if present
+  // Extract email if present, and strip any partial @email token (e.g. "dev@gmail")
   const emailMatch = text.match(/[^\s,;]+@[^\s,;]+\.[^\s,;]+/);
   const email = emailMatch ? emailMatch[0] : null;
   if (email) text = text.replace(email, " ");
+  text = text.replace(/[^\s,;]*@[^\s,;]*/g, " ");
 
   // Extract 10–12 digit Indian mobile number if typed inside text
   const phoneMatch = text.match(/(?:\+?91[\s\-]?)?([6-9]\d{4}[\s\-]?\d{5})/);
