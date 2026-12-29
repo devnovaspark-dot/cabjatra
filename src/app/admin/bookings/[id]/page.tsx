@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   Eye,
   EyeOff,
   FileClock,
@@ -2157,6 +2158,15 @@ export default function BookingDetailPage() {
                       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                         {!isEditingAllocation && (
                           <>
+                            <a
+                              href={`/api/bookings/${booking.id}/partial-pdf?download=1`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <Download className="w-3.5 h-3.5 text-slate-600" />
+                              Partial PDF
+                            </a>
                             <button
                               type="button"
                               disabled={sendingPartialWhatsApp || saving}

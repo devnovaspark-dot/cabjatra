@@ -2,62 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { maskPhone } from "@/lib/adminRole";
 import { getAdminSessionFromRequest } from "@/lib/server/adminSession";
+import {
+  formatCustomerName,
+  formatScheduleDateText,
+  formatScheduleTimeText,
+  maskDriverName,
+  maskRcNumber,
+  signPartialPdfToken,
+} from "@/lib/partialPdf";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function maskRcNumber(rc?: string | null): string {
-  const raw = String(rc ?? "").trim().toUpperCase();
-  if (!raw) return "Pending";
-  if (raw.includes("-")) {
-    const parts = raw.split("-").filter(Boolean);
-    if (parts.length >= 3) {
-      return `${parts[0]}-${parts[1]}-${"*".repeat(parts[2].length)}${
-        parts.length > 3 ? `-${parts.slice(3).join("-")}` : ""
-      }`;
-    }
-  }
-  if (raw.length <= 4) return raw;
-  return `${raw.slice(0, 4)}${"*".repeat(Math.max(2, raw.length - 8))}${raw.slice(-4)}`;
-}
-
-function formatCustomerName(name?: string | null): string {
-  const cleaned = String(name ?? "").trim();
-  if (!cleaned) return "Customer";
-  return cleaned
-    .split(/\s+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(" ");
-}
-
-function maskDriverName(name?: string | null): string {
-  const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "Assigned Driver";
-  if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1].slice(0, 1).toUpperCase()}.`;
-}
-
-function formatScheduleDateText(dateStr?: string | null): string {
-  if (!dateStr) return "TBD";
-  const d = new Date(`${dateStr}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return dateStr;
-  return d.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function formatScheduleTimeText(timeStr?: string | null): string {
-  if (!timeStr) return "TBD";
-  const [hRaw, mRaw] = timeStr.slice(0, 5).split(":");
-  const h = Number(hRaw);
-  const m = Number(mRaw);
-  if (Number.isNaN(h) || Number.isNaN(m)) return timeStr;
-  const suffix = h >= 12 ? "PM" : "AM";
-  const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${String(hour12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`;
-}
 
 function normalizeWhatsAppDestination(phone?: string | null): string | null {
   const digits = String(phone ?? "").replace(/\D/g, "");
@@ -172,10 +127,20 @@ export async function POST(
     const cabSummary = `${vehicleType} (${maskedRc}) |`;
     const driverSummary = `${maskedDrvName} (${maskedDrvPhone})`;
 
-    const campaignName =
-      process.env.AISENSY_PARTIAL_CAMPAIGN_NAME?.trim() || "cab_partial_details";
+    const siteOrigin =
+      process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+      req.nextUrl.origin;
+    const pdfToken = signPartialPdfToken(id);
+    const pdfUrl = `${siteOrigin}/api/bookings/${id}/partial-pdf?token=${pdfToken}`;
+    const pdfFilename = `Cabjatra-${refCode}-Partial.pdf`;
 
-    const aisensyPayload = {
+    const pdfCampaignName = process.env.AISENSY_PARTIAL_PDF_CAMPAIGN_NAME?.trim();
+    const campaignName =
+      pdfCampaignName ||
+      process.env.AISENSY_PARTIAL_CAMPAIGN_NAME?.trim() ||
+      "cab_partial_details";
+
+    const aisensyPayload: Record<string, any> = {
       apiKey,
       campaignName,
       destination,
@@ -192,6 +157,13 @@ export async function POST(
         balance90.toLocaleString("en-IN"),
       ],
     };
+
+    if (pdfCampaignName) {
+      aisensyPayload.media = {
+        url: pdfUrl,
+        filename: pdfFilename,
+      };
+    }
 
     const aiRes = await fetch("https://backend.aisensy.com/campaign/t1/api/v2", {
       method: "POST",
@@ -255,6 +227,7 @@ export async function POST(
         role: session.role,
         channel: "aisensy",
         campaign_name: campaignName,
+        pdf_attached: Boolean(pdfCampaignName),
         masked_rc: maskedRc,
         masked_driver_phone: maskedDrvPhone,
         advance_10: advance10,
@@ -265,6 +238,7 @@ export async function POST(
       success: true,
       booking_status: nextStatus,
       campaign_name: campaignName,
+      pdf_url: pdfUrl,
       aisensy: aiJson,
     });
   } catch (err: any) {
