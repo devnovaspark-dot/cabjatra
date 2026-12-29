@@ -21,6 +21,15 @@ function maskRcNumber(rc?: string | null): string {
   return `${raw.slice(0, 4)}${"*".repeat(Math.max(2, raw.length - 8))}${raw.slice(-4)}`;
 }
 
+function formatCustomerName(name?: string | null): string {
+  const cleaned = String(name ?? "").trim();
+  if (!cleaned) return "Customer";
+  return cleaned
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
 function maskDriverName(name?: string | null): string {
   const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "Assigned Driver";
@@ -157,10 +166,10 @@ export async function POST(
 
     const refCode =
       booking.reference_code || `CJ-${String(booking.id).slice(0, 6).toUpperCase()}`;
-    const customerName = String(booking.customer_name ?? "").trim() || "Customer";
-    const routeText = `${booking.pickup_location || "Pickup"} to ${booking.drop_location || "Drop"}`;
-    const scheduleText = `${formatScheduleDateText(booking.travel_date)} at ${formatScheduleTimeText(booking.travel_time)}`;
-    const cabSummary = `${vehicleType} (${maskedRc})`;
+    const customerName = formatCustomerName(booking.customer_name);
+    const routeText = `${booking.pickup_location || "Pickup"} to ${booking.drop_location || "Drop"} |`;
+    const scheduleText = `${formatScheduleDateText(booking.travel_date)} at ${formatScheduleTimeText(booking.travel_time)} |`;
+    const cabSummary = `${vehicleType} (${maskedRc}) |`;
     const driverSummary = `${maskedDrvName} (${maskedDrvPhone})`;
 
     const campaignName =
@@ -178,8 +187,8 @@ export async function POST(
         scheduleText,
         cabSummary,
         driverSummary,
-        totalFare.toLocaleString("en-IN"),
-        advance10.toLocaleString("en-IN"),
+        `${totalFare.toLocaleString("en-IN")} |`,
+        `${advance10.toLocaleString("en-IN")} |`,
         balance90.toLocaleString("en-IN"),
       ],
     };
