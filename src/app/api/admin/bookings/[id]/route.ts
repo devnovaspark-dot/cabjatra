@@ -307,12 +307,6 @@ export async function PATCH(
       actionLabel = `Support Note: ${body.support_note.trim()}`;
     }
 
-    // Optional Partial Data Share audit summary (before 10% advance)
-    if (typeof body.partial_share_summary === "string" && body.partial_share_summary.trim()) {
-      actionLabel = body.partial_share_summary.trim();
-      eventMeta.partial_data_shared = true;
-    }
-
     // Optional Exact Pickup / Drop Addresses confirmed by Customer Support (kept separate from main booking route)
     if (typeof body.exact_pickup_address === "string") {
       eventMeta.exact_pickup_address = body.exact_pickup_address.trim();

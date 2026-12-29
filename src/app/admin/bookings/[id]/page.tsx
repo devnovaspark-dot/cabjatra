@@ -269,28 +269,6 @@ function formatSourceLabel(source?: string | null): string {
   return "Website Booking";
 }
 
-function maskRcNumber(rc?: string | null): string {
-  const raw = String(rc ?? "").trim().toUpperCase();
-  if (!raw) return "Pending";
-  if (raw.includes("-")) {
-    const parts = raw.split("-").filter(Boolean);
-    if (parts.length >= 3) {
-      return `${parts[0]}-${parts[1]}-${"*".repeat(parts[2].length)}${
-        parts.length > 3 ? `-${parts.slice(3).join("-")}` : ""
-      }`;
-    }
-  }
-  if (raw.length <= 4) return raw;
-  return `${raw.slice(0, 4)}${"*".repeat(Math.max(2, raw.length - 8))}${raw.slice(-4)}`;
-}
-
-function maskDriverName(name?: string | null): string {
-  const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "Assigned Driver";
-  if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1].slice(0, 1).toUpperCase()}.`;
-}
-
 function getPickupStartIso(
   travelDate?: string | null,
   travelTime?: string | null
@@ -406,8 +384,6 @@ export default function BookingDetailPage() {
   const [revealEmail, setRevealEmail] = useState(false);
   const [revealDriverPhone, setRevealDriverPhone] = useState(false);
   const [isFinalVerifyOpen, setIsFinalVerifyOpen] = useState(false);
-  const [isPartialShareOpen, setIsPartialShareOpen] = useState(false);
-  const [partialShareCopied, setPartialShareCopied] = useState(false);
 
   // Form states
   const [routeForm, setRouteForm] = useState({
@@ -2073,29 +2049,16 @@ export default function BookingDetailPage() {
 
                       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                         {!isEditingAllocation && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setPartialShareCopied(false);
-                                setIsPartialShareOpen(true);
-                              }}
-                              className="px-4 py-2.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                            >
-                              <Share2 className="w-3.5 h-3.5 text-sky-600" />
-                              Share Partial Data
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setIsFinalVerifyOpen(true)}
-                              className="px-4 py-2.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                            >
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
-                              {isAiSensyReady
-                                ? "Review AiSensy Verification"
-                                : "Verify & Sync Ready (AiSensy)"}
-                            </button>
-                          </>
+                          <button
+                            type="button"
+                            onClick={() => setIsFinalVerifyOpen(true)}
+                            className="px-4 py-2.5 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#FEC401]" />
+                            {isAiSensyReady
+                              ? "Review AiSensy Verification"
+                              : "Verify & Sync Ready (AiSensy)"}
+                          </button>
                         )}
                       </div>
                     </div>
@@ -2894,182 +2857,6 @@ export default function BookingDetailPage() {
           </motion.div>
         )}
       </main>
-
-      {/* Share Partial Data Modal (Before 10% Advance Payment) */}
-      {isPartialShareOpen && booking && (() => {
-        const rawRc = confirmRcNumber || booking.assignment?.vehicles?.registration_number || "";
-        const maskedRc = maskRcNumber(rawRc);
-        const rawDrvName = confirmDriverName || booking.assignment?.drivers?.full_name || "";
-        const maskedDrvName = maskDriverName(rawDrvName);
-        const rawDrvPhone = confirmDriverPhone || booking.assignment?.drivers?.phone || "";
-        const maskedDrvPhone = rawDrvPhone
-          ? formatPhoneForRole(rawDrvPhone, "customer_service")
-          : "Protected until 10% advance";
-        const vehType = confirmVehicleType || booking.vehicle_category || "Cab";
-        const customerRawPhone = (booking.raw_phone ?? booking.phone ?? "").replace(/\D/g, "");
-        const waPhone = customerRawPhone.length >= 10
-          ? (customerRawPhone.startsWith("91") ? customerRawPhone : `91${customerRawPhone.slice(-10)}`)
-          : "";
-
-        const partialMessage = [
-          `Hello ${booking.customer_name || "Customer"},`,
-          `Your Cabjatra booking (${code}) has a cab & driver allocated!`,
-          ``,
-          `Route: ${booking.pickup_location || "—"} to ${booking.drop_location || "—"}`,
-          `Schedule: ${formatScheduleDate(booking.travel_date)} at ${formatScheduleTime(booking.travel_time)}`,
-          `Cab: ${vehType} (${maskedRc})`,
-          `Driver: ${maskedDrvName} (${maskedDrvPhone})`,
-          ``,
-          `Total Fare: ₹${totalFareNum.toLocaleString("en-IN")}`,
-          `10% Advance to Confirm: ₹${advance10.toLocaleString("en-IN")}`,
-          `90% Balance on Trip Completion: ₹${balance90.toLocaleString("en-IN")}`,
-          ``,
-          `Please complete the 10% advance (₹${advance10.toLocaleString("en-IN")}) to unlock full driver contact & RC details and confirm your trip.`,
-        ].join("\n");
-
-        return (
-          <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto"
-            >
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                    <Share2 className="w-4.5 h-4.5" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      Share Partial Data (Before 10% Advance)
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Cab &amp; driver details are masked until the 10% advance is paid.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsPartialShareOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-6 space-y-4 text-xs">
-                <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50/80 border border-slate-200/80 p-4">
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
-                      Masked Cab (RC)
-                    </p>
-                    <p className="font-bold text-slate-900 mt-0.5 tabular-nums">
-                      {vehType} · {maskedRc}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
-                      Masked Driver
-                    </p>
-                    <p className="font-bold text-slate-900 mt-0.5 tabular-nums">
-                      {maskedDrvName} · {maskedDrvPhone}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
-                      10% Advance Due Now
-                    </p>
-                    <p className="font-extrabold text-emerald-700 mt-0.5 tabular-nums">
-                      ₹{advance10.toLocaleString("en-IN")}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
-                      90% Balance on Drop
-                    </p>
-                    <p className="font-bold text-slate-700 mt-0.5 tabular-nums">
-                      ₹{balance90.toLocaleString("en-IN")}
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      Customer Message Preview (Masked)
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard?.writeText(partialMessage);
-                        setPartialShareCopied(true);
-                        setTimeout(() => setPartialShareCopied(false), 2000);
-                      }}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#000B3B] hover:underline cursor-pointer"
-                    >
-                      {partialShareCopied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Copy Message
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3.5 leading-relaxed">
-                    {partialMessage}
-                  </pre>
-                </div>
-              </div>
-
-              <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsPartialShareOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
-                >
-                  Close
-                </button>
-                <div className="flex flex-wrap items-center gap-2">
-                  {waPhone && (
-                    <a
-                      href={`https://wa.me/${waPhone}?text=${encodeURIComponent(partialMessage)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      Open WhatsApp
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    disabled={saving}
-                    onClick={() =>
-                      patchBooking(
-                        {
-                          booking_status: "DETAILS_PARTIALLY_SHARED",
-                          partial_share_summary: `Partial cab & driver details shared (${maskedRc} · ${maskedDrvName} · ${maskedDrvPhone} · 10% Advance: ₹${advance10.toLocaleString("en-IN")})`,
-                        },
-                        "Marked as P. Data Shared.",
-                        () => setIsPartialShareOpen(false)
-                      )
-                    }
-                    className="px-4 py-2 rounded-lg bg-[#000B3B] hover:bg-[#09185C] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FEC401]" />
-                    {saving ? "Saving..." : "Mark as P. Data Shared"}
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        );
-      })()}
 
       {/* Final Verification Prompt Modal (Ready to sync with AiSensy) */}
       {isFinalVerifyOpen && booking && (
