@@ -324,14 +324,6 @@ function CabBookingContent() {
       return;
     }
 
-    const combinedNotes = [
-      pickupAddress.trim() ? `Pickup Address: ${pickupAddress.trim()}` : "",
-      dropAddress.trim() ? `Drop Address: ${dropAddress.trim()}` : "",
-      specialRequests.trim(),
-    ]
-      .filter(Boolean)
-      .join(" | ");
-
     const payload = {
       draft_id: draftId,
       customer_name: passengerName,
@@ -345,7 +337,7 @@ function CabBookingContent() {
       vehicle_category: selectedVehicle.category,
       passengers: passengerCount,
       flight_number: flightNumber,
-      notes: combinedNotes,
+      notes: specialRequests,
       estimated_fare: calculateEstimatedFare().total,
     };
 
@@ -431,14 +423,6 @@ function CabBookingContent() {
     setFormErrors({});
     setIsSubmittingBooking(true);
 
-    const combinedNotes = [
-      pickupAddress.trim() ? `Pickup Address: ${pickupAddress.trim()}` : "",
-      dropAddress.trim() ? `Drop Address: ${dropAddress.trim()}` : "",
-      specialRequests.trim(),
-    ]
-      .filter(Boolean)
-      .join(" | ");
-
     try {
       const res = await fetch("/api/bookings/submit", {
         method: "POST",
@@ -450,6 +434,8 @@ function CabBookingContent() {
           email: passengerEmail.trim(),
           pickup_location: pickupCity,
           drop_location: dropLocation,
+          exact_pickup_address: pickupAddress.trim(),
+          exact_drop_address: dropAddress.trim(),
           travel_date: pickupDate,
           travel_time: pickupTime,
           trip_type: serviceType,
@@ -457,7 +443,7 @@ function CabBookingContent() {
           passengers: passengerCount,
           luggage: luggageCount,
           flight_number: flightNumber.trim(),
-          notes: combinedNotes,
+          notes: specialRequests.trim(),
           estimated_fare: calculateEstimatedFare().total,
         }),
       });

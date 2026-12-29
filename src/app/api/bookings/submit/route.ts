@@ -115,6 +115,8 @@ export async function POST(req: NextRequest) {
     const adultsCount = body.adults !== undefined ? Number(body.adults) : totalPax;
     const childrenCount = body.children !== undefined ? Number(body.children) : 0;
     const luggageCount = body.luggage !== undefined ? Number(body.luggage) : 0;
+    const exactPickupAddress = String(body.exact_pickup_address ?? "").trim();
+    const exactDropAddress = String(body.exact_drop_address ?? "").trim();
 
     await supabase.from("booking_events").insert({
       booking_id: booking.id,
@@ -128,6 +130,8 @@ export async function POST(req: NextRequest) {
         adults: adultsCount,
         children: childrenCount,
         luggage: luggageCount,
+        ...(exactPickupAddress ? { exact_pickup_address: exactPickupAddress } : {}),
+        ...(exactDropAddress ? { exact_drop_address: exactDropAddress } : {}),
       },
     });
 
