@@ -922,12 +922,6 @@ export default function BookingDetailPage() {
                               <span className={`w-1.5 h-1.5 rounded-full ${stTheme.dot}`} />
                               {stTheme.label}
                             </span>
-                            {isAiSensyReady && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-2xs">
-                                <CheckCircle2 className="w-3 h-3" />
-                                Ready for AiSensy
-                              </span>
-                            )}
                           </div>
                           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 tracking-tight truncate">
                             {booking.customer_name || "Anonymous Visitor"}
