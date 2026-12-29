@@ -722,16 +722,24 @@ export default function BookingDetailPage() {
             {booking && !isCompleted && !isCancelled && nextStep && nextStep.key !== "TRIP_COMPLETED" && (
               <button
                 type="button"
-                disabled={saving}
-                onClick={() =>
+                disabled={saving || sendingPartialWhatsApp}
+                onClick={() => {
+                  if (nextStep.key === "DETAILS_PARTIALLY_SHARED") {
+                    sendPartialWhatsApp();
+                    return;
+                  }
                   patchBooking(
                     { booking_status: nextStep.key },
                     `Moved to ${nextStep.label}`
-                  )
-                }
+                  );
+                }}
                 className="px-3.5 py-2 rounded-lg bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-sm transition-colors"
               >
-                <span>Move to {nextStep.label}</span>
+                <span>
+                  {sendingPartialWhatsApp && nextStep.key === "DETAILS_PARTIALLY_SHARED"
+                    ? "Sending on WhatsApp..."
+                    : `Move to ${nextStep.label}`}
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -1239,16 +1247,24 @@ export default function BookingDetailPage() {
                 {nextStep && !isCompleted && !isCancelled && (
                   <button
                     type="button"
-                    disabled={saving}
-                    onClick={() =>
+                    disabled={saving || sendingPartialWhatsApp}
+                    onClick={() => {
+                      if (nextStep.key === "DETAILS_PARTIALLY_SHARED") {
+                        sendPartialWhatsApp();
+                        return;
+                      }
                       patchBooking(
                         { booking_status: nextStep.key },
                         `Moved to ${nextStep.label}`
-                      )
-                    }
+                      );
+                    }}
                     className="group pl-5 pr-2.5 py-2.5 rounded-xl bg-gradient-to-b from-[#0C2175] to-[#000B3B] hover:from-[#122B8F] hover:to-[#04124D] text-white text-[13px] font-bold inline-flex items-center gap-3 cursor-pointer disabled:opacity-60 shrink-0 shadow-[0_8px_20px_-6px_rgba(0,11,59,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:-translate-y-0.5 active:translate-y-0"
                   >
-                    <span>Next: {nextStep.label}</span>
+                    <span>
+                      {sendingPartialWhatsApp && nextStep.key === "DETAILS_PARTIALLY_SHARED"
+                        ? "Sending on WhatsApp..."
+                        : `Next: ${nextStep.label}`}
+                    </span>
                     <span className="w-7 h-7 rounded-lg bg-[#FEC401] text-[#000B3B] flex items-center justify-center shadow-sm transition-transform group-hover:translate-x-0.5">
                       <ArrowRight className="w-4 h-4 stroke-[2.75]" />
                     </span>
