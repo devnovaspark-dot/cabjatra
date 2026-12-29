@@ -104,8 +104,8 @@ function CabBookingContent() {
   const [luggageCount, setLuggageCount] = useState(0);
   const [specialRequests, setSpecialRequests] = useState("");
 
-  // WhatsApp Consent (Un-preselected)
-  const [whatsAppBookingConsent, setWhatsAppBookingConsent] = useState(false);
+  // WhatsApp Consent (Pre-checked, required to proceed)
+  const [whatsAppBookingConsent, setWhatsAppBookingConsent] = useState(true);
   const [whatsAppMarketingConsent, setWhatsAppMarketingConsent] = useState(false);
   const [consentError, setConsentError] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -324,27 +324,28 @@ function CabBookingContent() {
       return;
     }
 
-    const pickupFull = pickupAddress.trim()
-      ? `${pickupCity}, ${pickupAddress.trim()}`
-      : pickupCity;
-    const dropFull = dropAddress.trim()
-      ? `${dropLocation}, ${dropAddress.trim()}`
-      : dropLocation;
+    const combinedNotes = [
+      pickupAddress.trim() ? `Pickup Address: ${pickupAddress.trim()}` : "",
+      dropAddress.trim() ? `Drop Address: ${dropAddress.trim()}` : "",
+      specialRequests.trim(),
+    ]
+      .filter(Boolean)
+      .join(" | ");
 
     const payload = {
       draft_id: draftId,
       customer_name: passengerName,
       phone: passengerPhone,
       email: passengerEmail,
-      pickup_location: pickupFull,
-      drop_location: dropFull,
+      pickup_location: pickupCity,
+      drop_location: dropLocation,
       travel_date: pickupDate,
       travel_time: pickupTime,
       trip_type: serviceType,
       vehicle_category: selectedVehicle.category,
       passengers: passengerCount,
       flight_number: flightNumber,
-      notes: specialRequests,
+      notes: combinedNotes,
       estimated_fare: calculateEstimatedFare().total,
     };
 
@@ -430,12 +431,13 @@ function CabBookingContent() {
     setFormErrors({});
     setIsSubmittingBooking(true);
 
-    const pickupFull = pickupAddress.trim()
-      ? `${pickupCity}, ${pickupAddress.trim()}`
-      : pickupCity;
-    const dropFull = dropAddress.trim()
-      ? `${dropLocation}, ${dropAddress.trim()}`
-      : dropLocation;
+    const combinedNotes = [
+      pickupAddress.trim() ? `Pickup Address: ${pickupAddress.trim()}` : "",
+      dropAddress.trim() ? `Drop Address: ${dropAddress.trim()}` : "",
+      specialRequests.trim(),
+    ]
+      .filter(Boolean)
+      .join(" | ");
 
     try {
       const res = await fetch("/api/bookings/submit", {
@@ -446,8 +448,8 @@ function CabBookingContent() {
           customer_name: passengerName.trim(),
           phone: passengerPhone.trim(),
           email: passengerEmail.trim(),
-          pickup_location: pickupFull,
-          drop_location: dropFull,
+          pickup_location: pickupCity,
+          drop_location: dropLocation,
           travel_date: pickupDate,
           travel_time: pickupTime,
           trip_type: serviceType,
@@ -455,7 +457,7 @@ function CabBookingContent() {
           passengers: passengerCount,
           luggage: luggageCount,
           flight_number: flightNumber.trim(),
-          notes: specialRequests.trim(),
+          notes: combinedNotes,
           estimated_fare: calculateEstimatedFare().total,
         }),
       });
@@ -1365,8 +1367,8 @@ function CabBookingContent() {
                 </button>
                 <button
                   type="submit"
-                  disabled={isSubmittingBooking}
-                  className="flex-1 py-3.5 rounded-2xl bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                  disabled={isSubmittingBooking || !whatsAppBookingConsent}
+                  className="flex-1 py-3.5 rounded-2xl bg-[#FEC401] hover:bg-[#eab308] text-[#000B3B] font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmittingBooking ? (
                     <>
