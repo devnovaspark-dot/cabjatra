@@ -153,10 +153,8 @@ export async function POST(req: NextRequest) {
 
     const pickupCity = cleanAttr(body.pickupCity ?? body.pickup_city);
     const pickupPoint = cleanAttr(body.pickupPoint ?? body.pickup_point);
-    const pickupLocation =
-      [pickupCity, pickupPoint && pickupPoint.toLowerCase() !== "skip" ? pickupPoint : ""]
-        .filter(Boolean)
-        .join(" — ") || "Bhubaneswar (WhatsApp)";
+    const cleanPoint = pickupPoint && pickupPoint.toLowerCase() !== "skip" ? pickupPoint : "";
+    const pickupLocation = pickupCity || cleanPoint || "Bhubaneswar (WhatsApp)";
 
     const dropLocation =
       cleanAttr(body.destination ?? body.drop_location) ||

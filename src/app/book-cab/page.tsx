@@ -87,6 +87,7 @@ function CabBookingContent() {
   const [pickupCity, setPickupCity] = useState<string>("Bhubaneswar");
   const [pickupAddress, setPickupAddress] = useState("");
   const [dropLocation, setDropLocation] = useState("Puri (Jagannath Temple / Beach)");
+  const [dropAddress, setDropAddress] = useState("");
   const [isCustomDrop, setIsCustomDrop] = useState(false);
   const [flightNumber, setFlightNumber] = useState("");
   const [pickupDate, setPickupDate] = useState(() => getFormattedDateOffset(0));
@@ -315,7 +316,8 @@ function CabBookingContent() {
       currentStep >= 2 ||
       passengerName.trim().length > 0 ||
       passengerPhone.replace(/\D/g, "").length >= 6 ||
-      pickupAddress.trim().length > 0;
+      pickupAddress.trim().length > 0 ||
+      dropAddress.trim().length > 0;
 
     if (!hasMeaningfulInput) {
       latestDraftRef.current = null;
@@ -325,6 +327,9 @@ function CabBookingContent() {
     const pickupFull = pickupAddress.trim()
       ? `${pickupCity}, ${pickupAddress.trim()}`
       : pickupCity;
+    const dropFull = dropAddress.trim()
+      ? `${dropLocation}, ${dropAddress.trim()}`
+      : dropLocation;
 
     const payload = {
       draft_id: draftId,
@@ -332,7 +337,7 @@ function CabBookingContent() {
       phone: passengerPhone,
       email: passengerEmail,
       pickup_location: pickupFull,
-      drop_location: dropLocation,
+      drop_location: dropFull,
       travel_date: pickupDate,
       travel_time: pickupTime,
       trip_type: serviceType,
@@ -364,6 +369,7 @@ function CabBookingContent() {
     pickupCity,
     pickupAddress,
     dropLocation,
+    dropAddress,
     pickupDate,
     pickupTime,
     serviceType,
@@ -427,6 +433,9 @@ function CabBookingContent() {
     const pickupFull = pickupAddress.trim()
       ? `${pickupCity}, ${pickupAddress.trim()}`
       : pickupCity;
+    const dropFull = dropAddress.trim()
+      ? `${dropLocation}, ${dropAddress.trim()}`
+      : dropLocation;
 
     try {
       const res = await fetch("/api/bookings/submit", {
@@ -438,7 +447,7 @@ function CabBookingContent() {
           phone: passengerPhone.trim(),
           email: passengerEmail.trim(),
           pickup_location: pickupFull,
-          drop_location: dropLocation,
+          drop_location: dropFull,
           travel_date: pickupDate,
           travel_time: pickupTime,
           trip_type: serviceType,
@@ -1257,31 +1266,44 @@ function CabBookingContent() {
                     <p className="text-[10.5px] text-rose-600 font-semibold">{formErrors.phone}</p>
                   )}
                 </div>
+
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3.5 pointer-events-none" />
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      value={passengerEmail}
+                      onChange={(e) => setPassengerEmail(e.target.value)}
+                      placeholder="Enter your email address"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAF9F5] text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Optional Trip Details (Always Visible) */}
+            {/* Trip Details */}
             <div className="space-y-2">
               <p className="text-[11px] font-bold text-[#475569] uppercase tracking-wider">
                 Trip Details
               </p>
               <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div className="relative">
-                  <Mail className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-3 pointer-events-none" />
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    value={passengerEmail}
-                    onChange={(e) => setPassengerEmail(e.target.value)}
-                    placeholder="Email"
-                    className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
-                  />
-                </div>
                 <input
                   type="text"
                   value={pickupAddress}
                   onChange={(e) => setPickupAddress(e.target.value)}
-                  placeholder="Pickup landmark / hotel"
+                  placeholder="Pickup address / landmark"
+                  className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
+                />
+                <input
+                  type="text"
+                  value={dropAddress}
+                  onChange={(e) => setDropAddress(e.target.value)}
+                  placeholder="Drop address / landmark"
                   className="w-full h-10 px-3 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#FEC401] focus:border-[#FEC401] transition"
                 />
                 {serviceType === "transfer" ? (
