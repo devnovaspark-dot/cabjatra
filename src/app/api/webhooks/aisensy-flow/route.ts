@@ -117,6 +117,61 @@ function parseCombinedCustomerDetails(
   return { customerName, phone, email };
 }
 
+function parseCombinedSchedule(raw: string): {
+  date: string | null;
+  time: string | null;
+  passengers: number | null;
+} {
+  let text = raw.trim();
+  if (!text) return { date: null, time: null, passengers: null };
+
+  // 1. Extract time (12h like "9:00 AM" / "9 am", or 24h like "14:30")
+  let time: string | null = null;
+  const timeMatch =
+    text.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i) ??
+    text.match(/\b([01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\b/);
+  if (timeMatch) {
+    time = parseFlexibleTime(timeMatch[0]);
+    text = text.replace(timeMatch[0], " ");
+  }
+
+  // 2. Extract explicit passenger count ("4 pax", "4 passengers", etc.)
+  let passengers: number | null = null;
+  const paxExplicit = text.match(/\b(\d{1,2})\s*(?:pax|passengers?|people|persons?|seats?)\b/i);
+  if (paxExplicit) {
+    passengers = parseInt(paxExplicit[1], 10);
+    text = text.replace(paxExplicit[0], " ");
+  }
+
+  // 3. Extract date (ISO, DD/MM/YYYY, or natural date)
+  let date: string | null = null;
+  const dateNumeric = text.match(/\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b/);
+  if (dateNumeric) {
+    date = parseFlexibleDate(dateNumeric[0]);
+    text = text.replace(dateNumeric[0], " ");
+  } else {
+    const naturalDate = text.match(
+      /\b(?:\d{1,2}\s+[a-zA-Z]{3,9}(?:\s+\d{2,4})?|[a-zA-Z]{3,9}\s+\d{1,2}(?:,?\s+\d{2,4})?)\b/
+    );
+    if (naturalDate) {
+      date = parseFlexibleDate(naturalDate[0]);
+      text = text.replace(naturalDate[0], " ");
+    } else {
+      date = parseFlexibleDate(text);
+    }
+  }
+
+  // 4. Fallback: trailing/remaining standalone number (1-25) as passengers
+  if (passengers === null) {
+    const paxFallback = text.match(/\b([1-9]|1\d|2[0-5])\b/);
+    if (paxFallback) {
+      passengers = parseInt(paxFallback[1], 10);
+    }
+  }
+
+  return { date, time, passengers };
+}
+
 export async function POST(req: NextRequest) {
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
@@ -162,10 +217,14 @@ export async function POST(req: NextRequest) {
 
     const rawDate = cleanAttr(body.pickupDate ?? body.pickup_date);
     const rawTime = cleanAttr(body.pickupTime ?? body.pickup_time);
-    const travelDate = parseFlexibleDate(rawDate);
-    const travelTime = parseFlexibleTime(rawTime);
+    const combinedSchedule = parseCombinedSchedule(rawDate);
+    const travelDate = combinedSchedule.date ?? parseFlexibleDate(rawDate);
+    const travelTime = parseFlexibleTime(rawTime) ?? combinedSchedule.time;
 
-    const passengersNum = parseInt(String(body.passengers ?? "2").replace(/\D/g, ""), 10);
+    const rawPax = cleanAttr(body.passengers);
+    const passengersNum = rawPax
+      ? parseInt(rawPax.replace(/\D/g, ""), 10)
+      : combinedSchedule.passengers ?? 2;
     const passengers = !Number.isNaN(passengersNum) && passengersNum > 0 ? passengersNum : 2;
 
     const tripType = mapTripType(body.tripType ?? body.trip_type);
