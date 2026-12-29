@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -511,6 +511,15 @@ export default function BookingDetailPage() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    if (!feedback) return;
+    const duration = feedback.type === "success" ? 3500 : 5500;
+    const timer = setTimeout(() => {
+      setFeedback(null);
+    }, duration);
+    return () => clearTimeout(timer);
+  }, [feedback]);
+
   const patchBooking = async (
     payload: Record<string, any>,
     successMsg: string,
@@ -747,24 +756,72 @@ export default function BookingDetailPage() {
         </div>
       </header>
 
-      {feedback && (
-        <div
-          className={`fixed top-20 right-4 sm:right-6 z-[10060] max-w-sm rounded-xl px-4 py-3 text-xs font-semibold border shadow-lg flex items-center gap-3 ${
-            feedback.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-700"
-          }`}
-        >
-          <span>{feedback.text}</span>
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            className="opacity-60 hover:opacity-100 cursor-pointer shrink-0"
+      <AnimatePresence>
+        {feedback && (
+          <motion.div
+            key={`${feedback.type}-${feedback.text}`}
+            initial={{ opacity: 0, y: -14, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            role="status"
+            aria-live="polite"
+            className={`fixed top-20 right-4 sm:right-6 z-[10060] w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-white/95 backdrop-blur-md border shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] overflow-hidden ${
+              feedback.type === "success"
+                ? "border-emerald-200/90"
+                : "border-rose-200/90"
+            }`}
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
+            <div className="px-4 py-3.5 flex items-start gap-3">
+              <div
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                  feedback.type === "success"
+                    ? "bg-emerald-100 text-emerald-600"
+                    : "bg-rose-100 text-rose-600"
+                }`}
+              >
+                {feedback.type === "success" ? (
+                  <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+                ) : (
+                  <XCircle className="w-4 h-4 stroke-[2.5]" />
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p
+                  className={`text-[11px] font-bold uppercase tracking-wider ${
+                    feedback.type === "success" ? "text-emerald-700" : "text-rose-700"
+                  }`}
+                >
+                  {feedback.type === "success" ? "Updated" : "Action Needed"}
+                </p>
+                <p className="text-xs font-medium text-slate-700 mt-0.5 leading-snug">
+                  {feedback.text}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFeedback(null)}
+                aria-label="Dismiss notification"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0 transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <motion.div
+              initial={{ scaleX: 1 }}
+              animate={{ scaleX: 0 }}
+              transition={{
+                duration: feedback.type === "success" ? 3.5 : 5.5,
+                ease: "linear",
+              }}
+              style={{ transformOrigin: "left" }}
+              className={`h-0.5 w-full ${
+                feedback.type === "success" ? "bg-emerald-500" : "bg-rose-500"
+              }`}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="max-w-6xl mx-auto p-4 sm:p-8 space-y-5">
         {loading && !booking ? (
