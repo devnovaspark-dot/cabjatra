@@ -1233,16 +1233,18 @@ export default function BookingDetailPage() {
                       <button
                         type="button"
                         onClick={() => {
+                          if (!isSuperAdmin(adminRole)) {
+                            setRevealPhone(false);
+                            setRevealEmail(false);
+                          }
                           setCustomerForm((p) => ({
                             ...p,
-                            phone:
-                              isSuperAdmin(adminRole) || revealPhone
-                                ? booking.raw_phone ?? booking.phone ?? ""
-                                : p.phone,
-                            email:
-                              isSuperAdmin(adminRole) || revealEmail
-                                ? booking.raw_email ?? booking.email ?? ""
-                                : p.email,
+                            phone: isSuperAdmin(adminRole)
+                              ? booking.raw_phone ?? booking.phone ?? ""
+                              : "",
+                            email: isSuperAdmin(adminRole)
+                              ? booking.raw_email ?? booking.email ?? ""
+                              : "",
                           }));
                           setIsEditingCustomer(true);
                         }}
@@ -1255,6 +1257,8 @@ export default function BookingDetailPage() {
                       <button
                         type="button"
                         onClick={() => {
+                          setRevealPhone(false);
+                          setRevealEmail(false);
                           syncForms(booking);
                           setIsEditingCustomer(false);
                         }}
@@ -1646,6 +1650,8 @@ export default function BookingDetailPage() {
                               "Customer details saved.",
                               () => {
                                 setCustomerVerifyStep(false);
+                                setRevealPhone(false);
+                                setRevealEmail(false);
                                 setIsEditingCustomer(false);
                               }
                             );
