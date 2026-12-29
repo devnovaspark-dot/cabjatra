@@ -142,9 +142,30 @@ export async function GET(
     const resolvedChildren = latestChildren !== null ? latestChildren : 0;
     const resolvedLuggage = latestLuggage !== null ? latestLuggage : 0;
 
+    // Fallback for bookings created before exact_pickup_address / exact_drop_address
+    // were stored in booking_events metadata (they were concatenated into notes)
+    let resolvedNotes = bookingRes.data.notes ?? null;
+    if (typeof resolvedNotes === "string" && resolvedNotes.trim()) {
+      const parts = resolvedNotes.split("|").map((part: string) => part.trim()).filter(Boolean);
+      const remainingParts: string[] = [];
+      for (const part of parts) {
+        if (/^Pickup Address:\s*/i.test(part)) {
+          const val = part.replace(/^Pickup Address:\s*/i, "").trim();
+          if (latestExactPickup === null && val) latestExactPickup = val;
+        } else if (/^Drop Address:\s*/i.test(part)) {
+          const val = part.replace(/^Drop Address:\s*/i, "").trim();
+          if (latestExactDrop === null && val) latestExactDrop = val;
+        } else {
+          remainingParts.push(part);
+        }
+      }
+      resolvedNotes = remainingParts.length > 0 ? remainingParts.join(" | ") : null;
+    }
+
     return NextResponse.json({
       booking: {
         ...bookingRes.data,
+        notes: resolvedNotes,
         phone: allowRaw ? bookingRes.data.phone : maskPhone(bookingRes.data.phone),
         email: allowRaw ? bookingRes.data.email : maskEmail(bookingRes.data.email),
         raw_phone: bookingRes.data.phone ?? null,
