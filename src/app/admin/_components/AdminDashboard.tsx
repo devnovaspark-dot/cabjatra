@@ -264,6 +264,8 @@ export function AdminDashboard() {
   const [newTripType, setNewTripType] = useState("airport");
   const [newPickup, setNewPickup] = useState("");
   const [newDrop, setNewDrop] = useState("");
+  const [newPickupAddress, setNewPickupAddress] = useState("");
+  const [newDropAddress, setNewDropAddress] = useState("");
   const [newScheduleDate, setNewScheduleDate] = useState(() =>
     new Date().toISOString().split("T")[0]
   );
@@ -543,6 +545,8 @@ export function AdminDashboard() {
           trip_type: newTripType,
           pickup_location: newPickup.trim() || "Bhubaneswar",
           drop_location: newDrop.trim() || "Puri",
+          exact_pickup_address: newPickupAddress.trim() || undefined,
+          exact_drop_address: newDropAddress.trim() || undefined,
           travel_date: newScheduleDate,
           travel_time: newScheduleTime,
           vehicle_category: newVehicle,
@@ -561,6 +565,8 @@ export function AdminDashboard() {
       setNewPhone("");
       setNewPickup("");
       setNewDrop("");
+      setNewPickupAddress("");
+      setNewDropAddress("");
       setIsNewBookingOpen(false);
     } catch (err: any) {
       pushToast("Could not save booking", err?.message ?? "Check .env.local keys.");
@@ -1581,6 +1587,28 @@ export function AdminDashboard() {
                     <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input type="text" value={newDrop} onChange={(e) => setNewDrop(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
                   </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Pickup Address</label>
+                  <input
+                    type="text"
+                    value={newPickupAddress}
+                    onChange={(e) => setNewPickupAddress(e.target.value)}
+                    placeholder="House/Flat No., Street, Landmark"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Destination Address</label>
+                  <input
+                    type="text"
+                    value={newDropAddress}
+                    onChange={(e) => setNewDropAddress(e.target.value)}
+                    placeholder="Hotel/Landmark, Street, Gate No."
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">

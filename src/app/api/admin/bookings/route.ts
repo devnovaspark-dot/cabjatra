@@ -193,12 +193,20 @@ export async function POST(req: NextRequest) {
 
     if (error) throw error;
 
+    const exactPickupAddress = String(body.exact_pickup_address ?? "").trim();
+    const exactDropAddress = String(body.exact_drop_address ?? "").trim();
+
     await supabase.from("booking_events").insert({
       booking_id: booking.id,
       previous_status: null,
       new_status: "BOOKING_RECEIVED",
       action: "Booking created by Admin",
       actor_role: "admin",
+      metadata: {
+        role: session.role,
+        ...(exactPickupAddress ? { exact_pickup_address: exactPickupAddress } : {}),
+        ...(exactDropAddress ? { exact_drop_address: exactDropAddress } : {}),
+      },
     });
 
     return NextResponse.json({ booking }, { status: 201 });
