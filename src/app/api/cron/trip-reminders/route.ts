@@ -105,11 +105,16 @@ async function handleTripReminders(req: NextRequest) {
         .eq("is_current", true),
     ]);
 
-    const alreadySentIds = new Set<string>();
+    const unpaidSentIds = new Set<string>();
+    const confirmedSentIds = new Set<string>();
     for (const ev of eventsRes.data ?? []) {
       const meta = (ev as any)?.metadata;
       if (meta && typeof meta === "object" && meta.reminder_type === "3h_before") {
-        alreadySentIds.add((ev as any).booking_id);
+        if (meta.status_at_send === "BOOKING_CONFIRMED") {
+          confirmedSentIds.add((ev as any).booking_id);
+        } else {
+          unpaidSentIds.add((ev as any).booking_id);
+        }
       }
     }
 
@@ -128,7 +133,8 @@ async function handleTripReminders(req: NextRequest) {
     const errors: { booking_id: string; error: string }[] = [];
 
     for (const booking of candidates) {
-      if (alreadySentIds.has(booking.id)) {
+      const isConfirmed = booking.booking_status === "BOOKING_CONFIRMED";
+      if (isConfirmed ? confirmedSentIds.has(booking.id) : unpaidSentIds.has(booking.id)) {
         skipped++;
         continue;
       }
@@ -157,7 +163,6 @@ async function handleTripReminders(req: NextRequest) {
       const routeText = `${booking.pickup_location || "Pickup"} to ${booking.drop_location || "Drop"}`;
       const scheduleText = `${formatScheduleDateText(booking.travel_date)} at ${formatScheduleTimeText(booking.travel_time)}`;
 
-      const isConfirmed = booking.booking_status === "BOOKING_CONFIRMED";
       const campaignName = isConfirmed ? confirmedCampaign : unpaidCampaign;
 
       let templateParams: string[];
