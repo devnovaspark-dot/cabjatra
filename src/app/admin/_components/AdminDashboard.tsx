@@ -1549,7 +1549,7 @@ export function AdminDashboard() {
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Customer Name</label>
                   <div className="relative">
                     <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" value={newCustomerName} onChange={(e) => setNewCustomerName(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
+                    <input type="text" name="cj_new_booking_customer" autoComplete="off" value={newCustomerName} onChange={(e) => setNewCustomerName(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
                   </div>
                 </div>
                 <div>
@@ -1557,18 +1557,14 @@ export function AdminDashboard() {
                   <div className="relative">
                     <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
-                      type={isSuperAdmin(adminRole) ? "tel" : "password"}
+                      type="tel"
+                      name="cj_new_booking_phone"
                       value={newPhone}
                       onChange={(e) => setNewPhone(e.target.value)}
                       autoComplete="off"
                       className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
                     />
                   </div>
-                  {!isSuperAdmin(adminRole) && newPhone && (
-                    <p className="text-[10.5px] text-slate-400 mt-1 tabular-nums">
-                      Masked preview: {formatPhoneForRole(newPhone, adminRole)}
-                    </p>
-                  )}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
