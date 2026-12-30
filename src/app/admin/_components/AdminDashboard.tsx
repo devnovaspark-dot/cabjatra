@@ -261,6 +261,7 @@ export function AdminDashboard() {
   const [isNewBookingOpen, setIsNewBookingOpen] = useState(false);
   const [newCustomerName, setNewCustomerName] = useState("");
   const [newPhone, setNewPhone] = useState("");
+  const [newEmail, setNewEmail] = useState("");
   const [newTripType, setNewTripType] = useState("airport");
   const [newPickup, setNewPickup] = useState("");
   const [newDrop, setNewDrop] = useState("");
@@ -271,6 +272,12 @@ export function AdminDashboard() {
   );
   const [newScheduleTime, setNewScheduleTime] = useState("10:00");
   const [newVehicle, setNewVehicle] = useState("Prime Sedan");
+  const [newAdults, setNewAdults] = useState("1");
+  const [newChildren, setNewChildren] = useState("0");
+  const [newLuggage, setNewLuggage] = useState("0");
+  const [newFlightNo, setNewFlightNo] = useState("");
+  const [newEstimatedFare, setNewEstimatedFare] = useState("");
+  const [newNotes, setNewNotes] = useState("");
 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -530,8 +537,8 @@ export function AdminDashboard() {
 
   const handleCreateBooking = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newCustomerName.trim() || !newPhone.trim()) {
-      pushToast("Missing details", "Enter customer name and mobile number.");
+    if (!newCustomerName.trim() || !newPhone.trim() || !newPickup.trim() || !newDrop.trim()) {
+      pushToast("Missing required details", "Enter customer name, mobile number, pickup, and drop.");
       return;
     }
     setSavingAction(true);
@@ -542,14 +549,21 @@ export function AdminDashboard() {
         body: JSON.stringify({
           customer_name: newCustomerName.trim(),
           phone: newPhone.trim(),
+          email: newEmail.trim() || undefined,
           trip_type: newTripType,
-          pickup_location: newPickup.trim() || "Bhubaneswar",
-          drop_location: newDrop.trim() || "Puri",
+          pickup_location: newPickup.trim(),
+          drop_location: newDrop.trim(),
           exact_pickup_address: newPickupAddress.trim() || undefined,
           exact_drop_address: newDropAddress.trim() || undefined,
           travel_date: newScheduleDate,
           travel_time: newScheduleTime,
           vehicle_category: newVehicle,
+          adults: Number(newAdults) || 1,
+          children: Number(newChildren) || 0,
+          luggage: Number(newLuggage) || 0,
+          flight_number: newFlightNo.trim() || undefined,
+          estimated_fare: newEstimatedFare.trim() || undefined,
+          notes: newNotes.trim() || undefined,
         }),
       });
       const data = await res.json();
@@ -563,10 +577,17 @@ export function AdminDashboard() {
       );
       setNewCustomerName("");
       setNewPhone("");
+      setNewEmail("");
       setNewPickup("");
       setNewDrop("");
       setNewPickupAddress("");
       setNewDropAddress("");
+      setNewAdults("1");
+      setNewChildren("0");
+      setNewLuggage("0");
+      setNewFlightNo("");
+      setNewEstimatedFare("");
+      setNewNotes("");
       setIsNewBookingOpen(false);
     } catch (err: any) {
       pushToast("Could not save booking", err?.message ?? "Check .env.local keys.");
@@ -1541,7 +1562,7 @@ export function AdminDashboard() {
       {/* New Booking Modal */}
       {isNewBookingOpen && (
         <div className="fixed inset-0 z-[10030] flex items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto">
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h2 className="text-base font-bold text-slate-900">New Booking</h2>
@@ -1550,45 +1571,53 @@ export function AdminDashboard() {
               <button type="button" onClick={() => setIsNewBookingOpen(false)} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
             <form onSubmit={handleCreateBooking} className="p-6 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Customer Name</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Customer Name <span className="text-rose-500">*</span></label>
                   <div className="relative">
                     <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" name="cj_new_booking_customer" autoComplete="off" value={newCustomerName} onChange={(e) => setNewCustomerName(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
+                    <input type="text" required name="cj_new_booking_customer" autoComplete="off" value={newCustomerName} onChange={(e) => setNewCustomerName(e.target.value)} placeholder="Full name" className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile Number <span className="text-rose-500">*</span></label>
                   <div className="relative">
                     <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
+                      required
                       name="cj_new_booking_phone"
                       value={newPhone}
                       onChange={(e) => setNewPhone(e.target.value)}
+                      placeholder="+91 9876543210"
                       autoComplete="off"
                       className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]"
                     />
                   </div>
                 </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional)</label>
+                  <input type="email" name="cj_new_booking_email" autoComplete="off" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="customer@email.com" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
+                </div>
               </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Pickup</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Pickup City / Area <span className="text-rose-500">*</span></label>
                   <div className="relative">
                     <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" value={newPickup} onChange={(e) => setNewPickup(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
+                    <input type="text" required value={newPickup} onChange={(e) => setNewPickup(e.target.value)} placeholder="e.g. Bhubaneswar" className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Drop</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Drop City / Area <span className="text-rose-500">*</span></label>
                   <div className="relative">
                     <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" value={newDrop} onChange={(e) => setNewDrop(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
+                    <input type="text" required value={newDrop} onChange={(e) => setNewDrop(e.target.value)} placeholder="e.g. Puri" className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
                   </div>
                 </div>
               </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Pickup Address</label>
@@ -1611,9 +1640,10 @@ export function AdminDashboard() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Trip Type</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Trip Type <span className="text-rose-500">*</span></label>
                   <select value={newTripType} onChange={(e) => setNewTripType(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium">
                     <option value="airport">Airport (BBI)</option>
                     <option value="local">Local City</option>
@@ -1622,7 +1652,7 @@ export function AdminDashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Vehicle Category</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Vehicle Category <span className="text-rose-500">*</span></label>
                   <select value={newVehicle} onChange={(e) => setNewVehicle(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium">
                     <option value="Hatchback">Hatchback</option>
                     <option value="Prime Sedan">Prime Sedan</option>
@@ -1630,16 +1660,42 @@ export function AdminDashboard() {
                     <option value="Tempo Traveller / Urbania">Tempo Traveller / Urbania</option>
                   </select>
                 </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Date <span className="text-rose-500">*</span></label>
+                  <input type="date" required value={newScheduleDate} onChange={(e) => setNewScheduleDate(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Time <span className="text-rose-500">*</span></label>
+                  <input type="time" required value={newScheduleTime} onChange={(e) => setNewScheduleTime(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Date</label>
-                  <input type="date" value={newScheduleDate} onChange={(e) => setNewScheduleDate(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Adults</label>
+                  <input type="number" min="1" value={newAdults} onChange={(e) => setNewAdults(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Time</label>
-                  <input type="time" value={newScheduleTime} onChange={(e) => setNewScheduleTime(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Children</label>
+                  <input type="number" min="0" value={newChildren} onChange={(e) => setNewChildren(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
                 </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Luggage</label>
+                  <input type="number" min="0" value={newLuggage} onChange={(e) => setNewLuggage(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Flight No.</label>
+                  <input type="text" value={newFlightNo} onChange={(e) => setNewFlightNo(e.target.value)} placeholder="e.g. 6E-204" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Est. Fare (₹)</label>
+                  <input type="number" min="0" value={newEstimatedFare} onChange={(e) => setNewEstimatedFare(e.target.value)} placeholder="e.g. 2500" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Notes / Special Requests</label>
+                <textarea rows={2} value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Any special instructions, landmark, baby seat, etc." className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#000B3B]" />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
                 <button type="button" onClick={() => setIsNewBookingOpen(false)} className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
