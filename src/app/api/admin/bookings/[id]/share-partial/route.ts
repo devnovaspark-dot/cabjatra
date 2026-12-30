@@ -8,7 +8,6 @@ import {
   formatScheduleTimeText,
   maskDriverName,
   maskRcNumber,
-  signPartialPdfToken,
 } from "@/lib/partialPdf";
 
 const UUID_REGEX =
@@ -127,20 +126,10 @@ export async function POST(
     const cabSummary = `${vehicleType} (${maskedRc}) |`;
     const driverSummary = `${maskedDrvName} (${maskedDrvPhone})`;
 
-    const siteOrigin =
-      process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
-      req.nextUrl.origin;
-    const pdfToken = signPartialPdfToken(id);
-    const pdfUrl = `${siteOrigin}/api/bookings/${id}/partial-pdf?token=${pdfToken}`;
-    const pdfFilename = `Cabjatra-${refCode}-Partial.pdf`;
-
-    const pdfCampaignName = process.env.AISENSY_PARTIAL_PDF_CAMPAIGN_NAME?.trim();
     const campaignName =
-      pdfCampaignName ||
-      process.env.AISENSY_PARTIAL_CAMPAIGN_NAME?.trim() ||
-      "cab_partial_details";
+      process.env.AISENSY_PARTIAL_CAMPAIGN_NAME?.trim() || "cab_partial_details";
 
-    const aisensyPayload: Record<string, any> = {
+    const aisensyPayload = {
       apiKey,
       campaignName,
       destination,
@@ -157,13 +146,6 @@ export async function POST(
         balance90.toLocaleString("en-IN"),
       ],
     };
-
-    if (pdfCampaignName) {
-      aisensyPayload.media = {
-        url: pdfUrl,
-        filename: pdfFilename,
-      };
-    }
 
     const aiRes = await fetch("https://backend.aisensy.com/campaign/t1/api/v2", {
       method: "POST",
@@ -227,7 +209,6 @@ export async function POST(
         role: session.role,
         channel: "aisensy",
         campaign_name: campaignName,
-        pdf_attached: Boolean(pdfCampaignName),
         masked_rc: maskedRc,
         masked_driver_phone: maskedDrvPhone,
         advance_10: advance10,
@@ -238,7 +219,6 @@ export async function POST(
       success: true,
       booking_status: nextStatus,
       campaign_name: campaignName,
-      pdf_url: pdfUrl,
       aisensy: aiJson,
     });
   } catch (err: any) {
